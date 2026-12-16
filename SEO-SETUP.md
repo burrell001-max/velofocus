@@ -55,6 +55,14 @@ The helper reads `sitemap.xml` and POSTs to `https://api.indexnow.org/indexnow`.
 - In AdSense -> Privacy & messaging, turn on a **GDPR message** (Google's certified CMP) for EEA, UK and Swiss visitors. The Privacy Policy and Cookie Policy already disclose cookies, Google AdSense, consent and opt-out choices.
 - After approval, paste any manual ad unit IDs into the reserved slots, or rely on Auto ads. Do not place ads on the legal, contact or utility pages.
 
-## 6. Re-submit after changes
+## 6. Google Tag Manager
+
+- Container ID: `GTM-K8RH97JL`.
+- The GTM loader and gtag dataLayer initialization are in the `<head>` of all 130 HTML pages, immediately after the opening `<head>` tag.
+- Each page has one GTM loader, one `window.dataLayer` initialization and one `gtag` function. Do not add another GTM or Google tag snippet.
+- The live container loads Google Analytics 4 (`G-8JBB1T443X`) once. It has no AdSense tag, so the AdSense loader in the content pages is the only one.
+- Manage analytics and marketing tags in the Google Tag Manager interface. Publish a container version after each change.
+
+## 7. Re-submit after changes
 
 Whenever pages change, run `python indexnow.py` after the GitHub Pages deploy finishes, and check the sitemap status in Search Console and Bing Webmaster Tools.
