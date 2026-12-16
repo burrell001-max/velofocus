@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="zh" data-theme="dark">
+<html lang="zh" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>50/10、25/5 与 Flowtime：如何选择适合你的专注间隔 | VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/zh/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/guides/50-10-vs-25-5-focus-intervals.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/guides/50-10-vs-25-5-focus-intervals.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/zh/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="canonical" href="https://velofocus.xyz/zh/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/guides/50-10-vs-25-5-focus-intervals.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/guides/50-10-vs-25-5-focus-intervals.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/zh/guides/50-10-vs-25-5-focus-intervals.html">
 <meta name="description" content="并排比较 15/5 微型冲刺、经典 25/5 番茄工作法、50/10 深度工作时段与正计时 Flowtime，并附两份四小时示例日程和三十秒选择专注间隔的规则。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="VeloFocus 编辑团队">
@@ -28,7 +93,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="50/10、25/5 与 Flowtime：如何选择适合你的专注间隔">
   <meta property="og:description" content="比较 15/5、25/5、50/10 与 Flowtime 专注间隔，找到最适合当前任务的节奏。">
-<meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+<meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
@@ -36,7 +101,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="50/10、25/5 与 Flowtime：如何选择适合你的专注间隔">
   <meta name="twitter:description" content="比较 15/5、25/5、50/10 与 Flowtime 专注间隔，找到最适合当前任务的节奏。">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <script>
     (function () {
       var theme = 'dark';
@@ -61,22 +126,22 @@
       "inLanguage": "zh",
       "datePublished": "2026-12-15",
       "dateModified": "2026-12-16",
-      "mainEntityOfPage": "https://burrell001-max.github.io/velofocus/zh/guides/50-10-vs-25-5-focus-intervals.html",
+      "mainEntityOfPage": "https://velofocus.xyz/zh/guides/50-10-vs-25-5-focus-intervals.html",
       "author": {
         "@type": "Organization",
         "name": "VeloFocus 编辑团队",
-        "url": "https://burrell001-max.github.io/velofocus/zh/about.html"
+        "url": "https://velofocus.xyz/zh/about.html"
       },
       "publisher": {
         "@type": "Organization",
         "name": "VeloFocus",
-        "url": "https://burrell001-max.github.io/velofocus/zh/"
+        "url": "https://velofocus.xyz/zh/"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://burrell001-max.github.io/velofocus/zh/guides/50-10-vs-25-5-focus-intervals.html#faq",
-      "url": "https://burrell001-max.github.io/velofocus/zh/guides/50-10-vs-25-5-focus-intervals.html#faq",
+      "@id": "https://velofocus.xyz/zh/guides/50-10-vs-25-5-focus-intervals.html#faq",
+      "url": "https://velofocus.xyz/zh/guides/50-10-vs-25-5-focus-intervals.html#faq",
       "inLanguage": "zh",
       "mainEntity": [
         {
@@ -124,8 +189,10 @@
   ]
 }
 </script>
-  <script src="../../i18n.js" defer></script>
   <script src="../../theme.js" defer></script>
+  <meta name="twitter:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -144,7 +211,7 @@
           <span class="brand-tagline">高动能专注计时器与心流工作区</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="主导航">
         <a href="../index.html">计时器</a>
         <a href="../how-to-use.html">使用方法</a>
         <a href="../blog/index.html">博客</a>
@@ -209,7 +276,7 @@
         </ul>
       </nav>
 
-      <section aria-labelledby="why-interval-matters" id="why-interval-matters">
+      <section aria-labelledby="why-interval-matters">
         <h2 id="why-interval-matters">为什么间隔长度比意志力更重要</h2>
         <p>很多人无法投入困难工作时，会责怪自己注意力短暂。其实真正的问题往往是摆在面前的时间块形状。一个两小时、没有明确终点的任务，既没有起跑线也没有终点线。你很容易花前三十分钟整理标签页或查邮件，等终于觉得准备好了，上午已经过去。定时专注间隔把任务压缩成一个承诺：在铃响之前，只做这一件事。</p>
         <p>但每种间隔都有两种成本，而且彼此拉扯。第一是<strong>启动成本</strong>：离开舒适任务、进入困难任务时的阻力。较短的时段降低这种成本，因为承诺听起来更容易承受。第二是<strong>热机成本</strong>：大脑重新加载复杂任务背景所损失的分钟数。较长的时段减少你反复支付热机成本的次数。最好的专注间隔不是最短或最长，而是最符合工作类型和你今天精力水平的那一个。</p>
@@ -217,7 +284,7 @@
         <p>在深度专注中途，短计时器的铃声会带来一个虽小却真实的打断。即使你只休息三十秒，一部分注意力仍可能停留在刚才停下的位置。对简单任务来说这几乎无所谓：清单不会在意你是在第 25 分钟还是第 50 分钟暂停。但对编程、写作或分析，代价更高。下一段开始后，你可能需要十分钟来重新想起问题的全貌。所以，间隔应当服从工作，而不是反过来。</p>
       </section>
 
-      <section aria-labelledby="pomodoro-25-5" id="pomodoro-25-5">
+      <section aria-labelledby="pomodoro-25-5">
         <h2 id="pomodoro-25-5">25/5 番茄工作法：最快跨过拖延的办法</h2>
         <p>番茄工作法由 Francesco Cirillo 在 20 世纪 80 年代末提出，把 25 分钟专注与 5 分钟休息配对，每四轮之后再休一个较长假期。它持久的力量在于让“开始”几乎不痛。25 分钟足够短，可以击破“我没时间做这个”的借口；可见的倒计时又把一个令人窒息的大项目变成一次小小的预约。</p>
         <p>25/5 节奏尤其擅长四类工作：</p>
@@ -230,7 +297,7 @@
         <p>经典番茄工作法的短板，是需要长时间助跑的任务。如果你靠写作谋生，或在调试复杂系统，第 25 分钟的铃声常常恰好在理解开始贯通时响起。整天用 25 分钟时段做深度工作，可能做出一个“生产力三明治”，但真正有深度的馅料很薄。这不是放弃该方法的理由，而是为值得深度的工作准备一个更长间隔的理由。</p>
       </section>
 
-      <section aria-labelledby="deep-work-50-10" id="deep-work-50-10">
+      <section aria-labelledby="deep-work-50-10">
         <h2 id="deep-work-50-10">50/10 深度工作：保护认知势头</h2>
         <p>50/10 规则把专注时段翻倍到 50 分钟，并把休息延长到 10 分钟。它在深度工作时间块规划中很受欢迎，因为能给复杂任务足够的连续空间去展开。在 50 分钟的时段里，前 10 到 15 分钟往往用于加载背景：回忆代码库、重读昨天的草稿或重建论证。剩下的 35 到 40 分钟才是真正产生有价值进展的阶段。把时段砍到 25 分钟，热身可能就吃掉大半个时段。</p>
         <p>在 VeloFocus 中，“深度工作”预设采用 50/10/25：50 分钟专注、10 分钟短休息，完成四个时段后是 25 分钟长休息。长休息很重要。四个 50 分钟时段加起来超过三小时的高强度专注，而 10 分钟停顿很少足以恢复。更长假期让眼睛、姿势和注意力在下一个循环前得到真正重置。</p>
@@ -244,7 +311,7 @@
         <p>深度工作时间块规划在日历和计时器里都受到保护时效果最好。如果同事或家人能在第 20 分钟打断你，50 分钟的时段就只是一个美好的建议。把时间块留出来，告诉身边的人，把通知静音，让计时器守住这条边界。</p>
       </section>
 
-      <section aria-labelledby="flowtime" id="flowtime">
+      <section aria-labelledby="flowtime">
         <h2 id="flowtime">Flowtime 与 VeloFocus 心流状态：什么时候正计时胜过倒计时</h2>
         <p>Flowtime 颠倒了通常的结构。你不再预先选择固定专注长度，而是启动秒表，一直工作到自然的停止点或计划好的检查点。之后的休息通常与专注时长成比例：每专注 30 到 50 分钟，大约休息 5 到 10 分钟。对作家、设计师、研究者和程序员来说，吸引力显而易见——他们最好的工作不会按整齐的时间表到来。倒计时可能截断一段好状态，而正计时让你在思路涌动时继续停留。</p>
         <p>VeloFocus 内置专门的心流状态（正计时秒表）模式来支持这种工作方式。按开始后计时器向上计数，在圆环和浏览器标签页标题中显示已经过的时间，没有强制休息闹钟。需要喘口气时按空格暂停或继续；准备结束时按 R 或结束按钮。VeloFocus 会把已经过的时间向下取整为整分钟，并把这次会话加入今日专注总时长和当前任务。不足一分钟的会话不会被记录；结束时只播放完成提示音，不会自动开始休息。</p>
@@ -272,7 +339,7 @@
         <p>注意，这张表不是从新手到专家的阶梯。一位资深工程师可能用“快速重置”清理报销单，用“深度工作”设计架构，用“心流状态”处理棘手迁移。正确的间隔随任务变化，而不是随资历变化。</p>
       </section>
 
-      <section aria-labelledby="four-hour-schedules" id="four-hour-schedules">
+      <section aria-labelledby="four-hour-schedules">
         <h2 id="four-hour-schedules">两份四小时专注日程示例</h2>
         <p>感受间隔差异最清楚的方法，是比较两个四小时上午。两份日程都假设你在 09:00 开始，只有一个明确优先事项，而且没有会议。时间包含休息，因此你能看到时钟上到底有多少变成了专注工作。</p>
         <h3>使用 25/5 速度冲刺的四小时上午</h3>
@@ -321,7 +388,7 @@
         <p>这个上午包含四个深度时段，也就是 200 分钟的专注注意力；如果下午继续，第四个时段后还会获得 25 分钟长休息。注意差别：转换更少、连续时间更长，更多上午时间沉浸在一个问题里。如果你的日子是混合型的，可以试试混合方案：先做一个 50/10 时段处理最难的工作，午饭前再做两三个 25/5 冲刺处理邮件、会议准备和行政事务。</p>
       </section>
 
-      <section aria-labelledby="choose-interval" id="choose-interval">
+      <section aria-labelledby="choose-interval">
         <h2 id="choose-interval">三十秒选出你的专注间隔</h2>
         <p>坐下来工作时，按顺序问三个问题：</p>
         <ul>
@@ -336,7 +403,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="faq" id="faq">
+      <section aria-labelledby="faq">
         <h2 id="faq">常见问题</h2>
         <div class="faq-grid article-faq">
           <article class="faq-item">

@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="dark">
+<html lang="ja" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>利用規約 — VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/ja/terms.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/terms.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/terms.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/terms.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/terms.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/terms.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/terms.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/terms.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/terms.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/terms.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/terms.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/terms.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/ja/terms.html">
+  <link rel="canonical" href="https://velofocus.xyz/ja/terms.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/terms.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/terms.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/terms.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/terms.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/terms.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/terms.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/terms.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/terms.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/terms.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/terms.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/terms.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/ja/terms.html">
 <meta name="description" content="VeloFocusの利用規約。無料集中タイマーの適切な利用、知的財産、免責事項、責任の制限について説明します。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
@@ -27,7 +92,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="利用規約 — VeloFocus">
   <meta property="og:description" content="VeloFocusの利用規約。無料集中タイマーの適切な利用、知的財産、免責事項、責任の制限について説明します。">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="利用規約 — VeloFocus">
   <meta name="twitter:description" content="VeloFocusの利用規約。無料集中タイマーの適切な利用、知的財産、免責事項、責任の制限について説明します。">
   <script>
@@ -42,31 +107,38 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script src="../i18n.js" defer></script>
   <script src="../theme.js" defer></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://burrell001-max.github.io/velofocus/ja/terms.html#webpage",
+  "@id": "https://velofocus.xyz/ja/terms.html#webpage",
   "name": "利用規約 — VeloFocus",
-  "url": "https://burrell001-max.github.io/velofocus/ja/terms.html",
+  "url": "https://velofocus.xyz/ja/terms.html",
   "inLanguage": "ja",
   "description": "VeloFocusの利用規約。無料集中タイマーの適切な利用、知的財産、免責事項、責任の制限について説明します。",
   "isPartOf": {
     "@type": "WebSite",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/ja/"
+    "url": "https://velofocus.xyz/ja/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/",
+    "url": "https://velofocus.xyz/",
     "email": "velofocus@outlook.com"
   }
 }
   </script>
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — 集中力と流れを高めるフォーカスタイマー＆ワークスペース">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — 集中力と流れを高めるフォーカスタイマー＆ワークスペース">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
@@ -85,7 +157,7 @@
           <span class="brand-tagline">勢いを生む集中タイマー＆フローワークスペース</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="メインナビゲーション">
         <a href="index.html">タイマー</a>
         <a href="how-to-use.html">使い方</a>
         <a href="blog/index.html">ブログ</a>
@@ -142,7 +214,7 @@
       </div>
 
       <h2>1. 本規約への同意</h2>
-      <p>本利用規約（「本規約」）は、<a href="https://burrell001-max.github.io/velofocus/">https://burrell001-max.github.io/velofocus/</a> で提供されるウェブサイト（集中タイマー、編集ガイド、すべての関連ページを含み、総称して「本サイト」）へのアクセスと利用について、あなたとVeloFocusの運営者（「当方」）の間で結ばれる拘束力のある合意を定めます。本サイトにアクセスまたは利用することで、あなたは本規約および<a href="privacy.html">プライバシーポリシー</a>を読み、理解し、同意したことを確認するものとします。同意できない場合は、本サイトを利用してはなりません。</p>
+      <p>本利用規約（「本規約」）は、<a href="https://velofocus.xyz/">https://velofocus.xyz/</a> で提供されるウェブサイト（集中タイマー、編集ガイド、すべての関連ページを含み、総称して「本サイト」）へのアクセスと利用について、あなたとVeloFocusの運営者（「当方」）の間で結ばれる拘束力のある合意を定めます。本サイトにアクセスまたは利用することで、あなたは本規約および<a href="privacy.html">プライバシーポリシー</a>を読み、理解し、同意したことを確認するものとします。同意できない場合は、本サイトを利用してはなりません。</p>
       <p>本サイトを利用するには、お住まいの国の成年年齢以上であるか、親または法定後見人の同意を得ている必要があります。本サイトは、あなたに適用されるすべての法令を遵守してのみ利用できます。</p>
 
       <h2>2. VeloFocusのサービス</h2>
@@ -165,7 +237,7 @@
       <p>VeloFocusはアカウントを必要としません。タイマー設定、タスク、一時置き場のメモ、サウンドミックス、集中履歴は、<a href="privacy.html">プライバシーポリシー</a>に記載するとおり、お使いのブラウザにのみ保存されます。ご自身の端末、ブラウザプロフィール、バックアップにはあなたが責任を負います。ブラウザデータの消去、プライベートブラウジング、端末の変更、<strong>すべてのデータをリセット</strong>の選択によりローカル記録は削除され、当方はコピーを保有しないため復元できません。記録が大切な場合は、<strong>履歴を書き出す（CSV）</strong>または<strong>バックアップを書き出す（.json）</strong>を定期的に利用してください。</p>
 
       <h2>5. 広告と第三者のサービス</h2>
-      <p>本サイトは「Advertisement」と明確に表示された広告を掲載する場合があります。広告はVeloFocusを無料に保つ助けになります。広告枠はタイマー操作から離し、タイマーカード内には置かないことを目指しており、プライバシー、利用規約、お問い合わせの各ページには広告を表示しません。広告はGoogle AdSenseなどの第三者が提供し、当方は個々の広告の内容や宣伝される製品・サービスを管理していません。広告主との取引は、あなたとその広告主の間だけで行われます。</p>
+      <p>本サイトは「広告」と明確に表示された広告を掲載する場合があります。広告はVeloFocusを無料に保つ助けになります。広告枠はタイマー操作から離し、タイマーカード内には置かないことを目指しており、プライバシー、利用規約、お問い合わせの各ページには広告を表示しません。広告はGoogle AdSenseなどの第三者が提供し、当方は個々の広告の内容や宣伝される製品・サービスを管理していません。広告主との取引は、あなたとその広告主の間だけで行われます。</p>
       <p>第三者の広告、ホスティング、同意管理の提供者は、<a href="privacy.html">プライバシーポリシー</a>で説明するとおりCookieなどの技術を使う場合があります。本サイトは第三者のウェブサイトやツールへのリンクを含むこともあります。それらのサービスは各社の規約とプライバシーポリシーに従い、当方は責任を負いません。</p>
 
       <h2>6. 知的財産</h2>

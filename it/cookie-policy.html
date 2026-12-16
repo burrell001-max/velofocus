@@ -1,23 +1,88 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cookie Policy — VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/it/cookie-policy.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/cookie-policy.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/cookie-policy.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/cookie-policy.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/cookie-policy.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/cookie-policy.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/cookie-policy.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/cookie-policy.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/cookie-policy.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/cookie-policy.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/cookie-policy.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/cookie-policy.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/it/cookie-policy.html">
-  <meta name="description" content="Cookie Policy di VeloFocus: preferenze e stato del timer essenziali nel localStorage, cookie di analisi e pubblicità di terze parti come Google AdSense, come gestire o cancellare i cookie, link di opt-out e contatti.">
+  <title>Informativa sui cookie — VeloFocus</title>
+  <link rel="canonical" href="https://velofocus.xyz/it/cookie-policy.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/cookie-policy.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/cookie-policy.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/cookie-policy.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/cookie-policy.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/cookie-policy.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/cookie-policy.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/cookie-policy.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/cookie-policy.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/cookie-policy.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/cookie-policy.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/cookie-policy.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/it/cookie-policy.html">
+  <meta name="description" content="Informativa sui cookie di VeloFocus: preferenze e stato del timer essenziali nel localStorage, cookie di analisi e pubblicità di terze parti come Google AdSense, come gestire o cancellare i cookie, link di opt-out e contatti.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
   <link rel="manifest" href="../manifest.json">
@@ -25,17 +90,17 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VeloFocus">
-  <meta property="og:title" content="Cookie Policy — VeloFocus">
-  <meta property="og:description" content="Cookie Policy di VeloFocus: preferenze e stato del timer essenziali nel localStorage, cookie di analisi e pubblicità di terze parti come Google AdSense, come gestire o cancellare i cookie, link di opt-out e contatti.">
-  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:title" content="Informativa sui cookie — VeloFocus">
+  <meta property="og:description" content="Informativa sui cookie di VeloFocus: preferenze e stato del timer essenziali nel localStorage, cookie di analisi e pubblicità di terze parti come Google AdSense, come gestire o cancellare i cookie, link di opt-out e contatti.">
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — Timer di concentrazione e spazio di lavoro per il flow">
   <meta property="og:locale" content="it_IT">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cookie Policy — VeloFocus">
-  <meta name="twitter:description" content="Cookie Policy di VeloFocus: preferenze e stato del timer essenziali nel localStorage, cookie di analisi e pubblicità di terze parti come Google AdSense, come gestire o cancellare i cookie, link di opt-out e contatti.">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:title" content="Informativa sui cookie — VeloFocus">
+  <meta name="twitter:description" content="Informativa sui cookie di VeloFocus: preferenze e stato del timer essenziali nel localStorage, cookie di analisi e pubblicità di terze parti come Google AdSense, come gestire o cancellare i cookie, link di opt-out e contatti.">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <meta name="twitter:image:alt" content="VeloFocus — Timer di concentrazione e spazio di lavoro per il flow">
   <script>
     (function () {
@@ -53,19 +118,19 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Cookie Policy — VeloFocus",
-  "url": "https://burrell001-max.github.io/velofocus/it/cookie-policy.html",
+  "name": "Informativa sui cookie — VeloFocus",
+  "url": "https://velofocus.xyz/it/cookie-policy.html",
   "inLanguage": "it",
   "description": "Come VeloFocus usa localStorage essenziale, cookie di analisi e cookie pubblicitari di Google AdSense, e come controllarli.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/it/"
+    "url": "https://velofocus.xyz/it/"
   }
 }
   </script>
-  <script src="../i18n.js" defer></script>
   <script src="../theme.js" defer></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto principale</a>
@@ -84,7 +149,7 @@
           <span class="brand-tagline">Timer di concentrazione e spazio di lavoro per il flow</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Navigazione principale">
         <a href="index.html">Timer</a>
         <a href="how-to-use.html">Come usare</a>
         <a href="blog/index.html">Blog</a>
@@ -124,7 +189,7 @@
   </header>
 
   <main id="main" class="page-shell">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb" aria-label="Percorso di navigazione">
       <ol>
         <li><a href="index.html">Pagina iniziale</a></li>
         <li aria-current="page">Cookie Policy</li>
@@ -149,7 +214,7 @@
         <li><strong>Stato del timer:</strong> la modalità attiva, il tempo rimanente o trascorso, la fase corrente e lo stato del timer in esecuzione, così il conto alla rovescia può riprendersi dopo un aggiornamento della pagina.</li>
         <li><strong>Dati dello spazio di lavoro:</strong> attività, categorie, stime, sprint completati, modelli di routine, pensieri parcheggiati nel Parcheggio delle distrazioni e cronologia di concentrazione salvata.</li>
       </ul>
-      <p>Questi valori restano nel profilo del browser per l'origine <code>burrell001-max.github.io</code>. Non sono cookie e non vengono allegati automaticamente a ogni richiesta web. Puoi cancellarli in qualsiasi momento con <strong>Reimposta tutti i dati</strong> nelle Impostazioni di VeloFocus oppure cancellando i dati del sito nel browser. Esporta prima un backup JSON se vuoi conservare i dati.</p>
+      <p>Questi valori restano nel profilo del browser per l'origine <code>velofocus.xyz</code>. Non sono cookie e non vengono allegati automaticamente a ogni richiesta web. Puoi cancellarli in qualsiasi momento con <strong>Reimposta tutti i dati</strong> nelle Impostazioni di VeloFocus oppure cancellando i dati del sito nel browser. Esporta prima un backup JSON se vuoi conservare i dati.</p>
 
       <h2>2. Cookie e tecnologie simili</h2>
       <p>Un cookie è un piccolo file di testo che un sito web colloca sul tuo dispositivo. VeloFocus non imposta cookie di tracciamento di prima parte, pixel pubblicitari o script di analisi tra siti. Tuttavia, i servizi di terze parti coinvolti nell'hosting, nella pubblicità o nella gestione del consenso possono usare cookie, web beacon, indirizzi IP o identificatori del dispositivo quando visiti il sito.</p>

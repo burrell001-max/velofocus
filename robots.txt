@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://burrell001-max.github.io/velofocus/sitemap.xml
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+# IndexNow key file: d3cb5619a5596bae7d08620ccaaf1549.txt
+Sitemap: https://velofocus.xyz/sitemap.xml

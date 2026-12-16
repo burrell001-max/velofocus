@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="dark">
+<html lang="hi" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,25 +9,90 @@
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
   <link rel="manifest" href="../../manifest.json">
   <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/hi/blog/index.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/blog/index.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/blog/index.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/blog/index.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/blog/index.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/blog/index.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/blog/index.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/blog/index.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/blog/index.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/blog/index.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/blog/index.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/blog/index.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/hi/blog/index.html">
+  <link rel="canonical" href="https://velofocus.xyz/hi/blog/index.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/blog/index.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/blog/index.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/blog/index.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/blog/index.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/blog/index.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/blog/index.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/blog/index.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/blog/index.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/blog/index.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/blog/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/blog/index.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/hi/blog/index.html">
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="VeloFocus ब्लॉग — फ़ोकस और उत्पादकता लेख">
   <meta property="og:description" content="VeloFocus ब्लॉग पढ़ें: ब्राउन नॉइज़ बनाम पिंक नॉइज़, 25/5 बनाम 50/10 बनाम फ़्लोटाइम अंतराल और डिस्ट्रैक्शन पार्किंग लॉट तरीक़े पर व्यावहारिक लेख, पठन समय और सार के साथ।">
-  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — उच्च गति फोकस टाइमर और फ़्लो वर्कस्पेस">
@@ -35,7 +100,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VeloFocus ब्लॉग — फ़ोकस और उत्पादकता लेख">
   <meta name="twitter:description" content="VeloFocus ब्लॉग पढ़ें: ब्राउन नॉइज़ बनाम पिंक नॉइज़, 25/5 बनाम 50/10 बनाम फ़्लोटाइम अंतराल और डिस्ट्रैक्शन पार्किंग लॉट तरीक़े पर व्यावहारिक लेख, पठन समय और सार के साथ।">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <meta name="twitter:image:alt" content="VeloFocus — उच्च गति फोकस टाइमर और फ़्लो वर्कस्पेस">
   <script>
     (function () {
@@ -49,7 +114,6 @@
     })();
   </script>
   <link rel="stylesheet" href="../../styles.css">
-  <script src="../../i18n.js" defer></script>
   <script src="../../theme.js" defer></script>
   <script type="application/ld+json">
 {
@@ -57,35 +121,35 @@
   "@graph": [
     {
       "@type": "Blog",
-      "@id": "https://burrell001-max.github.io/velofocus/hi/blog/index.html#blog",
+      "@id": "https://velofocus.xyz/hi/blog/index.html#blog",
       "name": "VeloFocus ब्लॉग",
-      "url": "https://burrell001-max.github.io/velofocus/hi/blog/index.html",
+      "url": "https://velofocus.xyz/hi/blog/index.html",
       "description": "VeloFocus संपादकीय टीम की फ़ोकस, ध्यान, ध्वनि और उत्पादकता पर व्यावहारिक लेख।",
       "inLanguage": "hi",
       "publisher": {
         "@type": "Organization",
         "name": "VeloFocus",
-        "url": "https://burrell001-max.github.io/velofocus/"
+        "url": "https://velofocus.xyz/"
       },
       "blogPost": [
         {
           "@type": "BlogPosting",
           "headline": "पढ़ाई और गहन काम के लिए ब्राउन नॉइज़ बनाम पिंक नॉइज़ बनाम व्हाइट नॉइज़",
-          "url": "https://burrell001-max.github.io/velofocus/hi/guides/brown-noise-vs-pink-noise-for-focus.html",
+          "url": "https://velofocus.xyz/hi/guides/brown-noise-vs-pink-noise-for-focus.html",
           "timeRequired": "PT9M",
           "datePublished": "2026-12-15"
         },
         {
           "@type": "BlogPosting",
           "headline": "50/10 बनाम 25/5 बनाम फ़्लोटाइम: सही फ़ोकस अंतराल कैसे चुनें",
-          "url": "https://burrell001-max.github.io/velofocus/hi/guides/50-10-vs-25-5-focus-intervals.html",
+          "url": "https://velofocus.xyz/hi/guides/50-10-vs-25-5-focus-intervals.html",
           "timeRequired": "PT11M",
           "datePublished": "2026-12-15"
         },
         {
           "@type": "BlogPosting",
           "headline": "डिस्ट्रैक्शन पार्किंग लॉट से कॉन्टेक्स्ट स्विचिंग कैसे रोकें",
-          "url": "https://burrell001-max.github.io/velofocus/hi/guides/how-to-stop-context-switching-distraction-parking-lot.html",
+          "url": "https://velofocus.xyz/hi/guides/how-to-stop-context-switching-distraction-parking-lot.html",
           "timeRequired": "PT12M",
           "datePublished": "2026-12-15"
         }
@@ -98,19 +162,21 @@
           "@type": "ListItem",
           "position": 1,
           "name": "होम",
-          "item": "https://burrell001-max.github.io/velofocus/hi/"
+          "item": "https://velofocus.xyz/hi/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "ब्लॉग",
-          "item": "https://burrell001-max.github.io/velofocus/hi/blog/index.html"
+          "item": "https://velofocus.xyz/hi/blog/index.html"
         }
       ]
     }
   ]
 }
   </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>

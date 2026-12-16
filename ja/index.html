@@ -1,23 +1,88 @@
 <!DOCTYPE html>
 
-<html data-theme="dark" lang="ja">
+<html data-theme="dark" lang="ja" dir="ltr">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>無料オンライン集中タイマー＆おしゃれな勉強タイマー | VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/ja/">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/ja/">
+  <link rel="canonical" href="https://velofocus.xyz/ja/">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/ja/">
 <meta name="description" content="VeloFocusは、25/5のスプリント、50/10のディープワーク、内蔵ブラウンノイズ、タスクリスト、Zenモードを備えた無料オンライン集中タイマー＆おしゃれな勉強タイマーです。">
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <meta content="VeloFocus" name="author"/>
@@ -31,7 +96,7 @@
 <meta content="VeloFocus" property="og:site_name"/>
 <meta property="og:title" content="無料オンライン集中タイマー＆おしゃれな勉強タイマー | VeloFocus">
 <meta property="og:description" content="VeloFocusは、25/5のスプリント、50/10のディープワーク、内蔵ブラウンノイズ、タスクリスト、Zenモードを備えた無料オンライン集中タイマー＆おしゃれな勉強タイマーです。">
-<meta content="https://burrell001-max.github.io/velofocus/og-image.png" property="og:image"/>
+<meta content="https://velofocus.xyz/og-image.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
 <meta content="VeloFocus — 集中力と流れを高めるフォーカスタイマー＆ワークスペース" property="og:image:alt"/>
@@ -39,7 +104,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta name="twitter:title" content="無料オンライン集中タイマー＆おしゃれな勉強タイマー | VeloFocus">
 <meta name="twitter:description" content="VeloFocusは、25/5のスプリント、50/10のディープワーク、内蔵ブラウンノイズ、タスクリスト、Zenモードを備えた無料オンライン集中タイマー＆おしゃれな勉強タイマーです。">
-<meta content="https://burrell001-max.github.io/velofocus/og-image.png" name="twitter:image"/>
+<meta content="https://velofocus.xyz/og-image.png" name="twitter:image"/>
 <meta content="VeloFocus — 集中力と流れを高めるフォーカスタイマー＆ワークスペース" name="twitter:image:alt"/>
 <script>
     (function () {
@@ -60,12 +125,27 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://velofocus.xyz/#website",
+        "url": "https://velofocus.xyz/ja/",
+        "name": "VeloFocus",
+        "description": "VeloFocusは、25/5のスプリント、50/10のディープワーク、内蔵ブラウンノイズ、タスクリスト、Zenモードを備えた無料オンライン集中タイマー＆おしゃれな勉強タイマーです。",
+        "inLanguage": "ja",
+        "publisher": {
+          "@type": "Organization",
+          "name": "VeloFocus",
+          "url": "https://velofocus.xyz/",
+          "email": "velofocus@outlook.com"
+        }
+      },
     {
       "@type": "WebApplication",
-      "@id": "https://burrell001-max.github.io/velofocus/ja/#webapp",
+        "isPartOf": { "@id": "https://velofocus.xyz/#website" },
+      "@id": "https://velofocus.xyz/ja/#webapp",
       "name": "VeloFocus",
       "alternateName": "VeloFocus — 無料オンライン集中タイマー＆おしゃれな勉強タイマー",
-      "url": "https://burrell001-max.github.io/velofocus/ja/",
+      "url": "https://velofocus.xyz/ja/",
       "description": "VeloFocusは、25/5のスプリント、50/10のディープワーク、内蔵ブラウンノイズ、タスクリスト、Zenモードを備えた無料オンライン集中タイマー＆おしゃれな勉強タイマーです。",
       "applicationCategory": "ProductivityApplication",
       "applicationSubCategory": "集中タイマー",
@@ -96,7 +176,7 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://burrell001-max.github.io/velofocus/ja/#faq",
+      "@id": "https://velofocus.xyz/ja/#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -160,6 +240,8 @@
   ]
 }
 </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
 <a class="skip-link" href="#main">本文へスキップ</a>
@@ -177,7 +259,7 @@
 <span class="brand-tagline">勢いを生む集中タイマー＆フローワークスペース</span>
 </span>
 </a>
-<nav class="site-nav" aria-label="Primary">
+<nav class="site-nav" aria-label="メインナビゲーション">
         <a href="index.html" aria-current="page">タイマー</a>
         <a href="how-to-use.html">使い方</a>
         <a href="blog/index.html">ブログ</a>

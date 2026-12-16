@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="dark">
+<html lang="hi" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,25 +9,90 @@
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
   <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/hi/how-to-use.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/how-to-use.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/how-to-use.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/how-to-use.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/how-to-use.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/how-to-use.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/how-to-use.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/how-to-use.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/how-to-use.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/how-to-use.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/how-to-use.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/how-to-use.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/hi/how-to-use.html">
+  <link rel="canonical" href="https://velofocus.xyz/hi/how-to-use.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/how-to-use.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/how-to-use.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/how-to-use.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/how-to-use.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/how-to-use.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/how-to-use.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/how-to-use.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/how-to-use.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/how-to-use.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/how-to-use.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/how-to-use.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/hi/how-to-use.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="VeloFocus का उपयोग कैसे करें — टाइमर, टास्क, ज़ेन मोड, ध्वनि और डेटा गाइड">
   <meta property="og:description" content="VeloFocus गाइड: 25/5, 50/10, 15/5 और फ़्लो सत्र शुरू करें, टास्क और डिस्ट्रैक्शन पार्किंग लॉट इस्तेमाल करें, ज़ेन मोड और वेक लॉक चालू करें, साउंडस्केप बदलें, CSV/JSON डेटा एक्सपोर्ट करें और कीबोर्ड शॉर्टकट जानें।">
-  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — उच्च गति फोकस टाइमर और फ़्लो वर्कस्पेस">
@@ -35,7 +100,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="VeloFocus का उपयोग कैसे करें — टाइमर, टास्क, ज़ेन मोड, ध्वनि और डेटा गाइड">
   <meta name="twitter:description" content="VeloFocus गाइड: 25/5, 50/10, 15/5 और फ़्लो सत्र शुरू करें, टास्क और डिस्ट्रैक्शन पार्किंग लॉट इस्तेमाल करें, ज़ेन मोड और वेक लॉक चालू करें, साउंडस्केप बदलें, CSV/JSON डेटा एक्सपोर्ट करें और कीबोर्ड शॉर्टकट जानें।">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <meta name="twitter:image:alt" content="VeloFocus — उच्च गति फोकस टाइमर और फ़्लो वर्कस्पेस">
   <script>
     (function () {
@@ -49,7 +114,6 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script src="../i18n.js" defer></script>
   <script src="../theme.js" defer></script>
   <script type="application/ld+json">
 {
@@ -57,7 +121,7 @@
   "@type": "HowTo",
   "name": "VeloFocus का उपयोग कैसे करें",
   "description": "VeloFocus में फ़ोकस सत्र शुरू करने, टास्क और व्यवधान संभालने, ज़ेन मोड और वेक लॉक इस्तेमाल करने, साउंडस्केप बदलने, डेटा एक्सपोर्ट करने और कीबोर्ड शॉर्टकट सीखने की चरण-दर-चरण गाइड।",
-  "url": "https://burrell001-max.github.io/velofocus/hi/how-to-use.html",
+  "url": "https://velofocus.xyz/hi/how-to-use.html",
   "inLanguage": "hi",
   "step": [
     {
@@ -93,6 +157,8 @@
   ]
 }
   </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>

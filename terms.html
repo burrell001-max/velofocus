@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Terms of Use — VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/terms.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/terms.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/terms.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/terms.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/terms.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/terms.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/terms.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/terms.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/terms.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/terms.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/terms.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/terms.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/terms.html">
+  <link rel="canonical" href="https://velofocus.xyz/terms.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/terms.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/terms.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/terms.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/terms.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/terms.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/terms.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/terms.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/terms.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/terms.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/terms.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/terms.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/terms.html">
 <meta name="description" content="Read the VeloFocus Terms of Use, covering acceptable use, intellectual property, disclaimers and limits of liability for our free focus timer.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
@@ -27,7 +92,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="Terms of Use — VeloFocus">
   <meta property="og:description" content="Read the VeloFocus Terms of Use, covering acceptable use, intellectual property, disclaimers and limits of liability for our free focus timer.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Terms of Use — VeloFocus">
   <meta name="twitter:description" content="Read the VeloFocus Terms of Use, covering acceptable use, intellectual property, disclaimers and limits of liability for our free focus timer.">
   <script>
@@ -42,31 +107,38 @@
     })();
   </script>
   <link rel="stylesheet" href="styles.css">
-  <script src="i18n.js" defer></script>
   <script src="theme.js" defer></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://burrell001-max.github.io/velofocus/terms.html#webpage",
+  "@id": "https://velofocus.xyz/terms.html#webpage",
   "name": "Terms of Use — VeloFocus",
-  "url": "https://burrell001-max.github.io/velofocus/terms.html",
+  "url": "https://velofocus.xyz/terms.html",
   "inLanguage": "en",
   "description": "Read the VeloFocus Terms of Use, covering acceptable use, intellectual property, disclaimers and limits of liability for our free focus timer.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/"
+    "url": "https://velofocus.xyz/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/",
+    "url": "https://velofocus.xyz/",
     "email": "velofocus@outlook.com"
   }
 }
   </script>
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — High-Momentum Focus Timer &amp; Flow Workspace">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — High-Momentum Focus Timer &amp; Flow Workspace">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -142,7 +214,7 @@
       </div>
 
       <h2>1. Acceptance of these Terms</h2>
-      <p>These Terms of Use (“Terms”) form a binding agreement between you and the operator of VeloFocus (“VeloFocus”, “we”, “us” or “our”) governing your access to and use of the website available at <a href="https://burrell001-max.github.io/velofocus/">https://burrell001-max.github.io/velofocus/</a>, including the focus timer, the editorial guide and all related pages (together, the “Site”). By accessing or using the Site, you confirm that you have read, understood and agree to these Terms and to our <a href="privacy.html">Privacy Policy</a>. If you do not agree, you must not use the Site.</p>
+      <p>These Terms of Use (“Terms”) form a binding agreement between you and the operator of VeloFocus (“VeloFocus”, “we”, “us” or “our”) governing your access to and use of the website available at <a href="https://velofocus.xyz/">https://velofocus.xyz/</a>, including the focus timer, the editorial guide and all related pages (together, the “Site”). By accessing or using the Site, you confirm that you have read, understood and agree to these Terms and to our <a href="privacy.html">Privacy Policy</a>. If you do not agree, you must not use the Site.</p>
       <p>You must be at least the age of majority in your country of residence, or have the consent of a parent or legal guardian, to use the Site. You may use the Site only in compliance with all laws that apply to you.</p>
 
       <h2>2. The VeloFocus service</h2>

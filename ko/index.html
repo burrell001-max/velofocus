@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>무료 온라인 집중 타이머 &amp; 감성 공부 타이머 | VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/ko/">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/ko/">
+  <link rel="canonical" href="https://velofocus.xyz/ko/">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/ko/">
 <meta name="description" content="VeloFocus는 25/5 스프린트, 50/10 딥 워크 블록, 브라운 노이즈, 작업 목록, 젠 모드를 갖춘 무료 온라인 집중 타이머이자 감성 공부 타이머입니다.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="VeloFocus">
@@ -31,7 +96,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="무료 온라인 집중 타이머 &amp; 감성 공부 타이머 | VeloFocus">
   <meta property="og:description" content="VeloFocus는 25/5 스프린트, 50/10 딥 워크 블록, 브라운 노이즈, 작업 목록, 젠 모드를 갖춘 무료 온라인 집중 타이머이자 감성 공부 타이머입니다.">
-<meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+<meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — 몰입을 높이는 집중 타이머 &amp; 플로우 워크스페이스">
@@ -40,7 +105,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="무료 온라인 집중 타이머 &amp; 감성 공부 타이머 | VeloFocus">
   <meta name="twitter:description" content="VeloFocus는 25/5 스프린트, 50/10 딥 워크 블록, 브라운 노이즈, 작업 목록, 젠 모드를 갖춘 무료 온라인 집중 타이머이자 감성 공부 타이머입니다.">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <meta name="twitter:image:alt" content="VeloFocus — 몰입을 높이는 집중 타이머 &amp; 플로우 워크스페이스">
 
   <script>
@@ -63,12 +128,27 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://velofocus.xyz/#website",
+        "url": "https://velofocus.xyz/ko/",
+        "name": "VeloFocus",
+        "description": "VeloFocus는 25/5 스프린트, 50/10 딥 워크 블록, 브라운 노이즈, 작업 목록, 젠 모드를 갖춘 무료 온라인 집중 타이머이자 감성 공부 타이머입니다.",
+        "inLanguage": "ko",
+        "publisher": {
+          "@type": "Organization",
+          "name": "VeloFocus",
+          "url": "https://velofocus.xyz/",
+          "email": "velofocus@outlook.com"
+        }
+      },
     {
       "@type": "WebApplication",
-      "@id": "https://burrell001-max.github.io/velofocus/ko/#webapp",
+        "isPartOf": { "@id": "https://velofocus.xyz/#website" },
+      "@id": "https://velofocus.xyz/ko/#webapp",
       "name": "VeloFocus",
       "alternateName": "VeloFocus — 몰입을 높이는 집중 타이머 & 플로우 워크스페이스",
-      "url": "https://burrell001-max.github.io/velofocus/ko/",
+      "url": "https://velofocus.xyz/ko/",
       "description": "VeloFocus는 25/5 스프린트, 50/10 딥 워크 블록, 브라운 노이즈, 작업 목록, 젠 모드를 갖춘 무료 온라인 집중 타이머이자 감성 공부 타이머입니다.",
       "applicationCategory": "ProductivityApplication",
       "applicationSubCategory": "집중 타이머",
@@ -99,7 +179,7 @@
     },
     {
       "@type": "FAQPage",
-      "@id": "https://burrell001-max.github.io/velofocus/ko/#faq",
+      "@id": "https://velofocus.xyz/ko/#faq",
       "mainEntity": [
         {
           "@type": "Question",
@@ -162,6 +242,8 @@
   ]
 }
 </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -181,7 +263,7 @@
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="기본 탐색">
         <a href="index.html" aria-current="page">타이머</a>
         <a href="how-to-use.html">사용 방법</a>
         <a href="blog/index.html">블로그</a>

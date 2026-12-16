@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="zh" data-theme="dark">
+<html lang="zh" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>如何用“分心停车场”停止上下文切换 | VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="canonical" href="https://velofocus.xyz/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html">
 <meta name="description" content="了解上下文切换与注意力残留的真实代价、外部干扰与内部干扰的区别，以及如何用 VeloFocus 内置的分心停车场三步工作流在居家工作时保持专注。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="VeloFocus 编辑团队">
@@ -28,7 +93,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="如何用“分心停车场”停止上下文切换">
   <meta property="og:description" content="用三步记录—分诊工作流，停止上下文切换，保护你的专注冲刺。">
-<meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+<meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
@@ -36,7 +101,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="如何用“分心停车场”停止上下文切换">
   <meta name="twitter:description" content="用三步记录—分诊工作流，停止上下文切换，保护你的专注冲刺。">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <script>
     (function () {
       var theme = 'dark';
@@ -61,22 +126,22 @@
       "inLanguage": "zh",
       "datePublished": "2026-12-15",
       "dateModified": "2026-12-16",
-      "mainEntityOfPage": "https://burrell001-max.github.io/velofocus/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html",
+      "mainEntityOfPage": "https://velofocus.xyz/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html",
       "author": {
         "@type": "Organization",
         "name": "VeloFocus 编辑团队",
-        "url": "https://burrell001-max.github.io/velofocus/zh/about.html"
+        "url": "https://velofocus.xyz/zh/about.html"
       },
       "publisher": {
         "@type": "Organization",
         "name": "VeloFocus",
-        "url": "https://burrell001-max.github.io/velofocus/zh/"
+        "url": "https://velofocus.xyz/zh/"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://burrell001-max.github.io/velofocus/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html#faq",
-      "url": "https://burrell001-max.github.io/velofocus/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html#faq",
+      "@id": "https://velofocus.xyz/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html#faq",
+      "url": "https://velofocus.xyz/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html#faq",
       "inLanguage": "zh",
       "mainEntity": [
         {
@@ -124,8 +189,10 @@
   ]
 }
 </script>
-  <script src="../../i18n.js" defer></script>
   <script src="../../theme.js" defer></script>
+  <meta name="twitter:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -144,7 +211,7 @@
           <span class="brand-tagline">高动能专注计时器与心流工作区</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="主导航">
         <a href="../index.html">计时器</a>
         <a href="../how-to-use.html">使用方法</a>
         <a href="../blog/index.html">博客</a>
@@ -209,7 +276,7 @@
         </ul>
       </nav>
 
-      <section aria-labelledby="attention-residue" id="attention-residue">
+      <section aria-labelledby="attention-residue">
         <h2 id="attention-residue">上下文切换的真实代价：注意力残留</h2>
         <p>上下文切换，是指在一个任务、工具或思路尚未完成时，把注意力移到另一个。查一条消息、打开新标签页核实一个无关事实，或跳去做一件快速杂事，都算切换。看得见的代价是绕路花掉的一两分钟；隐藏的代价更大：你的一部分心思仍黏在离开的那个任务上。</p>
         <p>组织行为学研究者 Sophie Leroy 把这种效应称为<strong>注意力残留（attention residue）</strong>。当你从任务 A 切到任务 B 时，一部分注意力可能仍卡在任务 A 上，尤其是当 A 尚未完成，或你感到被迫赶快离开时。任务 B 的表现会受影响，直到残留消退。现实中，这就是为什么三分钟的“快速查看”会让你回来后把同一句话读四遍。你的身体回到了文档前，工作记忆却还有一半留在消息对话里。</p>
@@ -217,7 +284,7 @@
         <p>如果切换涉及不同媒介或强烈情绪钩子，影响会更糟。瞄一眼消息对话，可能带回一点社交忧虑；打开社交媒体，会给大脑引入十几个需要处理的新线索。这就是为什么“我就快速看一下”在注意力层面很少真的快速。每次打断都支付一点新奇感，却收取更高的专注费用。</p>
       </section>
 
-      <section aria-labelledby="external-vs-internal" id="external-vs-internal">
+      <section aria-labelledby="external-vs-internal">
         <h2 id="external-vs-internal">外部干扰与内部干扰</h2>
         <p>并非所有干扰都来自同一个地方，区分这一点很重要，因为两类干扰需要不同解法。外部干扰来自头脑之外：通知声、走到桌边的同事、提问的家人、响起的电话。内部干扰来自头脑之内：突然的想法、忘记的杂事、想看看比赛结果的冲动、一个可以稍后再查的任务疑问。前者是边界问题，后者是记忆问题。</p>
         <h3>外部干扰</h3>
@@ -227,7 +294,7 @@
         <p>居家办公会让两类干扰都更常见。没有通勤来标记工作日开始，没有同事在旁观看，厨房、洗衣、门铃和个人消息都触手可及。工作与家庭生活的边界更薄，外部和内部干扰都更容易抵达你。一个看得见的计时器和一个单一的记录清单，能重新给这条边界一些结构。你甚至可以把五分钟休息当作处理门铃或切换洗衣的时间，而不是让每件杂事把你从时段中拉出去。</p>
       </section>
 
-      <section aria-labelledby="what-is-parking-lot" id="what-is-parking-lot">
+      <section aria-labelledby="what-is-parking-lot">
         <h2 id="what-is-parking-lot">什么是分心停车场方法？</h2>
         <p>分心停车场是一个单一、低阻力的地方，用来在专注时段中写下任何突然冒出的念头，并承诺稍后再处理。它有意区别于主待办清单。待办清单放的是你打算做的工作，有预估和计划；停车场放的是任务进行中到来的干扰。目标是在几秒钟内把念头从工作记忆里移出去，让注意力回到眼前的工作。</p>
         <p>这个名字是个有用的比喻。真正的停车场不决定车辆要去哪里，它只是给车一个安全等待的位置，直到主人准备好。同样，分心停车场不评判一个想法好不好、一件杂事急不急，它只把念头留到休息时，让你头脑清醒地决定：它值得两分钟、值得放进任务队列，还是可以安静删掉。</p>
@@ -235,7 +302,7 @@
         <p>在 VeloFocus 中，分心停车场标为“Brain dump（脑内清倒）”，就在计时器旁边。输入几个词按 Enter，笔记就加入列表；列表为空时它会收缩成一个安静的输入框。笔记与任务一起保存在浏览器本地，所以冲刺中途停靠的念头即使刷新页面也还在，下次休息时仍等着你。</p>
       </section>
 
-      <section aria-labelledby="three-step-workflow" id="three-step-workflow">
+      <section aria-labelledby="three-step-workflow">
         <h2 id="three-step-workflow">分心停车场三步工作流</h2>
         <p>方法说起来简单，却很容易做错。请按顺序执行这三步，并抵制提前跳步的冲动。</p>
         <h3>第 1 步——3 秒内记录</h3>
@@ -253,7 +320,7 @@
         <p>如果休息只有五分钟，别让分诊吃掉整个休息。给快速事项设两分钟上限，剩下的时间离开屏幕。每天结束时也清空列表。一个从不清理的分心停车场，会慢慢变成第二个被忽视的收件箱，那就违背了初衷。</p>
       </section>
 
-      <section aria-labelledby="before-after-table" id="before-after-table">
+      <section aria-labelledby="before-after-table">
         <h2 id="before-after-table">前后对比：实用工作流表格</h2>
         <p>被动反应的冲刺与使用停车场的冲刺，差别体现在细小瞬间。下面看同一个干扰在采用方法前后如何发展。</p>
         <div class="table-wrap" role="region" aria-label="专注冲刺中处理干扰的前后流程对比" tabindex="0">
@@ -272,7 +339,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="tab-discipline" id="tab-discipline">
+      <section aria-labelledby="tab-discipline">
         <h2 id="tab-discipline">把分心停车场与浏览器标签纪律配对</h2>
         <p>分心停车场处理念头，而浏览器是许多念头变成行动的地方。几条标签页规则能让方法更强，尤其当你在居家办公、用同一台电脑处理所有事情时。</p>
         <ul>
@@ -286,7 +353,7 @@
         <p>居家办公还需要几条额外规则。把手机调成静音放到另一个房间，至少屏幕朝下放在够不到的地方；关闭桌面通知，包括日历和聊天弹窗。如果家里还有别人，告诉他们专注时段何时开始、你何时有空——短而可预期的时间窗，比开放式的一句“我在工作”更有效。如果房间嘈杂，戴上耳机播放棕噪音或柔和雨声。最后，如果你为个人生活使用单独的浏览器配置文件，请让边界保持诚实：休息之前，个人配置文件一直关着。</p>
       </section>
 
-      <section aria-labelledby="common-mistakes" id="common-mistakes">
+      <section aria-labelledby="common-mistakes">
         <h2 id="common-mistakes">常见错误与修正方法</h2>
         <h3>为每个念头写一整段话</h3>
         <p>长笔记会把记录变成一个小项目。两到五个词就够了。“周五问 Sam”已经完整。如果念头需要更多细节，它应属于任务队列或笔记应用，而不是分心停车场。</p>
@@ -298,13 +365,13 @@
         <p>这个方法帮助处理内部干扰，但不是允许手机在身旁一直震动的许可证。先移除外部触发，再用记录法处理仍然出现的念头。两者要配合使用。</p>
       </section>
 
-      <section aria-labelledby="build-habit" id="build-habit">
+      <section aria-labelledby="build-habit">
         <h2 id="build-habit">用一周养成习惯</h2>
         <p>从每天一个专注时段开始。时段开始前，把手机收起来，关闭除当前任务和计时器之外的所有标签页。杂念到来时，在分心停车场输入几个词，然后回到工作。时段结束时，花两分钟分诊列表，再用剩下的休息时间离开屏幕。</p>
         <p>第一天，列表上可能有十项，你可能仍然感到每一项的拉扯。这很正常。到第三天，许多人会发现，从注意到念头到采取行动之间的停顿变长了，记录也变得越来越自动。到周末，看看你的专注记录和任务队列。目标不是完全安静的头脑，而是一种可靠的方式，让重要念头等待，而当前冲刺得到你的全部注意力。你可以在 VeloFocus 免费运行整套流程：打开计时器，选择一个 25/5 或 50/10 时段，添加一个当前任务，把“Brain dump”输入框留在旁边。</p>
       </section>
 
-      <section aria-labelledby="faq" id="faq">
+      <section aria-labelledby="faq">
         <h2 id="faq">常见问题</h2>
         <div class="faq-grid article-faq">
           <article class="faq-item">

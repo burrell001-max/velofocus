@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="zh" data-theme="dark">
+<html lang="zh" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>学习与深度工作：棕噪音、粉红噪音与白噪音对比 | VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/zh/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/guides/brown-noise-vs-pink-noise-for-focus.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/zh/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="canonical" href="https://velofocus.xyz/zh/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/zh/guides/brown-noise-vs-pink-noise-for-focus.html">
 <meta name="description" content="了解棕噪音、粉红噪音与白噪音在频率衰减上的区别，为什么棕噪音像温暖的毯子，为什么粉红噪音能遮蔽说话声，以及如何配合 VeloFocus 的 25/5 或 50/10 专注冲刺使用棕噪音。">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="VeloFocus 编辑团队">
@@ -28,7 +93,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="学习与深度工作：棕噪音、粉红噪音与白噪音对比">
   <meta property="og:description" content="了解棕噪音、粉红噪音与白噪音在频率衰减上的区别，以及如何选择最适合专注与学习的背景声音。">
-<meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+<meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
@@ -36,7 +101,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="学习与深度工作：棕噪音、粉红噪音与白噪音对比">
   <meta name="twitter:description" content="了解棕噪音、粉红噪音与白噪音在频率衰减上的区别，以及如何选择最适合专注与学习的背景声音。">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <script>
     (function () {
       var theme = 'dark';
@@ -61,22 +126,22 @@
       "inLanguage": "zh",
       "datePublished": "2026-12-15",
       "dateModified": "2026-12-16",
-      "mainEntityOfPage": "https://burrell001-max.github.io/velofocus/zh/guides/brown-noise-vs-pink-noise-for-focus.html",
+      "mainEntityOfPage": "https://velofocus.xyz/zh/guides/brown-noise-vs-pink-noise-for-focus.html",
       "author": {
         "@type": "Organization",
         "name": "VeloFocus 编辑团队",
-        "url": "https://burrell001-max.github.io/velofocus/zh/about.html"
+        "url": "https://velofocus.xyz/zh/about.html"
       },
       "publisher": {
         "@type": "Organization",
         "name": "VeloFocus",
-        "url": "https://burrell001-max.github.io/velofocus/zh/"
+        "url": "https://velofocus.xyz/zh/"
       }
     },
     {
       "@type": "FAQPage",
-      "@id": "https://burrell001-max.github.io/velofocus/zh/guides/brown-noise-vs-pink-noise-for-focus.html#faq",
-      "url": "https://burrell001-max.github.io/velofocus/zh/guides/brown-noise-vs-pink-noise-for-focus.html#faq",
+      "@id": "https://velofocus.xyz/zh/guides/brown-noise-vs-pink-noise-for-focus.html#faq",
+      "url": "https://velofocus.xyz/zh/guides/brown-noise-vs-pink-noise-for-focus.html#faq",
       "inLanguage": "zh",
       "mainEntity": [
         {
@@ -124,8 +189,10 @@
   ]
 }
 </script>
-  <script src="../../i18n.js" defer></script>
   <script src="../../theme.js" defer></script>
+  <meta name="twitter:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -144,7 +211,7 @@
           <span class="brand-tagline">高动能专注计时器与心流工作区</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="主导航">
         <a href="../index.html">计时器</a>
         <a href="../how-to-use.html">使用方法</a>
         <a href="../blog/index.html">博客</a>
@@ -208,7 +275,7 @@
         </ul>
       </nav>
 
-      <section aria-labelledby="how-sound-color-works" id="how-sound-color-works">
+      <section aria-labelledby="how-sound-color-works">
         <h2 id="how-sound-color-works">声音颜色的原理：用通俗的话讲频率衰减</h2>
         <p>声音是许多频率同时播放的混合体。白噪音、粉红噪音和棕噪音都包含广泛的频率，因此它们都没有旋律，也没有让大脑可以抓住的重复模式。区别在于高频相对于低频有多响。音频工程师把这种斜率称为<strong>滚降（roll-off）</strong>，并以每倍频程分贝（dB/octave）来计量。每当频率升高一个倍频程，能量要么保持不变，要么按固定幅度下降。</p>
         <h3>白噪音：平坦而明亮</h3>
@@ -237,21 +304,25 @@
         </div>
       </section>
 
-      <section aria-labelledby="warm-blanket" id="warm-blanket">
+      <section aria-labelledby="warm-blanket">
         <h2 id="warm-blanket">为什么棕噪音像一条温暖的毯子</h2>
         <p>棕噪音适合深度工作，部分原因来自物理环境。真实的房间里充满低频嗡鸣：通风系统、远处的车流、冰箱、楼里的锅炉、外面怠速的公交车。棕噪音处在这个相同的频段，因此它会融入房间，而不是与房间竞争。当这层低频底噪稳定存在时，突然的声响就不那么突出。关门声或手机震动仍然听得见，但寂静与声音之间的反差变小了，注意力也就不那么容易被猛地拽走。</p>
         <p>还有感知上的原因。人耳对低频的敏感度低于中频，所以同一音量设置下，棕噪音往往听起来比白噪音更轻。这让你可以在保持实际音量温和的同时，让整个房间变得更平滑。许多听众把这种效果形容为“温暖的毯子”，因为这种隆隆声更多是被“感受到”而不是被“听到”：它填满背景，却不索取注意力。</p>
         <p>需要提醒的是：小型笔记本扬声器和开放式耳塞很难还原深沉的低音，棕噪音在它们上面可能显得单薄或发嗡。包耳式耳机或密封良好的入耳式耳机，通常能以更低的音量呈现应有的厚重感。如果你感到耳内压迫、听到让你分心的轰隆声，或发现声音让你犯困，请降低音量，或尝试低音更少的混合设置。</p>
       </section>
 
-      <section aria-labelledby="pink-noise-speech" id="pink-noise-speech">
+      <section aria-labelledby="pink-noise-speech">
         <h2 id="pink-noise-speech">为什么粉红噪音能遮蔽人声，又不容易造成高频疲劳</h2>
         <p>人类语音中可辨识的信息，大部分集中在约 250 Hz 到 4,000 Hz 之间。元音和声音的核心位于这个区间的下半部，而 s、t、k 等辅音则延伸到中高频。这个频段也正是耳朵最敏感的区域。要让一段对话不那么分散注意力，背景声音需要在这些倍频程上有足够的能量来模糊词语的形状，同时又不能向刺耳的极高频倾泻额外能量。</p>
         <p>粉红噪音恰好做到了这一点。由于它每个倍频程的能量保持恒定，250 Hz 到 4,000 Hz 的语音频段会得到平滑均匀的填充。附近的人声会变成柔和的低语，而不是清晰的句子。与白噪音不同，粉红噪音不会在 4 kHz 以上堆积额外能量，因此长时间工作时可能导致听觉疲劳的嘶嘶声和齿音边缘会减少。这使得粉红噪音成为开放办公室、教室、厨房、图书馆讨论室和合租公寓的明智选择——这些地方的主要问题就是别人在说话。</p>
         <p>棕噪音也能掩盖语音，尤其是当说话声较低或较远时，但它单薄的中频意味着更近的对话仍可能穿透过来。一个实用的折中方案是把棕噪音和少量雨声或粉红噪音叠加：低频层盖住隆隆声和交通声，较明亮的一层软化人声。</p>
       </section>
 
-      <section aria-labelledby="sensory-sensitivity" id="sensory-sensitivity">
+      <aside class="ad-slot" aria-label="广告">
+        <span class="ad-slot-label">广告</span>
+      </aside>
+
+      <section aria-labelledby="sensory-sensitivity">
         <h2 id="sensory-sensitivity">如何根据感官敏感度选择声音颜色</h2>
         <p>并不是每个人对背景声音的感受都一样。有些人觉得稳定的低频噪音让人踏实，用它来屏蔽不可预测的世界；另一些人则容易被声音淹没，需要的是更少而不是更多声音。感官敏感度存在于一个连续谱上，并会随睡眠、压力、激素和环境而变化。请把下面的建议当作个人试验，而不是诊断。</p>
         <ul>
@@ -268,7 +339,7 @@
         </div>
       </section>
 
-      <section aria-labelledby="velofocus-routine" id="velofocus-routine">
+      <section aria-labelledby="velofocus-routine">
         <h2 id="velofocus-routine">VeloFocus 棕噪音 25/5 或 50/10 冲刺分步流程</h2>
         <p>VeloFocus 使用 Web Audio API 直接在浏览器中生成温暖棕噪音与柔和雨声环境音。不下载任何文件，也不从媒体服务器串流；声音层完全在你自己的设备上生成和塑造。因此，把稳定的声音底噪与定时专注时段搭配起来非常简单。以下是一套可以每天重复的流程。</p>
         <ul>

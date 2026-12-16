@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comment arrêter le changement de contexte avec un parking à distractions | VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/guides/how-to-stop-context-switching-distraction-parking-lot.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="canonical" href="https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/guides/how-to-stop-context-switching-distraction-parking-lot.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html">
 <meta name="description" content="Apprenez à arrêter le changement de contexte grâce à la méthode du parking à distractions : notez vos pensées, terminez votre sprint et restez concentré en télétravail.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Équipe éditoriale VeloFocus">
@@ -30,7 +95,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="Comment arrêter le changement de contexte avec un parking à distractions | VeloFocus">
   <meta property="og:description" content="Apprenez à arrêter le changement de contexte grâce à la méthode du parking à distractions : notez vos pensées, terminez votre sprint et restez concentré en télétravail.">
-<meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+<meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — Minuteur de concentration et espace de flow">
@@ -43,7 +108,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Comment arrêter le changement de contexte avec un parking à distractions | VeloFocus">
   <meta name="twitter:description" content="Apprenez à arrêter le changement de contexte grâce à la méthode du parking à distractions : notez vos pensées, terminez votre sprint et restez concentré en télétravail.">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <meta name="twitter:image:alt" content="VeloFocus — Minuteur de concentration et espace de flow">
 
   <script>
@@ -65,24 +130,24 @@
     "@graph": [
       {
         "@type": "Article",
-        "@id": "https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html#article",
+        "@id": "https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html#article",
         "headline": "Comment arrêter le changement de contexte avec un parking à distractions",
         "description": "Apprenez à arrêter le changement de contexte grâce à la méthode du parking à distractions : notez vos pensées, terminez votre sprint et restez concentré en télétravail.",
-        "image": ["https://burrell001-max.github.io/velofocus/og-image.png"],
+        "image": ["https://velofocus.xyz/og-image.png"],
         "author": {
           "@type": "Organization",
           "name": "Équipe éditoriale VeloFocus",
-          "url": "https://burrell001-max.github.io/velofocus/fr/about.html"
+          "url": "https://velofocus.xyz/fr/about.html"
         },
         "publisher": {
           "@type": "Organization",
           "name": "VeloFocus",
-          "url": "https://burrell001-max.github.io/velofocus/fr/",
-          "logo": { "@type": "ImageObject", "url": "https://burrell001-max.github.io/velofocus/favicon.svg" }
+          "url": "https://velofocus.xyz/fr/",
+          "logo": { "@type": "ImageObject", "url": "https://velofocus.xyz/favicon.svg" }
         },
         "datePublished": "2026-12-15",
         "dateModified": "2026-12-15",
-        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html" },
         "articleSection": "Attention et habitudes",
         "inLanguage": "fr",
         "isAccessibleForFree": true,
@@ -90,7 +155,7 @@
       },
       {
         "@type": "FAQPage",
-        "@id": "https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html#faq",
+        "@id": "https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html#faq",
         "mainEntity": [
           {
             "@type": "Question",
@@ -136,18 +201,19 @@
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html#breadcrumb",
+        "@id": "https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html#breadcrumb",
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://burrell001-max.github.io/velofocus/fr/" },
-          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://burrell001-max.github.io/velofocus/fr/guides/index.html" },
-          { "@type": "ListItem", "position": 3, "name": "Comment arrêter le changement de contexte avec un parking à distractions", "item": "https://burrell001-max.github.io/velofocus/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html" }
+          { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://velofocus.xyz/fr/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://velofocus.xyz/fr/guides/index.html" },
+          { "@type": "ListItem", "position": 3, "name": "Comment arrêter le changement de contexte avec un parking à distractions", "item": "https://velofocus.xyz/fr/guides/how-to-stop-context-switching-distraction-parking-lot.html" }
         ]
       }
     ]
   }
   </script>
-  <script src="../../i18n.js" defer></script>
   <script src="../../theme.js" defer></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667" crossorigin="anonymous"></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu principal</a>
@@ -166,7 +232,7 @@
           <span class="brand-tagline">Minuteur de concentration et espace de flow</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Navigation principale">
         <a href="../index.html">Minuteur</a>
         <a href="../how-to-use.html">Guide d’utilisation</a>
         <a href="../blog/index.html">Blog</a>

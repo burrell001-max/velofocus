@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>쿠키 정책 — VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/ko/cookie-policy.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/cookie-policy.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/cookie-policy.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/cookie-policy.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/cookie-policy.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/cookie-policy.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/cookie-policy.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/cookie-policy.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/cookie-policy.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/cookie-policy.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/cookie-policy.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/cookie-policy.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/ko/cookie-policy.html">
+  <link rel="canonical" href="https://velofocus.xyz/ko/cookie-policy.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/cookie-policy.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/cookie-policy.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/cookie-policy.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/cookie-policy.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/cookie-policy.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/cookie-policy.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/cookie-policy.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/cookie-policy.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/cookie-policy.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/cookie-policy.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/cookie-policy.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/ko/cookie-policy.html">
   <meta name="description" content="VeloFocus 쿠키 정책: 필수 브라우저 localStorage 환경설정과 타이머 상태, 분석 및 Google AdSense 제3자 광고 쿠키, 쿠키 관리·삭제 방법, 거부 링크와 연락처를 안내합니다.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
@@ -27,7 +92,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="쿠키 정책 — VeloFocus">
   <meta property="og:description" content="VeloFocus 쿠키 정책: 필수 브라우저 localStorage 환경설정과 타이머 상태, 분석 및 Google AdSense 제3자 광고 쿠키, 쿠키 관리·삭제 방법, 거부 링크와 연락처를 안내합니다.">
-  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — 추진력을 높이는 집중 타이머 및 플로우 워크스페이스">
@@ -35,7 +100,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="쿠키 정책 — VeloFocus">
   <meta name="twitter:description" content="VeloFocus 쿠키 정책: 필수 브라우저 localStorage 환경설정과 타이머 상태, 분석 및 Google AdSense 제3자 광고 쿠키, 쿠키 관리·삭제 방법, 거부 링크와 연락처를 안내합니다.">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <meta name="twitter:image:alt" content="VeloFocus — 추진력을 높이는 집중 타이머 및 플로우 워크스페이스">
   <script>
     (function () {
@@ -54,18 +119,18 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "쿠키 정책 — VeloFocus",
-  "url": "https://burrell001-max.github.io/velofocus/ko/cookie-policy.html",
+  "url": "https://velofocus.xyz/ko/cookie-policy.html",
   "inLanguage": "ko",
   "description": "VeloFocus가 필수 localStorage, 분석 및 Google AdSense 광고 쿠키를 사용하는 방법과 이를 조절하는 방법.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/ko/"
+    "url": "https://velofocus.xyz/ko/"
   }
 }
   </script>
-  <script src="../i18n.js" defer></script>
   <script src="../theme.js" defer></script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -84,7 +149,7 @@
           <span class="brand-tagline">고효율 집중 타이머 &amp; 플로우 워크스페이스</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="기본 탐색">
         <a href="index.html">타이머</a>
         <a href="how-to-use.html">사용 방법</a>
         <a href="blog/index.html">블로그</a>
@@ -125,7 +190,7 @@
 
   <main id="main" class="page-shell">
 
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+    <nav class="breadcrumb" aria-label="이동 경로">
       <ol>
         <li><a href="index.html">홈</a></li>
         <li aria-current="page">쿠키 정책</li>
@@ -150,7 +215,7 @@
         <li><strong>타이머 상태:</strong> 활성 모드, 남은 시간 또는 경과 시간, 현재 단계, 실행 중인 타이머 상태. 새로고침 후 카운트다운을 복구하는 데 사용합니다.</li>
         <li><strong>워크스페이스 데이터:</strong> 작업, 카테고리, 예상 스프린트, 완료한 스프린트, 루틴 템플릿, 방해 요소 보관함에 저장한 생각, 집중 기록.</li>
       </ul>
-      <p>이 값은 <code>burrell001-max.github.io</code>에서 사용하는 브라우저 저장 공간에 보관됩니다. 쿠키가 아니며 모든 웹 요청에 자동으로 첨부되지 않습니다. VeloFocus 설정의 <strong>모든 데이터 초기화</strong> 또는 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다. 데이터를 유지하려면 먼저 JSON 백업을 내보내세요.</p>
+      <p>이 값은 <code>velofocus.xyz</code>에서 사용하는 브라우저 저장 공간에 보관됩니다. 쿠키가 아니며 모든 웹 요청에 자동으로 첨부되지 않습니다. VeloFocus 설정의 <strong>모든 데이터 초기화</strong> 또는 브라우저의 사이트 데이터 삭제로 언제든 지울 수 있습니다. 데이터를 유지하려면 먼저 JSON 백업을 내보내세요.</p>
 
       <h2>2. 쿠키 및 유사 기술</h2>
       <p>쿠키는 웹사이트가 기기에 놓는 작은 텍스트 파일입니다. VeloFocus 자체는 자사 추적 쿠키, 광고 픽셀, 교차 사이트 분석 스크립트를 설정하지 않습니다. 하지만 호스팅, 광고, 동의 관리에 관여하는 제3자 서비스는 사이트를 방문할 때 쿠키, 웹 비콘, IP 주소, 기기 식별자를 사용할 수 있습니다.</p>

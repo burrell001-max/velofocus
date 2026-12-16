@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="ko" data-theme="dark">
+<html lang="ko" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>개인정보 처리방침 — VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/ko/privacy.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/privacy.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/privacy.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/privacy.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/privacy.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/privacy.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/privacy.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/privacy.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/privacy.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/privacy.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/privacy.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/privacy.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/ko/privacy.html">
+  <link rel="canonical" href="https://velofocus.xyz/ko/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/privacy.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/privacy.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/privacy.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/privacy.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/privacy.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/privacy.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/privacy.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/privacy.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/ko/privacy.html">
 <meta name="description" content="VeloFocus 개인정보 처리방침을 확인하세요. 브라우저 localStorage에 남는 정보, 쿠키와 Google AdSense 작동 방식, GDPR 및 CCPA 권리를 설명합니다.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
@@ -28,7 +93,7 @@
   <meta property="og:title" content="개인정보 처리방침 — VeloFocus">
   <meta property="og:description" content="VeloFocus 개인정보 처리방침을 확인하세요. 브라우저 localStorage에 남는 정보, 쿠키와 Google AdSense 작동 방식, GDPR 및 CCPA 권리를 설명합니다.">
 <meta property="og:locale" content="ko_KR">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="개인정보 처리방침 — VeloFocus">
   <meta name="twitter:description" content="VeloFocus 개인정보 처리방침을 확인하세요. 브라우저 localStorage에 남는 정보, 쿠키와 Google AdSense 작동 방식, GDPR 및 CCPA 권리를 설명합니다.">
   <script>
@@ -43,31 +108,37 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script src="../i18n.js" defer></script>
   <script src="../theme.js" defer></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://burrell001-max.github.io/velofocus/ko/privacy.html#webpage",
+  "@id": "https://velofocus.xyz/ko/privacy.html#webpage",
   "name": "개인정보 처리방침 — VeloFocus",
-  "url": "https://burrell001-max.github.io/velofocus/ko/privacy.html",
+  "url": "https://velofocus.xyz/ko/privacy.html",
   "inLanguage": "ko",
   "description": "VeloFocus 개인정보 처리방침을 확인하세요. 브라우저 localStorage에 남는 정보, 쿠키와 Google AdSense 작동 방식, GDPR 및 CCPA 권리를 설명합니다.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/ko/"
+    "url": "https://velofocus.xyz/ko/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/",
+    "url": "https://velofocus.xyz/",
     "email": "velofocus@outlook.com"
   }
 }
   </script>
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — 몰입을 높이는 집중 타이머 &amp; 플로우 워크스페이스">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — 몰입을 높이는 집중 타이머 &amp; 플로우 워크스페이스">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -86,7 +157,7 @@
           <span class="brand-tagline">고효율 집중 타이머 &amp; 플로우 워크스페이스</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="기본 탐색">
         <a href="index.html">타이머</a>
         <a href="how-to-use.html">사용 방법</a>
         <a href="blog/index.html">블로그</a>
@@ -143,7 +214,7 @@
       </div>
 
       <h2>1. 개요 및 범위</h2>
-      <p>이 개인정보 처리방침은 VeloFocus(“VeloFocus”, “당사”)가 <a href="https://burrell001-max.github.io/velofocus/">https://burrell001-max.github.io/velofocus/</a> 및 그 페이지(“사이트”)와 관련해 정보를 처리하는 방식을 설명합니다. 타이머 워크스페이스, 집중 가이드, 모든 신뢰 페이지에 적용됩니다. 당사가 통제하지 않는 제3자 웹사이트나 서비스에는 링크가 있더라도 적용되지 않습니다.</p>
+      <p>이 개인정보 처리방침은 VeloFocus(“VeloFocus”, “당사”)가 <a href="https://velofocus.xyz/">https://velofocus.xyz/</a> 및 그 페이지(“사이트”)와 관련해 정보를 처리하는 방식을 설명합니다. 타이머 워크스페이스, 집중 가이드, 모든 신뢰 페이지에 적용됩니다. 당사가 통제하지 않는 제3자 웹사이트나 서비스에는 링크가 있더라도 적용되지 않습니다.</p>
       <p>사이트를 사용하면 여기 설명된 관행에 동의하는 것으로 봅니다. 이 방침에 동의하지 않으면 사이트를 사용하지 마세요.</p>
 
       <h2>2. VeloFocus에서 생성하는 정보(localStorage)</h2>

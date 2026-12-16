@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="zh" data-theme="dark">
+<html lang="zh" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cookie 政策 — VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/zh/cookie-policy.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/cookie-policy.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/cookie-policy.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/cookie-policy.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/cookie-policy.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/cookie-policy.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/cookie-policy.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/cookie-policy.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/cookie-policy.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/cookie-policy.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/cookie-policy.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/cookie-policy.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/zh/cookie-policy.html">
+  <link rel="canonical" href="https://velofocus.xyz/zh/cookie-policy.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/cookie-policy.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/cookie-policy.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/cookie-policy.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/cookie-policy.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/cookie-policy.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/cookie-policy.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/cookie-policy.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/cookie-policy.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/cookie-policy.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/cookie-policy.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/cookie-policy.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/zh/cookie-policy.html">
   <meta name="description" content="VeloFocus Cookie 政策：必要的浏览器 localStorage 偏好与计时状态、分析与 Google AdSense 第三方广告 Cookie、如何管理或清除 Cookie、退出个性化广告的链接以及联系方式。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
@@ -27,7 +92,7 @@
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="Cookie 政策 — VeloFocus">
   <meta property="og:description" content="VeloFocus Cookie 政策：必要的浏览器 localStorage 偏好与计时状态、分析与 Google AdSense 第三方广告 Cookie、如何管理或清除 Cookie、退出个性化广告的链接以及联系方式。">
-  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
@@ -35,7 +100,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Cookie 政策 — VeloFocus">
   <meta name="twitter:description" content="VeloFocus Cookie 政策：必要的浏览器 localStorage 偏好与计时状态、分析与 Google AdSense 第三方广告 Cookie、如何管理或清除 Cookie、退出个性化广告的链接以及联系方式。">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <meta name="twitter:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
   <script>
     (function () {
@@ -49,23 +114,23 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script src="../i18n.js" defer></script>
   <script src="../theme.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Cookie 政策 — VeloFocus",
-  "url": "https://burrell001-max.github.io/velofocus/zh/cookie-policy.html",
+  "url": "https://velofocus.xyz/zh/cookie-policy.html",
   "inLanguage": "zh",
   "description": "介绍 VeloFocus 如何使用必要的 localStorage、分析与 Google AdSense 广告 Cookie，以及如何控制它们。",
   "isPartOf": {
     "@type": "WebSite",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/"
+    "url": "https://velofocus.xyz/"
   }
 }
   </script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -84,7 +149,7 @@
           <span class="brand-tagline">高动能专注计时器与心流工作区</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="主导航">
         <a href="index.html">计时器</a>
         <a href="how-to-use.html">使用方法</a>
         <a href="blog/index.html">博客</a>
@@ -149,7 +214,7 @@
         <li><strong>计时器状态：</strong>当前模式、剩余或已用时间、当前阶段以及运行状态，以便页面刷新后恢复倒计时。</li>
         <li><strong>工作区数据：</strong>任务、分类、预估、已完成的冲刺、例行模板、分心停车场中的便签以及保存的专注历史。</li>
       </ul>
-      <p>这些数据保存在浏览器中与 <code>burrell001-max.github.io</code> 对应的站点存储空间里。它们不是 Cookie，不会自动附加到每一次网络请求。你可以随时在 VeloFocus 设置中使用<strong>重置所有数据</strong>，或清除浏览器的网站数据来删除它们。如果想保留数据，请先导出 JSON 备份。</p>
+      <p>这些数据保存在浏览器中与 <code>velofocus.xyz</code> 对应的站点存储空间里。它们不是 Cookie，不会自动附加到每一次网络请求。你可以随时在 VeloFocus 设置中使用<strong>重置所有数据</strong>，或清除浏览器的网站数据来删除它们。如果想保留数据，请先导出 JSON 备份。</p>
 
       <h2>2. Cookie 和类似技术</h2>
       <p>Cookie 是网站放在你设备上的一小段文本文件。VeloFocus 本身不会设置第一方跟踪 Cookie、广告像素或跨网站分析脚本。不过，参与托管、广告或同意管理的第三方服务在你访问本网站时，可能使用 Cookie、网络信标、IP 地址或设备标识符。</p>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="dark">
+<html lang="hi" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,25 +9,90 @@
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
   <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/hi/cookie-policy.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/cookie-policy.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/cookie-policy.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/cookie-policy.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/cookie-policy.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/cookie-policy.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/cookie-policy.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/cookie-policy.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/cookie-policy.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/cookie-policy.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/cookie-policy.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/cookie-policy.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/hi/cookie-policy.html">
+  <link rel="canonical" href="https://velofocus.xyz/hi/cookie-policy.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/cookie-policy.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/cookie-policy.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/cookie-policy.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/cookie-policy.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/cookie-policy.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/cookie-policy.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/cookie-policy.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/cookie-policy.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/cookie-policy.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/cookie-policy.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/cookie-policy.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/hi/cookie-policy.html">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VeloFocus">
   <meta property="og:title" content="कुकी नीति — VeloFocus">
   <meta property="og:description" content="VeloFocus कुकी नीति: ज़रूरी ब्राउज़र localStorage वरीयताएँ और टाइमर स्थिति, एनालिटिक्स और Google AdSense विज्ञापन कुकीज़, कुकीज़ प्रबंधित या साफ़ करने का तरीका, ऑप्ट-आउट लिंक और संपर्क।">
-  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="VeloFocus — उच्च गति फोकस टाइमर और फ़्लो वर्कस्पेस">
@@ -35,7 +100,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="कुकी नीति — VeloFocus">
   <meta name="twitter:description" content="VeloFocus कुकी नीति: ज़रूरी ब्राउज़र localStorage वरीयताएँ और टाइमर स्थिति, एनालिटिक्स और Google AdSense विज्ञापन कुकीज़, कुकीज़ प्रबंधित या साफ़ करने का तरीका, ऑप्ट-आउट लिंक और संपर्क।">
-  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
   <meta name="twitter:image:alt" content="VeloFocus — उच्च गति फोकस टाइमर और फ़्लो वर्कस्पेस">
   <script>
     (function () {
@@ -49,23 +114,23 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script src="../i18n.js" defer></script>
   <script src="../theme.js" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "कुकी नीति — VeloFocus",
-  "url": "https://burrell001-max.github.io/velofocus/hi/cookie-policy.html",
+  "url": "https://velofocus.xyz/hi/cookie-policy.html",
   "inLanguage": "hi",
   "description": "VeloFocus ज़रूरी localStorage, एनालिटिक्स और Google AdSense विज्ञापन कुकीज़ का उपयोग कैसे करता है और आप उन्हें कैसे नियंत्रित कर सकते हैं।",
   "isPartOf": {
     "@type": "WebSite",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/"
+    "url": "https://velofocus.xyz/"
   }
 }
   </script>
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
@@ -149,7 +214,7 @@
         <li><strong>टाइमर स्थिति:</strong> सक्रिय मोड, बचा या बीता समय, मौजूदा चरण और चलती टाइमर स्थिति, ताकि पेज रीफ़्रेश के बाद उलटी गिनती फिर से शुरू हो सके।</li>
         <li><strong>वर्कस्पेस डेटा:</strong> टास्क, श्रेणियाँ, अनुमान, पूरे स्प्रिंट, रूटीन टेम्पलेट, डिस्ट्रैक्शन पार्किंग लॉट में पार्क किए गए विचार और सेव फोकस इतिहास।</li>
       </ul>
-      <p>ये मान आपके ब्राउज़र प्रोफ़ाइल में <code>burrell001-max.github.io</code> ओरिजिन के लिए रहते हैं। ये कुकीज़ नहीं हैं और हर वेब अनुरोध के साथ अपने आप नहीं भेजे जाते। आप इन्हें कभी भी VeloFocus सेटिंग्स में <strong>सारा डेटा रीसेट करें</strong> से या ब्राउज़र में साइट डेटा साफ़ करके मिटा सकते हैं। डेटा बचाना हो तो पहले JSON बैकअप एक्सपोर्ट करें।</p>
+      <p>ये मान आपके ब्राउज़र प्रोफ़ाइल में <code>velofocus.xyz</code> ओरिजिन के लिए रहते हैं। ये कुकीज़ नहीं हैं और हर वेब अनुरोध के साथ अपने आप नहीं भेजे जाते। आप इन्हें कभी भी VeloFocus सेटिंग्स में <strong>सारा डेटा रीसेट करें</strong> से या ब्राउज़र में साइट डेटा साफ़ करके मिटा सकते हैं। डेटा बचाना हो तो पहले JSON बैकअप एक्सपोर्ट करें।</p>
 
       <h2>2. कुकीज़ और समान तकनीकें</h2>
       <p>कुकी एक छोटी टेक्स्ट फ़ाइल है जिसे कोई वेबसाइट आपके डिवाइस पर रखती है। VeloFocus खुद फ़र्स्ट-पार्टी ट्रैकिंग कुकीज़, विज्ञापन पिक्सेल या क्रॉस-साइट एनालिटिक्स स्क्रिप्ट सेट नहीं करता। लेकिन होस्टिंग, विज्ञापन या सहमति प्रबंधन में शामिल तीसरे पक्ष आपके साइट पर आने पर कुकीज़, वेब बीकन, IP पते या डिवाइस पहचानकर्ता इस्तेमाल कर सकते हैं।</p>

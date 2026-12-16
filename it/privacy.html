@@ -1,22 +1,87 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it" data-theme="dark" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Informativa sulla privacy — VeloFocus</title>
-  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/it/privacy.html">
-  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/privacy.html">
-  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/privacy.html">
-  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/privacy.html">
-  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/privacy.html">
-  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/privacy.html">
-  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/privacy.html">
-  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/privacy.html">
-  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/privacy.html">
-  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/privacy.html">
-  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/privacy.html">
-  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/privacy.html">
-  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/it/privacy.html">
+  <link rel="canonical" href="https://velofocus.xyz/it/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://velofocus.xyz/privacy.html">
+  <link rel="alternate" hreflang="es" href="https://velofocus.xyz/es/privacy.html">
+  <link rel="alternate" hreflang="fr" href="https://velofocus.xyz/fr/privacy.html">
+  <link rel="alternate" hreflang="de" href="https://velofocus.xyz/de/privacy.html">
+  <link rel="alternate" hreflang="pt" href="https://velofocus.xyz/pt/privacy.html">
+  <link rel="alternate" hreflang="it" href="https://velofocus.xyz/it/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://velofocus.xyz/ja/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://velofocus.xyz/ko/privacy.html">
+  <link rel="alternate" hreflang="zh" href="https://velofocus.xyz/zh/privacy.html">
+  <link rel="alternate" hreflang="hi" href="https://velofocus.xyz/hi/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://velofocus.xyz/privacy.html">
+  <script>
+    (function () {
+      var SUPPORTED = ['en', 'es', 'fr', 'de', 'pt', 'it', 'ja', 'ko', 'zh', 'hi'];
+      var RTL = ['ar', 'he', 'fa', 'ur'];
+      var KEY = 'velofocus.lang.v1';
+      var root = document.documentElement;
+      var current = String(root.lang || 'en').toLowerCase().split('-')[0];
+      if (RTL.indexOf(current) !== -1) root.setAttribute('dir', 'rtl');
+      function target(lang) {
+        var link = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
+        if (!link) return '';
+        var href = link.getAttribute('href') || '';
+        var url;
+        try { url = new URL(href, location.href); } catch (error) { return href; }
+        var prefix = '';
+        var marker = '/' + current + '/';
+        var at = location.pathname.indexOf(marker);
+        if (current !== 'en' && at !== -1) {
+          prefix = location.pathname.slice(0, at);
+        } else {
+          var canon = document.querySelector('link[rel="canonical"]');
+          if (canon) {
+            try {
+              var cp = new URL(canon.getAttribute('href') || '', location.href).pathname;
+              if (location.pathname.length >= cp.length && location.pathname.slice(-cp.length) === cp) {
+                prefix = location.pathname.slice(0, location.pathname.length - cp.length);
+              }
+            } catch (error) { /* ignore */ }
+          }
+        }
+        return (prefix + url.pathname).replace(/\/{2,}/g, '/') + location.hash;
+      }
+      function switchTo(lang) {
+        if (lang === current) return false;
+        var href = target(lang);
+        if (!href) return false;
+        location.replace(href);
+        return true;
+      }
+      try {
+        var params = new URLSearchParams(location.search);
+        var requested = params.get('lang');
+        if (requested) {
+          requested = requested.toLowerCase().split('-')[0];
+          if (SUPPORTED.indexOf(requested) !== -1) {
+            localStorage.setItem(KEY, requested);
+            if (switchTo(requested)) return;
+          }
+          params.delete('lang');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } else if (current === 'en') {
+          var saved = localStorage.getItem(KEY);
+          if (saved && SUPPORTED.indexOf(saved) !== -1 && saved !== 'en' && switchTo(saved)) return;
+        }
+      } catch (error) { /* storage or URL API unavailable */ }
+      document.addEventListener('click', function (event) {
+        var link = event.target && event.target.closest ? event.target.closest('a[hreflang]') : null;
+        if (!link) return;
+        var lang = String(link.getAttribute('hreflang') || '').toLowerCase().split('-')[0];
+        if (SUPPORTED.indexOf(lang) === -1) return;
+        try { localStorage.setItem(KEY, lang); } catch (error) { /* ignore */ }
+      });
+    })();
+  </script>
+  <meta property="og:url" content="https://velofocus.xyz/it/privacy.html">
 <meta name="description" content="Leggi l'Informativa sulla privacy di VeloFocus: cosa resta nel localStorage del browser, come possono funzionare i cookie e Google AdSense e i tuoi diritti GDPR e CCPA.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
@@ -28,7 +93,7 @@
   <meta property="og:title" content="Informativa sulla privacy — VeloFocus">
   <meta property="og:description" content="Leggi l'Informativa sulla privacy di VeloFocus: cosa resta nel localStorage del browser, come possono funzionare i cookie e Google AdSense e i tuoi diritti GDPR e CCPA.">
 <meta property="og:locale" content="it_IT">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Informativa sulla privacy — VeloFocus">
   <meta name="twitter:description" content="Leggi l'Informativa sulla privacy di VeloFocus: cosa resta nel localStorage del browser, come possono funzionare i cookie e Google AdSense e i tuoi diritti GDPR e CCPA.">
   <script>
@@ -43,31 +108,37 @@
     })();
   </script>
   <link rel="stylesheet" href="../styles.css">
-  <script src="../i18n.js" defer></script>
   <script src="../theme.js" defer></script>
 
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://burrell001-max.github.io/velofocus/it/privacy.html#webpage",
+  "@id": "https://velofocus.xyz/it/privacy.html#webpage",
   "name": "Informativa sulla privacy — VeloFocus",
-  "url": "https://burrell001-max.github.io/velofocus/it/privacy.html",
+  "url": "https://velofocus.xyz/it/privacy.html",
   "inLanguage": "it",
   "description": "Leggi l'Informativa sulla privacy di VeloFocus: cosa resta nel localStorage del browser, come possono funzionare i cookie e Google AdSense e i tuoi diritti GDPR e CCPA.",
   "isPartOf": {
     "@type": "WebSite",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/it/"
+    "url": "https://velofocus.xyz/it/"
   },
   "publisher": {
     "@type": "Organization",
     "name": "VeloFocus",
-    "url": "https://burrell001-max.github.io/velofocus/",
+    "url": "https://velofocus.xyz/",
     "email": "velofocus@outlook.com"
   }
 }
   </script>
+  <meta property="og:image" content="https://velofocus.xyz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — Timer di concentrazione ad alto ritmo e spazio di lavoro per il flusso">
+  <meta name="twitter:image" content="https://velofocus.xyz/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — Timer di concentrazione ad alto ritmo e spazio di lavoro per il flusso">
+  <meta name="google-adsense-account" content="ca-pub-5783852883880667">
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto principale</a>
@@ -86,7 +157,7 @@
           <span class="brand-tagline">Timer di concentrazione e spazio di lavoro per il flow</span>
         </span>
       </a>
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Navigazione principale">
         <a href="index.html">Timer</a>
         <a href="how-to-use.html">Come usare</a>
         <a href="blog/index.html">Blog</a>
@@ -143,7 +214,7 @@
       </div>
 
       <h2>1. Panoramica e ambito</h2>
-      <p>La presente Informativa sulla privacy spiega come VeloFocus (“VeloFocus”, “noi” o “nostro”) gestisce le informazioni in relazione al sito web disponibile all'indirizzo <a href="https://burrell001-max.github.io/velofocus/">https://burrell001-max.github.io/velofocus/</a> e alle sue pagine (il “Sito”). Si applica allo spazio di lavoro del timer, alla guida alla concentrazione e a tutte le pagine legali e di fiducia. Non si applica a siti o servizi di terze parti che non controlliamo, anche quando inseriamo link che vi rimandano.</p>
+      <p>La presente Informativa sulla privacy spiega come VeloFocus (“VeloFocus”, “noi” o “nostro”) gestisce le informazioni in relazione al sito web disponibile all'indirizzo <a href="https://velofocus.xyz/">https://velofocus.xyz/</a> e alle sue pagine (il “Sito”). Si applica allo spazio di lavoro del timer, alla guida alla concentrazione e a tutte le pagine legali e di fiducia. Non si applica a siti o servizi di terze parti che non controlliamo, anche quando inseriamo link che vi rimandano.</p>
       <p>Utilizzando il Sito, prendi atto delle pratiche descritte qui. Se non sei d'accordo con questa informativa, ti preghiamo di non utilizzare il Sito.</p>
 
       <h2>2. Informazioni che crei in VeloFocus (localStorage)</h2>

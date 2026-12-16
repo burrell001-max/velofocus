@@ -7,7 +7,19 @@
   var toggle = document.getElementById('themeToggle');
   var meta = document.getElementById('metaThemeColor');
   var langCode = String(root.lang || 'en').toLowerCase().split('-')[0];
-  var dict = (window.VELOFOCUS_I18N && (window.VELOFOCUS_I18N[langCode] || window.VELOFOCUS_I18N.en)) || {};
+  var THEME_LABELS = {
+    en: { 'theme.toggleLabel': 'Dark mode', 'theme.switchLight': 'Switch to light mode', 'theme.switchDark': 'Switch to dark mode' },
+    es: { 'theme.toggleLabel': 'Modo oscuro', 'theme.switchLight': 'Cambiar a modo claro', 'theme.switchDark': 'Cambiar a modo oscuro' },
+    fr: { 'theme.toggleLabel': 'Mode sombre', 'theme.switchLight': 'Passer en mode clair', 'theme.switchDark': 'Passer en mode sombre' },
+    de: { 'theme.toggleLabel': 'Dunkler Modus', 'theme.switchLight': 'Zu hellem Modus wechseln', 'theme.switchDark': 'Zu dunklem Modus wechseln' },
+    pt: { 'theme.toggleLabel': 'Modo escuro', 'theme.switchLight': 'Mudar para o modo claro', 'theme.switchDark': 'Mudar para o modo escuro' },
+    it: { 'theme.toggleLabel': 'Modalità scura', 'theme.switchLight': 'Passa alla modalità chiara', 'theme.switchDark': 'Passa alla modalità scura' },
+    ja: { 'theme.toggleLabel': 'ダークモード', 'theme.switchLight': 'ライトモードに切り替える', 'theme.switchDark': 'ダークモードに切り替える' },
+    ko: { 'theme.toggleLabel': '다크 모드', 'theme.switchLight': '라이트 모드로 전환', 'theme.switchDark': '다크 모드로 전환' },
+    zh: { 'theme.toggleLabel': '深色模式', 'theme.switchLight': '切换到浅色模式', 'theme.switchDark': '切换到深色模式' },
+    hi: { 'theme.toggleLabel': 'डार्क मोड', 'theme.switchLight': 'लाइट मोड चालू करें', 'theme.switchDark': 'डार्क मोड चालू करें' }
+  };
+  var dict = (window.VELOFOCUS_I18N && (window.VELOFOCUS_I18N[langCode] || window.VELOFOCUS_I18N.en)) || THEME_LABELS[langCode] || THEME_LABELS.en;
 
   function label(key, fallback) {
     return typeof dict[key] === 'string' ? dict[key] : fallback;
