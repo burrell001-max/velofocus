@@ -938,6 +938,41 @@
     return Math.max(0, elapsed);
   }
 
+  function timerElapsedSeconds(now) {
+    const t = state && state.timer;
+    if (!t) return 0;
+    const at = now || Date.now();
+    if (state.mode === 'flow' || t.phase === 'overtime') {
+      if (t.status === 'running') return Math.max(0, Math.floor(flowElapsedSeconds(at)));
+      return Math.max(0, Math.floor(toNum(t.elapsedSec) || 0));
+    }
+    const duration = Math.max(0, toNum(t.durationSec) || 0);
+    if (!duration) return 0;
+    let remaining;
+    if (t.status === 'running' && toNum(t.endsAt) !== null) {
+      remaining = Math.max(0, Math.ceil((t.endsAt - at) / 1000));
+    } else {
+      remaining = Math.max(0, toNum(t.remainingSec) || 0);
+    }
+    return Math.max(0, Math.min(duration, duration - remaining));
+  }
+
+  function trackTimerAction(action, elapsedSeconds) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      if (!Array.isArray(window.dataLayer)) return;
+      window.dataLayer.push({
+        event: 'timer_action',
+        timer_action: action,
+        timer_mode: (state && state.mode) ? state.mode : 'sprint',
+        elapsed_seconds: Math.max(0, Math.floor(toNum(elapsedSeconds) || 0)),
+        page_lang: PAGE_LANG
+      });
+    } catch (error) {
+      /* Analytics must never break the timer. */
+    }
+  }
+
   function updateClockDisplay(now, force) {
     const t = state.timer;
     const isCountUp = state.mode === 'flow' || t.phase === 'overtime';
@@ -1714,6 +1749,7 @@
     save();
     renderTimerAll();
     clearEndTimer();
+    trackTimerAction('complete', focusSec);
 
     if (restored) {
       showToast(tr('focus.restoredToast', { min: focusMin }));
@@ -1748,6 +1784,7 @@
     save();
     renderTimerAll(now);
     scheduleEnd();
+    trackTimerAction('start', 0);
     const breakLabel = tr(longBreak ? 'break.typeLong' : 'break.typeShort');
     showToast(tr('break.startToast', { type: breakLabel, min: breakMin }));
     announce(tr('break.startAnnounce', { type: breakLabel, min: breakMin }));
@@ -1768,6 +1805,7 @@
     t.flowStartedAt = now;
     save();
     renderTimerAll(now);
+    trackTimerAction('start', 0);
     showToast(tr('ot.startedToast'));
     announce(tr('ot.startedAnnounce'));
   }
@@ -1814,7 +1852,10 @@
     save();
     renderTimerAll(now);
     clearEndTimer();
-    if (autoStart) scheduleEnd();
+    if (autoStart) {
+      scheduleEnd();
+      trackTimerAction('start', 0);
+    }
     if (minutes >= 1) {
       showToast(tr('ot.savedToast', { min: minutes }));
       announce(tr('ot.savedAnnounce', { min: minutes }));
@@ -1834,11 +1875,13 @@
   function completeBreak(restored) {
     const t = state.timer;
     const wasLong = t.phase === 'longBreak' || state.sprintCycle >= CYCLE_LENGTH;
+    const breakSec = t.durationSec || phaseDurationFor(state, t.phase);
     if (wasLong) state.sprintCycle = 0;
     state.timer = makeIdleTimer(state);
     save();
     renderTimerAll();
     clearEndTimer();
+    trackTimerAction('complete', breakSec);
 
     if (restored) {
       showToast(tr('break.restoredToast'));
@@ -1855,6 +1898,7 @@
   function resetTimer() {
     const t = state.timer;
     const now = Date.now();
+    const elapsedBeforeReset = timerElapsedSeconds(now);
     clearEndTimer();
 
     if (state.mode === 'flow') {
@@ -1880,6 +1924,7 @@
         save();
         renderTimerAll();
       }
+      trackTimerAction('reset', elapsedBeforeReset);
       return;
     }
 
@@ -1891,7 +1936,9 @@
         renderTimerAll();
         showToast(tr('break.skippedToast'));
         announce(tr('break.skippedAnnounce'));
+        trackTimerAction('reset', elapsedBeforeReset);
       } else {
+        trackTimerAction('reset', elapsedBeforeReset);
         finishOvertime();
       }
       return;
@@ -1905,6 +1952,7 @@
       renderTimerAll();
       showToast(tr('break.skippedToast'));
       announce(tr('break.skippedAnnounce'));
+      trackTimerAction('reset', elapsedBeforeReset);
       return;
     }
 
@@ -1916,6 +1964,7 @@
       showToast(tr('timer.resetToast'));
       announce(tr('timer.resetAnnounce', { time: formatTime(state.timer.durationSec) }));
     }
+    trackTimerAction('reset', elapsedBeforeReset);
   }
 
   function toggleTimer() {
@@ -1931,16 +1980,19 @@
         save();
         renderTimerAll(now);
         announce(tr('flow.pausedAnnounce', { time: formatTime(Math.floor(elapsed)) }));
+        trackTimerAction('pause', elapsed);
         return;
       }
       SoundEngine.activate();
       requestNotifyPermission();
+      const elapsedBeforeStart = Math.max(0, toNum(t.elapsedSec) || 0);
       t.flowStartedAt = now;
       if (t.status === 'idle') t.elapsedSec = toNum(t.elapsedSec) || 0;
       t.status = 'running';
       save();
       renderTimerAll(now);
       announce(tr('flow.startedAnnounce'));
+      trackTimerAction('start', elapsedBeforeStart);
       return;
     }
 
@@ -1950,20 +2002,24 @@
         return;
       }
       if (t.status === 'running') {
-        t.elapsedSec = flowElapsedSeconds(now);
+        const elapsed = flowElapsedSeconds(now);
+        t.elapsedSec = elapsed;
         t.flowStartedAt = null;
         t.status = 'paused';
         save();
         renderTimerAll(now);
         announce(tr('ot.pausedAnnounce', { time: formatTime(Math.floor(t.elapsedSec)) }));
+        trackTimerAction('pause', elapsed);
         return;
       }
       SoundEngine.activate();
+      const elapsedBeforeResume = Math.max(0, toNum(t.elapsedSec) || 0);
       t.flowStartedAt = now;
       t.status = 'running';
       save();
       renderTimerAll(now);
       announce(tr('ot.resumedAnnounce'));
+      trackTimerAction('start', elapsedBeforeResume);
       return;
     }
 
@@ -1973,6 +2029,7 @@
         tick(false);
         return;
       }
+      const elapsed = timerElapsedSeconds(now);
       clearEndTimer();
       t.remainingSec = Math.max(1, Math.ceil(remainingMs / 1000));
       t.endsAt = null;
@@ -1980,12 +2037,14 @@
       save();
       renderTimerAll(now);
       announce(tr('timer.pausedAnnounce', { time: formatTime(t.remainingSec) }));
+      trackTimerAction('pause', elapsed);
       return;
     }
 
     const fallbackDur = Math.max(1, t.durationSec || phaseDurationFor(state, t.phase));
     let remaining = clampInt(t.remainingSec, 1, fallbackDur, fallbackDur);
     if (!remaining || remaining < 1) remaining = fallbackDur;
+    const elapsedBeforeRun = Math.max(0, fallbackDur - remaining);
     SoundEngine.activate();
     requestNotifyPermission();
     t.durationSec = fallbackDur;
@@ -1996,6 +2055,7 @@
     renderTimerAll(now);
     scheduleEnd();
     announce(tr(t.phase === 'focus' ? 'timer.focusStartedAnnounce' : 'timer.breakStartedAnnounce', { time: formatTime(remaining) }));
+    trackTimerAction('start', elapsedBeforeRun);
   }
 
   function switchMode(mode) {
