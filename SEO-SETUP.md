@@ -63,6 +63,13 @@ The helper reads `sitemap.xml` and POSTs to `https://api.indexnow.org/indexnow`.
 - The live container loads Google Analytics 4 (`G-8JBB1T443X`) once. It has no AdSense tag, so the AdSense loader in the content pages is the only one.
 - Manage analytics and marketing tags in the Google Tag Manager interface. Publish a container version after each change.
 
-## 7. Re-submit after changes
+## 7. GoatCounter analytics
+
+- Page-view analytics use GoatCounter at `https://velofocus.goatcounter.com/count`.
+- The async loader `https://gc.zgo.at/count.js` is placed once at the end of the `<body>` on all 130 public HTML pages, using HTTPS.
+- Do not add another GoatCounter loader. Keep `GTM-K8RH97JL` and the AdSense loader in the `<head>` unchanged.
+- View stats in the GoatCounter dashboard at `https://velofocus.goatcounter.com/`. The script is cookieless and counts page views only.
+
+## 8. Re-submit after changes
 
 Whenever pages change, run `python indexnow.py` after the GitHub Pages deploy finishes, and check the sitemap status in Search Console and Bing Webmaster Tools.
