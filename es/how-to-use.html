@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cómo usar VeloFocus — Guía de temporizador, tareas, modo Zen, sonido y datos</title>
+  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/es/how-to-use.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/how-to-use.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/how-to-use.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/how-to-use.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/how-to-use.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/how-to-use.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/how-to-use.html">
+  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/how-to-use.html">
+  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/how-to-use.html">
+  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/how-to-use.html">
+  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/how-to-use.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/how-to-use.html">
+  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/es/how-to-use.html">
+  <meta name="description" content="Guía paso a paso de VeloFocus: inicia sesiones 25/5, 50/10, 15/5 y de flujo, usa las tareas y el Aparcamiento de distracciones, activa el modo Zen y el bloqueo de pantalla, ajusta los paisajes sonoros, exporta datos CSV/JSON y usa los atajos de teclado.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VeloFocus">
+  <meta property="og:title" content="Cómo usar VeloFocus — Guía de temporizador, tareas, modo Zen, sonido y datos">
+  <meta property="og:description" content="Guía paso a paso de VeloFocus: inicia sesiones 25/5, 50/10, 15/5 y de flujo, usa las tareas y el Aparcamiento de distracciones, activa el modo Zen y el bloqueo de pantalla, ajusta los paisajes sonoros, exporta datos CSV/JSON y usa los atajos de teclado.">
+  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — Temporizador de enfoque de alto impulso y espacio de flow">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo usar VeloFocus — Guía de temporizador, tareas, modo Zen, sonido y datos">
+  <meta name="twitter:description" content="Guía paso a paso de VeloFocus: inicia sesiones 25/5, 50/10, 15/5 y de flujo, usa las tareas y el Aparcamiento de distracciones, activa el modo Zen y el bloqueo de pantalla, ajusta los paisajes sonoros, exporta datos CSV/JSON y usa los atajos de teclado.">
+  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — Temporizador de enfoque de alto impulso y espacio de flow">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = window.localStorage.getItem('velofocus.theme.v1');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Cómo usar VeloFocus",
+  "description": "Guía paso a paso para iniciar sesiones de concentración, gestionar tareas y distracciones, usar el modo Zen, ajustar los paisajes sonoros, exportar datos y usar los atajos de teclado de VeloFocus.",
+  "url": "https://burrell001-max.github.io/velofocus/es/how-to-use.html",
+  "inLanguage": "es",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Inicia una sesión de concentración",
+      "text": "Elige 25/5, 50/10, 15/5 o Estado de flujo y pulsa Iniciar concentración o la barra espaciadora."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Usa las tareas y el Aparcamiento de distracciones",
+      "text": "Añade una tarea con categoría y estimación de sprints, actívala y aparca las ideas sueltas en el aparcamiento."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Activa el modo Zen y el bloqueo de pantalla",
+      "text": "Haz clic en el icono de expandir de la tarjeta del temporizador para entrar en modo Zen. El bloqueo de pantalla se solicita automáticamente mientras el temporizador está en marcha."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Ajusta los paisajes sonoros",
+      "text": "Configura los volúmenes de ruido marrón, lluvia y campana con los deslizadores y pulsa M para silenciar."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Exporta los datos",
+      "text": "Usa Exportar historial (CSV) para las sesiones y Exportar copia de seguridad (.json) en Ajustes para una copia completa."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Usa los atajos de teclado",
+      "text": "Espacio inicia o pausa, R reinicia o termina, M silencia y Esc sale del modo Zen."
+    }
+  ]
+}
+  </script>
+  <script src="../i18n.js" defer></script>
+  <script src="../theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Inicio de VeloFocus">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+          <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Velo<span>Focus</span></span>
+          <span class="brand-tagline">Temporizador de enfoque de alto impulso y espacio de flow</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">Temporizador</a>
+        <a href="how-to-use.html" aria-current="page">Cómo usar</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="about.html">Acerca de</a>
+        <a href="contact.html">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Modo oscuro" title="Cambiar al modo claro">
+          <span class="theme-track" aria-hidden="true">
+            <svg class="theme-opt sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6 6.2 6.2M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+            </svg>
+            <span class="theme-thumb"></span>
+            <svg class="theme-opt moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z"/>
+            </svg>
+          </span>
+        </button>
+        <details class="lang-switch">
+          <summary aria-label="Idioma: Español"><span aria-hidden="true">🌐</span> ES</summary>
+          <ul class="lang-menu">
+          <li><a href="../how-to-use.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="how-to-use.html" hreflang="es" lang="es" aria-current="true">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/how-to-use.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../de/how-to-use.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/how-to-use.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/how-to-use.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="../ja/how-to-use.html" hreflang="ja" lang="ja">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/how-to-use.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="../zh/how-to-use.html" hreflang="zh" lang="zh">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/how-to-use.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <nav class="breadcrumb" aria-label="Migas de pan">
+      <ol>
+        <li><a href="index.html">Inicio</a></li>
+        <li aria-current="page">Cómo usar</li>
+      </ol>
+    </nav>
+
+    <header class="page-hero">
+      <p class="eyebrow">Cómo usar VeloFocus</p>
+      <h1>Guía completa del <em>temporizador de concentración y espacio de flow</em>.</h1>
+      <p class="page-lead">VeloFocus empieza en un solo paso y se aparta de tu camino mientras trabajas. Esta guía muestra cómo usar las sesiones 25/5, 50/10, 15/5 y de flujo, gestionar las tareas y el Aparcamiento de distracciones, activar el modo Zen, ajustar el paisaje sonoro, exportar tus datos y controlar el temporizador con el teclado.</p>
+      <div class="page-meta">
+        <span class="meta-pill">No necesitas cuenta</span>
+        <span class="meta-pill">Funciona en tu navegador</span>
+        <span class="meta-pill">Todos los datos son locales</span>
+      </div>
+    </header>
+
+    <article class="page-card prose">
+      <h2 id="session-modes">1. Inicia una sesión de concentración: 25/5, 50/10, 15/5 o flujo</h2>
+      <p>Abre el <a href="index.html">temporizador de VeloFocus</a>. En la parte superior del espacio de trabajo verás los botones de modo. Elige el ritmo que mejor encaje con la tarea y pulsa <strong>Iniciar concentración</strong> (o la barra espaciadora). Todos los modos cronometrados alternan un bloque de concentración con un descanso corto; el descanso largo llega después de completar cuatro bloques de concentración.</p>
+
+      <h3>25/5 — Sprint de velocidad</h3>
+      <ol>
+        <li>Selecciona <strong>Sprint de velocidad (25/5)</strong>. Es el modo predeterminado.</li>
+        <li>Añade una tarea en la Cola de tareas y haz clic en ella para convertirla en la tarea activa. Si aún no tienes tareas, también puedes empezar.</li>
+        <li>Pulsa <strong>Iniciar concentración</strong>. Trabaja durante 25 minutos mientras el anillo cuenta atrás y el título de la pestaña muestra el tiempo restante.</li>
+        <li>Cuando suene la campana, toma el descanso de 5 minutos o elige <strong>Seguir en flujo (Tiempo extra)</strong> para continuar más allá de 00:00. Después de cuatro sprints, toma el descanso largo.</li>
+      </ol>
+      <p><strong>Ideal para:</strong> empezar cuando sientes resistencia, resolver tareas pequeñas, estudiar en bloques cortos y mantener un ritmo estable durante el día.</p>
+
+      <h3>50/10 — Trabajo profundo</h3>
+      <ol>
+        <li>Selecciona <strong>Trabajo profundo (50/10)</strong> antes de empezar. Cambiar de modo reinicia el temporizador actual.</li>
+        <li>Elige una tarea exigente que necesite un bloque largo, como escribir, programar, diseñar o preparar un examen.</li>
+        <li>Pulsa <strong>Iniciar concentración</strong> y trabaja durante 50 minutos sin interrupciones.</li>
+        <li>Cuando suene la campana, aléjate de la pantalla durante el descanso de 10 minutos. Ponte de pie, estira el cuerpo y mira hacia la distancia.</li>
+      </ol>
+      <p><strong>Ideal para:</strong> trabajo que exige mucha concentración y en el que una campana a los 25 minutos cortaría tu impulso. Deja el móvil fuera de tu alcance antes de empezar.</p>
+
+      <h3>15/5 — Reinicio rápido</h3>
+      <ol>
+        <li>Selecciona <strong>Reinicio rápido (15/5)</strong>.</li>
+        <li>Elige una tarea pequeña y concreta: vaciar un lote de la bandeja de entrada, preparar un plan, repasar apuntes o hacer el primer boceto.</li>
+        <li>Pulsa <strong>Iniciar concentración</strong> para un sprint de 15 minutos y toma el descanso de 5 minutos cuando suene la campana.</li>
+      </ol>
+      <p><strong>Ideal para:</strong> tardes con poca energía, tareas administrativas, crear el hábito de estudiar o desatascarte con algo que llevas tiempo evitando.</p>
+
+      <h3>Estado de flujo — Cronómetro ascendente</h3>
+      <ol>
+        <li>Selecciona <strong>Estado de flujo (cronómetro ascendente)</strong>. En lugar de contar atrás, el temporizador cuenta hacia arriba desde 00:00 sin alarma de descanso forzado.</li>
+        <li>Pulsa <strong>Iniciar concentración</strong> y trabaja hasta llegar a un punto de parada natural.</li>
+        <li>Pulsa el botón de reiniciar/terminar (o <strong>R</strong>) para guardar el tiempo de concentración transcurrido en tu tarea activa y en el historial diario. La insignia <strong>Descanso ganado</strong> muestra un minuto de descanso por cada cinco minutos de concentración.</li>
+      </ol>
+      <p><strong>Ideal para:</strong> sesiones de escritura, programación, diseño y estudio en las que la concentración profunda importa más que un intervalo fijo.</p>
+    </article>
+
+    <div class="contact-grid">
+      <section class="contact-card">
+        <h2 id="tasks-parking">2. Usa las tareas y el Aparcamiento de distracciones</h2>
+        <p><strong>Cola de tareas.</strong> Escribe en qué te vas a concentrar, añade una categoría si quieres (Trabajo profundo, Estudio, Administración, Creatividad), elige un número estimado de sprints y envía la tarea. Haz clic en una tarea para activarla. La tarea activa aparece debajo del temporizador y sus sprints completados se registran automáticamente. Puedes guardar la cola actual como plantilla de rutina y volver a cargarla más tarde con <strong>Guardar como plantilla</strong> y <strong>Cargar plantilla</strong>.</p>
+        <p><strong>Hora de finalización estimada.</strong> La barra situada debajo de la lista de tareas convierte los sprints y descansos pendientes en una hora real, para que compruebes si el plan cabe en tu tarde antes de empezar.</p>
+        <p><strong>Aparcamiento de distracciones (Descarga mental).</strong> Cuando aparezca una idea suelta a mitad de sesión, no la persigas. Escríbela en el campo del aparcamiento y pulsa Intro. La nota se guarda en el dispositivo y espera junto al temporizador. Revisa la lista durante el descanso: haz lo que tarde menos de dos minutos, pasa el trabajo real a Tareas y elimina el resto.</p>
+      </section>
+      <section class="contact-card">
+        <h2 id="zen-mode">3. Activa el modo Zen y el bloqueo de pantalla</h2>
+        <ul class="contact-list">
+          <li><span><strong>Entrar en modo Zen</strong>Haz clic en el icono de expandir de la esquina superior derecha de la tarjeta del temporizador. VeloFocus oculta el resto del espacio de trabajo y muestra solo la cuenta atrás, la tarea activa y un botón para silenciar el audio.</span></li>
+          <li><span><strong>Iniciar o pausar dentro del modo Zen</strong>Haz clic en el reloj grande o pulsa la barra espaciadora. Pulsa Esc o el botón de salir para volver al espacio de trabajo completo.</span></li>
+          <li><span><strong>Bloqueo de pantalla activa</strong>Mientras el temporizador está en marcha, VeloFocus pide al navegador que mantenga la pantalla encendida mediante la API Screen Wake Lock cuando está disponible. El bloqueo se solicita automáticamente; no hay que activar ningún ajuste. Puede pausarse cuando la pestaña queda oculta y no todos los navegadores lo admiten.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="contact-grid">
+      <section class="contact-card">
+        <h2 id="soundscapes">4. Ajusta los paisajes sonoros con Web Audio</h2>
+        <p>VeloFocus sintetiza todo el sonido en vivo en tu navegador con la Web Audio API. No se descargan archivos de audio ni se transmite nada desde terceros.</p>
+        <ol class="contact-list">
+          <li><span><strong>Elige una capa</strong>Usa los controles de sonido junto al temporizador para activar el ruido marrón cálido, la lluvia suave o la campana de cuenco al completar el bloque.</span></li>
+          <li><span><strong>Ajusta el volumen</strong>Mueve cada deslizador para fijar su nivel de forma independiente. Un 30–40 % es un buen punto de partida para el ruido marrón o la lluvia; mantén la campana lo bastante alta para oírla.</span></li>
+          <li><span><strong>Silencia en un instante</strong>Pulsa <strong>M</strong> o usa el botón de silencio para activar o desactivar todo el audio sin perder la posición de los deslizadores. Tus ajustes quedan guardados en este navegador.</span></li>
+          <li><span><strong>Usa auriculares</strong>Los auriculares ayudan a que los sonidos de enmascaramiento tapen las conversaciones de fondo sin subir el volumen. Mantén el volumen lo bastante bajo para oír lo que ocurre a tu alrededor.</span></li>
+        </ol>
+      </section>
+      <section class="contact-card">
+        <h2 id="export-data">5. Exporta el historial CSV y las copias JSON</h2>
+        <p>Tus tareas, ideas aparcadas, plantillas, ajustes e historial de concentración viven solo en el <code>localStorage</code> de este navegador. VeloFocus te ofrece dos formas de guardar una copia:</p>
+        <ul class="contact-list">
+          <li><span><strong>Exportar historial (CSV)</strong>En el área de Registro de concentración / Historial, haz clic en <strong>Exportar historial (CSV)</strong> para descargar un archivo compatible con hojas de cálculo con tus sesiones guardadas: fechas, duraciones, modos, tareas y categorías.</span></li>
+          <li><span><strong>Exportar copia de seguridad (.json)</strong>Abre <strong>Ajustes</strong> y haz clic en <strong>Exportar copia de seguridad (.json)</strong> para descargar una copia completa de tus tareas, notas, plantillas de rutina, preferencias e historial de concentración.</span></li>
+          <li><span><strong>Importar copia de seguridad (.json)</strong>En otro navegador o dispositivo, abre <strong>Ajustes</strong> y haz clic en <strong>Importar copia de seguridad (.json)</strong> para elegir un archivo. La importación sustituye los datos locales actuales y reinicia el temporizador en marcha, así que exporta antes una copia nueva si necesitas conservar los datos actuales.</span></li>
+          <li><span><strong>Reiniciar todos los datos</strong>Para borrar todo lo que VeloFocus guarda en este navegador, abre <strong>Ajustes</strong> y usa <strong>Reiniciar todos los datos</strong>. Esta acción no se puede deshacer.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <article class="page-card prose">
+      <h2 id="keyboard-shortcuts">6. Atajos de teclado</h2>
+      <p>Mantén las manos en el trabajo. Estos atajos funcionan cuando el foco no está dentro de un campo de texto ni de un diálogo abierto:</p>
+      <div class="shortcut-grid">
+        <div class="shortcut-card"><kbd>Espacio</kbd><p>Inicia o pausa el temporizador. Dentro del modo Zen, la barra espaciadora también inicia o pausa.</p></div>
+        <div class="shortcut-card"><kbd>R</kbd><p>Reinicia el temporizador. En Estado de flujo termina y guarda la sesión; durante el tiempo extra termina y guarda los minutos adicionales.</p></div>
+        <div class="shortcut-card"><kbd>M</kbd><p>Silencia o activa todos los paisajes sonoros y la campana de fin de bloque.</p></div>
+        <div class="shortcut-card"><kbd>Esc</kbd><p>Sale del modo Zen cuando la vista está abierta.</p></div>
+      </div>
+      <h3>Consejos para una primera semana tranquila</h3>
+      <ul>
+        <li><strong>Elige un modo y repítelo.</strong> Prueba 25/5 durante tres días antes de cambiar algo.</li>
+        <li><strong>Calcula en sprints, no en horas.</strong> Un sprint equivale a un bloque de 25 minutos (o a la duración de concentración que hayas elegido).</li>
+        <li><strong>Aparca las ideas en lugar de perseguirlas.</strong> El aparcamiento es una zona temporal, no una segunda lista de tareas.</li>
+        <li><strong>Haz una copia los viernes.</strong> Exporta una copia JSON para que tu historial sobreviva al borrado de datos del navegador o al cambio de dispositivo.</li>
+      </ul>
+    </article>
+
+    <div class="page-cta">
+      <div>
+        <h2>¿Listo para tu primer sprint?</h2>
+        <p>Abre el temporizador, elige una tarea y pulsa la barra espaciadora. Empiezas en segundos.</p>
+      </div>
+      <a class="btn btn-primary" href="index.html">Abrir el temporizador de VeloFocus</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Inicio de VeloFocus">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+            <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Velo<span>Focus</span></span>
+            <span class="brand-tagline">Temporizador de enfoque de alto impulso y espacio de flow</span>
+          </span>
+        </a>
+        <p>Un espacio de enfoque gratuito y local para el trabajo profundo y el estudio. Sprints de velocidad, cronometraje de flow, paisajes sonoros sintetizados y progreso privado: sin cuenta, sin descargas y sin distracciones.</p>
+      </div>
+      <nav class="footer-col" aria-label="Producto">
+        <h2>Producto</h2>
+        <ul>
+          <li><a href="index.html">Temporizador de enfoque</a></li>
+          <li><a href="how-to-use.html">Cómo usar</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+          <li><a href="guides/index.html">Guías</a></li>
+          <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+          <li><a href="about.html">Acerca de VeloFocus</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Confianza y legal">
+        <h2>Confianza y legal</h2>
+        <ul>
+          <li><a href="privacy.html">Política de privacidad</a></li>
+          <li><a href="cookie-policy.html">Política de cookies</a></li>
+          <li><a href="terms.html">Términos del servicio</a></li>
+          <li><a href="contact.html">Contacto</a></li>
+          <li><a href="sitemap.html">Mapa del sitio</a></li>
+          <li><a href="../sitemap.xml">Mapa XML</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Privacidad ante todo</h2>
+        <p>Las tareas, notas e historial de enfoque permanecen en este navegador. No hace falta cuenta ni servidor. Consulta la <a class="inline-link" href="privacy.html">Política de privacidad</a> para más detalles.</p>
+      </div>
+    </div>
+    <nav class="footer-site-links" aria-label="Enlaces del sitio">
+      <a href="about.html">Acerca de</a>
+      <a href="how-to-use.html">Cómo usar</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="contact.html">Contacto</a>
+      <a href="mailto:velofocus@outlook.com">velofocus@outlook.com</a>
+      <a href="privacy.html">Política de privacidad</a>
+      <a href="cookie-policy.html">Política de cookies</a>
+      <a href="terms.html">Términos del servicio</a>
+      <a href="sitemap.html">Mapa del sitio</a>
+      <a href="../sitemap.xml">Mapa XML</a>
+    </nav>
+    <div class="footer-bottom">
+      <p>© 2026 VeloFocus. Creado para trabajar con enfoque y estudiar con calma. Los paisajes sonoros se sintetizan localmente; no se descargan archivos de audio.</p>
+      <div class="footer-meta-links">
+        <a href="privacy.html">Privacidad</a>
+        <a href="cookie-policy.html">Cookies</a>
+        <a href="terms.html">Términos</a>
+        <a href="contact.html">Contacto</a>
+        <a href="sitemap.html">Mapa del sitio</a>
+      </div>
+      <div class="footer-lang"><details class="lang-switch">
+          <summary aria-label="Idioma: Español"><span aria-hidden="true">🌐</span> ES</summary>
+          <ul class="lang-menu">
+          <li><a href="../how-to-use.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="how-to-use.html" hreflang="es" lang="es" aria-current="true">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/how-to-use.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../de/how-to-use.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/how-to-use.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/how-to-use.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="../ja/how-to-use.html" hreflang="ja" lang="ja">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/how-to-use.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="../zh/how-to-use.html" hreflang="zh" lang="zh">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/how-to-use.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details></div>
+    </div>
+  </footer>
+</body>
+</html>

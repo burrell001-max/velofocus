@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>如何使用 VeloFocus — 计时器、任务、Zen 模式、音景与数据指南</title>
+  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/zh/how-to-use.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/how-to-use.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/how-to-use.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/how-to-use.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/how-to-use.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/how-to-use.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/how-to-use.html">
+  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/how-to-use.html">
+  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/how-to-use.html">
+  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/how-to-use.html">
+  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/how-to-use.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/how-to-use.html">
+  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/zh/how-to-use.html">
+  <meta name="description" content="VeloFocus 使用指南：启动 25/5、50/10、15/5 与心流时段，使用任务和分心停车场，切换 Zen 模式与屏幕唤醒，调节音景，导出 CSV/JSON 数据，并查看键盘快捷键。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VeloFocus">
+  <meta property="og:title" content="如何使用 VeloFocus — 计时器、任务、Zen 模式、音景与数据指南">
+  <meta property="og:description" content="VeloFocus 使用指南：启动 25/5、50/10、15/5 与心流时段，使用任务和分心停车场，切换 Zen 模式与屏幕唤醒，调节音景，导出 CSV/JSON 数据，并查看键盘快捷键。">
+  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="如何使用 VeloFocus — 计时器、任务、Zen 模式、音景与数据指南">
+  <meta name="twitter:description" content="VeloFocus 使用指南：启动 25/5、50/10、15/5 与心流时段，使用任务和分心停车场，切换 Zen 模式与屏幕唤醒，调节音景，导出 CSV/JSON 数据，并查看键盘快捷键。">
+  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = window.localStorage.getItem('velofocus.theme.v1');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../i18n.js" defer></script>
+  <script src="../theme.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "如何使用 VeloFocus",
+  "description": "逐步介绍如何在 VeloFocus 中开始专注时段、管理任务与干扰、使用 Zen 模式、调节音景、导出数据以及使用键盘快捷键。",
+  "url": "https://burrell001-max.github.io/velofocus/zh/how-to-use.html",
+  "inLanguage": "zh",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "开始专注时段",
+      "text": "选择 25/5、50/10、15/5 或心流状态，然后按开始专注或空格键。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "使用任务与分心停车场",
+      "text": "添加带分类和冲刺预估的任务并设为当前任务，把杂念停放进分心停车场。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "切换 Zen 模式与屏幕唤醒",
+      "text": "点击计时卡上的展开图标进入 Zen 模式；计时器运行时会自动请求屏幕唤醒。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "调节音景",
+      "text": "用滑块设置布朗噪音、雨声和完成提示音的音量，按 M 静音。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "导出数据",
+      "text": "用导出历史 (CSV) 保存场次，用设置中的导出备份 (.json) 保存完整备份。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "使用键盘快捷键",
+      "text": "空格键开始或暂停，R 重置或结束，M 静音，Esc 退出 Zen 模式。"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="VeloFocus 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+          <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Velo<span>Focus</span></span>
+          <span class="brand-tagline">高动能专注计时器与心流工作区</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">计时器</a>
+        <a href="how-to-use.html" aria-current="page">使用方法</a>
+        <a href="blog/index.html">博客</a>
+        <a href="about.html">关于我们</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="深色模式" title="切换到浅色模式">
+          <span class="theme-track" aria-hidden="true">
+            <svg class="theme-opt sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6 6.2 6.2M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+            </svg>
+            <span class="theme-thumb"></span>
+            <svg class="theme-opt moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z"/>
+            </svg>
+          </span>
+        </button>
+        <details class="lang-switch">
+          <summary aria-label="语言: 中文"><span aria-hidden="true">🌐</span> ZH</summary>
+          <ul class="lang-menu">
+          <li><a href="../how-to-use.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../es/how-to-use.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/how-to-use.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../de/how-to-use.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/how-to-use.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/how-to-use.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="../ja/how-to-use.html" hreflang="ja" lang="ja">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/how-to-use.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="how-to-use.html" hreflang="zh" lang="zh" aria-current="true">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/how-to-use.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <nav class="breadcrumb" aria-label="面包屑导航">
+      <ol>
+        <li><a href="index.html">首页</a></li>
+        <li aria-current="page">使用方法</li>
+      </ol>
+    </nav>
+
+    <header class="page-hero">
+      <p class="eyebrow">如何使用 VeloFocus</p>
+      <h1>全面了解<em>专注计时器与心流工作区</em>的使用方法。</h1>
+      <p class="page-lead">VeloFocus 只需一步就能开始，并在工作时安静地退到背景里。本指南介绍如何运行 25/5、50/10、15/5 和心流时段，管理任务与分心停车场，使用 Zen 模式，调整音景，导出数据，以及用键盘控制计时器。</p>
+      <div class="page-meta">
+        <span class="meta-pill">无需账号</span>
+        <span class="meta-pill">在浏览器中运行</span>
+        <span class="meta-pill">所有数据保存在本地</span>
+      </div>
+    </header>
+
+    <article class="page-card prose">
+      <h2 id="session-modes">1. 开始专注时段：25/5、50/10、15/5 或心流</h2>
+      <p>打开 <a href="index.html">VeloFocus 计时器</a>。在工作区顶部可以看到模式按钮。选择适合当前工作的节奏，然后按<strong>开始专注</strong>（或空格键）。每个计时模式都会交替安排专注时段和短休息；完成四个专注时段后进入长休息。</p>
+
+      <h3>25/5 — 极速冲刺</h3>
+      <ol>
+        <li>选择<strong>极速冲刺（25/5）</strong>。这是默认模式。</li>
+        <li>在任务队列中添加任务，然后点击任务把它设为当前任务。还没有任务也可以直接开始。</li>
+        <li>按<strong>开始专注</strong>。工作 25 分钟，圆环会倒计时，标签页标题会显示剩余时间。</li>
+        <li>提示音响起后，休息 5 分钟，或选择<strong>继续心流（加班）</strong>越过 00:00 继续工作。完成四个冲刺后，享受更长的休息。</li>
+      </ol>
+      <p><strong>适合：</strong>面对任务感到抗拒时开始行动、清理小任务、短时间学习，以及保持一天中稳定的节奏。</p>
+
+      <h3>50/10 — 深度工作</h3>
+      <ol>
+        <li>开始前选择<strong>深度工作（50/10）</strong>。切换模式会重置当前计时器。</li>
+        <li>选择一项需要长时间投入的挑战性任务，例如写作、编程、设计或备考复习。</li>
+        <li>按<strong>开始专注</strong>，连续工作 50 分钟不被打断。</li>
+        <li>提示音响起后，离开屏幕休息 10 分钟。站起来伸展身体，望向远处。</li>
+      </ol>
+      <p><strong>适合：</strong>需要高度认知投入的工作，25 分钟的提示音反而会打断势头。开始前请把手机放到够不着的地方。</p>
+
+      <h3>15/5 — 快速重置</h3>
+      <ol>
+        <li>选择<strong>快速重置（15/5）</strong>。</li>
+        <li>挑选一项小而具体的任务：清理一批收件箱邮件、列出计划、复习笔记或画出第一版草图。</li>
+        <li>按<strong>开始专注</strong>，进行 15 分钟冲刺；提示音响起后休息 5 分钟。</li>
+      </ol>
+      <p><strong>适合：</strong>精力较低的下午、行政事务、培养学习习惯，或在一直回避的任务上打破僵局。</p>
+
+      <h3>心流状态 — 正计时秒表</h3>
+      <ol>
+        <li>选择<strong>心流状态（正计时秒表）</strong>。计时器不再倒数，而是从 00:00 开始向上计时，没有强制的休息提醒。</li>
+        <li>按<strong>开始专注</strong>，一直工作到自然的停顿点。</li>
+        <li>按重置／完成按钮（或 <strong>R</strong>），把已专注的时间保存到当前任务和每日历史中。<strong>可兑换休息</strong>徽章会显示每专注 5 分钟可兑换 1 分钟休息。</li>
+      </ol>
+      <p><strong>适合：</strong>写作、编程、设计和学习等需要长时间深度专注、比固定间隔更重要的时段。</p>
+    </article>
+
+    <div class="contact-grid">
+      <section class="contact-card">
+        <h2 id="tasks-parking">2. 使用任务与分心停车场</h2>
+        <p><strong>任务队列。</strong>输入你正在专注的事项，可选填写分类（深度工作、学习、行政、创意），选择预计需要的冲刺次数并提交。点击任务即可设为当前任务。当前任务会显示在计时器下方，完成的冲刺会自动记录。你还可以用<strong>保存为模板</strong>和<strong>加载模板</strong>，把当前队列保存为例行模板，之后随时重新载入。</p>
+        <p><strong>预计完成时间。</strong>任务列表下方的进度条会把剩余冲刺和休息换算成真实的时钟时间，让你在开始前就能确认计划是否适合下午的安排。</p>
+        <p><strong>分心停车场（大脑清空）。</strong>专注中途冒出杂念时，不要立刻去追它。把想法输入分心停车场的输入框并按 Enter。这条便签会保存在本地，安静地待在计时器旁边。休息时再查看列表：两分钟内能完成的事立刻做，真正的工作移进任务队列，其余的删掉。</p>
+      </section>
+      <section class="contact-card">
+        <h2 id="zen-mode">3. 切换 Zen 模式与屏幕唤醒</h2>
+        <ul class="contact-list">
+          <li><span><strong>进入 Zen 模式</strong>点击计时卡右上角的展开图标。VeloFocus 会隐藏工作区的其他部分，只显示倒计时、当前任务和静音按钮。</span></li>
+          <li><span><strong>在 Zen 模式中开始或暂停</strong>点击大号时间显示，或按空格键。按 Esc 或退出按钮可回到完整工作区。</span></li>
+          <li><span><strong>屏幕唤醒（Wake Lock）</strong>计时器运行时，如果浏览器支持，VeloFocus 会通过 Screen Wake Lock API 请求保持屏幕常亮。无需任何设置，功能会自动启用。标签页隐藏时它可能暂停，而且并非所有浏览器都支持。</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="contact-grid">
+      <section class="contact-card">
+        <h2 id="soundscapes">4. 调节 Web Audio 音景</h2>
+        <p>VeloFocus 使用 Web Audio API 在浏览器中实时合成所有声音，不会下载音频文件，也不会从第三方流式传输内容。</p>
+        <ol class="contact-list">
+          <li><span><strong>选择声音层</strong>使用计时器附近的音频控件，开启温暖布朗噪音、柔和雨声或颂钵完成提示音。</span></li>
+          <li><span><strong>设置音量</strong>拖动每个滑块，分别调整音量。布朗噪音或雨声从 30–40% 左右开始比较舒适；完成提示音要足够响亮，确保能听见。</span></li>
+          <li><span><strong>快速静音</strong>按 <strong>M</strong> 或点击静音按钮，可以一次静音所有声音，同时保留各个滑块的位置。你的设置会保存在当前浏览器中。</span></li>
+          <li><span><strong>使用耳机</strong>耳机能让遮蔽音在较低音量下盖住背景交谈声。音量保持低一些，以便仍能听见周围环境。</span></li>
+        </ol>
+      </section>
+      <section class="contact-card">
+        <h2 id="export-data">5. 导出 CSV 历史和 JSON 备份</h2>
+        <p>你的任务、停放的杂念、模板、设置和专注历史只保存在当前浏览器的 <code>localStorage</code> 中。VeloFocus 提供两种保留副本的方法：</p>
+        <ul class="contact-list">
+          <li><span><strong>导出历史 (CSV)</strong>在专注记录／历史区域点击<strong>导出历史 (CSV)</strong>，下载可用表格软件打开的已保存场次文件，包含日期、时长、模式、任务和分类。</span></li>
+          <li><span><strong>导出备份 (.json)</strong>打开<strong>设置</strong>，点击<strong>导出备份 (.json)</strong>，下载包含任务、笔记、例行模板、偏好设置和专注历史的完整备份。</span></li>
+          <li><span><strong>导入备份 (.json)</strong>在另一个浏览器或设备上打开<strong>设置</strong>，点击<strong>导入备份 (.json)</strong>并选择备份文件。导入会替换当前本机工作区数据并重置正在运行的计时器；如需保留当前数据，请先导出一份新的备份。</span></li>
+          <li><span><strong>重置所有数据</strong>要清除 VeloFocus 在此浏览器中保存的全部数据，请打开<strong>设置</strong>并使用<strong>重置所有数据</strong>。此操作无法撤销。</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <article class="page-card prose">
+      <h2 id="keyboard-shortcuts">6. 键盘快捷键</h2>
+      <p>让双手留在工作上。当焦点不在文本输入框或打开的对话窗口中时，这些快捷键可以使用：</p>
+      <div class="shortcut-grid">
+        <div class="shortcut-card"><kbd>Space</kbd><p>开始或暂停计时器。在 Zen 模式中，空格键同样可以开始或暂停。</p></div>
+        <div class="shortcut-card"><kbd>R</kbd><p>重置计时器。在心流状态中会结束并保存本次时段；在加班期间会结束并保存加班时间。</p></div>
+        <div class="shortcut-card"><kbd>M</kbd><p>静音或取消静音所有音景和完成提示音。</p></div>
+        <div class="shortcut-card"><kbd>Esc</kbd><p>当 Zen 模式覆盖层打开时退出 Zen 模式。</p></div>
+      </div>
+      <h3>从容度过第一周的小建议</h3>
+      <ul>
+        <li><strong>选定一种模式并重复使用。</strong>先连续三天使用 25/5，再考虑调整。</li>
+        <li><strong>按冲刺次数估算，而不是按小时估算。</strong>一个冲刺等于一个 25 分钟时间块（或你选择的专注时长）。</li>
+        <li><strong>把杂念停起来，而不是追着它跑。</strong>分心停车场只是临时存放区，不是第二份待办清单。</li>
+        <li><strong>每周五备份。</strong>导出 JSON 备份，这样即使清除浏览器数据或更换设备，历史记录也能保留下来。</li>
+      </ul>
+    </article>
+
+    <div class="page-cta">
+      <div>
+        <h2>准备好开始第一个冲刺了吗？</h2>
+        <p>打开计时器，选择一项任务，然后按空格键。几秒钟就能开始。</p>
+      </div>
+      <a class="btn btn-primary" href="index.html">打开 VeloFocus 计时器</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="VeloFocus 首页">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+            <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Velo<span>Focus</span></span>
+            <span class="brand-tagline">高动能专注计时器与心流工作区</span>
+          </span>
+        </a>
+        <p>一个免费、本地优先的专注工作区，适合深度工作与学习。极速冲刺、心流计时、实时合成的环境声音和私密进度记录——无需账号，无需下载，没有干扰。</p>
+      </div>
+      <nav class="footer-col" aria-label="产品">
+        <h2>产品</h2>
+        <ul>
+          <li><a href="index.html">专注计时器</a></li>
+          <li><a href="how-to-use.html">使用方法</a></li>
+          <li><a href="blog/index.html">博客</a></li>
+          <li><a href="guides/index.html">专题文章</a></li>
+          <li><a href="index.html#faq">常见问题</a></li>
+          <li><a href="about.html">关于 VeloFocus</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="信任与法律">
+        <h2>信任与法律</h2>
+        <ul>
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="cookie-policy.html">Cookie 政策</a></li>
+          <li><a href="terms.html">服务条款</a></li>
+          <li><a href="contact.html">联系我们</a></li>
+          <li><a href="sitemap.html">网站地图</a></li>
+          <li><a href="../sitemap.xml">XML 网站地图</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>隐私优先</h2>
+        <p>任务、笔记和专注历史都保存在此浏览器中，无需账号或服务器。详情请阅读<a class="inline-link" href="privacy.html">隐私政策</a>。</p>
+      </div>
+    </div>
+    <nav class="footer-site-links" aria-label="网站链接">
+      <a href="about.html">关于我们</a>
+      <a href="how-to-use.html">使用方法</a>
+      <a href="blog/index.html">博客</a>
+      <a href="contact.html">联系我们</a>
+      <a href="mailto:velofocus@outlook.com">velofocus@outlook.com</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="cookie-policy.html">Cookie 政策</a>
+      <a href="terms.html">服务条款</a>
+      <a href="sitemap.html">网站地图</a>
+      <a href="../sitemap.xml">XML 网站地图</a>
+    </nav>
+    <div class="footer-bottom">
+      <p>© 2026 VeloFocus。为专注工作与安静学习而打造。环境声音在本地合成，不会下载任何音频文件。</p>
+      <div class="footer-meta-links">
+        <a href="privacy.html">隐私</a>
+        <a href="cookie-policy.html">Cookie</a>
+        <a href="terms.html">条款</a>
+        <a href="contact.html">联系我们</a>
+        <a href="sitemap.html">网站地图</a>
+      </div>
+      <div class="footer-lang"><details class="lang-switch">
+          <summary aria-label="语言: 中文"><span aria-hidden="true">🌐</span> ZH</summary>
+          <ul class="lang-menu">
+          <li><a href="../how-to-use.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../es/how-to-use.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/how-to-use.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../de/how-to-use.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/how-to-use.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/how-to-use.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="../ja/how-to-use.html" hreflang="ja" lang="ja">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/how-to-use.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="how-to-use.html" hreflang="zh" lang="zh" aria-current="true">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/how-to-use.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details></div>
+    </div>
+  </footer>
+</body>
+</html>

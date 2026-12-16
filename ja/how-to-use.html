@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeloFocusの使い方 — タイマー、タスク、Zenモード、サウンド、データ管理</title>
+  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/ja/how-to-use.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/how-to-use.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/how-to-use.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/how-to-use.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/how-to-use.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/how-to-use.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/how-to-use.html">
+  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/how-to-use.html">
+  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/how-to-use.html">
+  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/how-to-use.html">
+  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/how-to-use.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/how-to-use.html">
+  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/ja/how-to-use.html">
+  <meta name="description" content="VeloFocusの使い方をステップごとに解説：25/5・50/10・15/5・フローセッションの始め方、タスクと気晴らしの一時置き場、Zenモードとウェイクロック、Web Audioサウンドスケープ、CSV/JSON書き出し、キーボードショートカット。">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VeloFocus">
+  <meta property="og:title" content="VeloFocusの使い方 — タイマー、タスク、Zenモード、サウンド、データ管理">
+  <meta property="og:description" content="VeloFocusの使い方をステップごとに解説：25/5・50/10・15/5・フローセッションの始め方、タスクと気晴らしの一時置き場、Zenモードとウェイクロック、Web Audioサウンドスケープ、CSV/JSON書き出し、キーボードショートカット。">
+  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — 高モメンタム集中タイマー＆フロー作業空間">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VeloFocusの使い方 — タイマー、タスク、Zenモード、サウンド、データ管理">
+  <meta name="twitter:description" content="VeloFocusの使い方をステップごとに解説：25/5・50/10・15/5・フローセッションの始め方、タスクと気晴らしの一時置き場、Zenモードとウェイクロック、Web Audioサウンドスケープ、CSV/JSON書き出し、キーボードショートカット。">
+  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — 高モメンタム集中タイマー＆フロー作業空間">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = window.localStorage.getItem('velofocus.theme.v1');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "VeloFocusの使い方",
+  "description": "VeloFocusの使い方をステップごとに解説：25/5・50/10・15/5・フローセッションの始め方、タスクと気晴らしの一時置き場、Zenモードとウェイクロック、Web Audioサウンドスケープ、CSV/JSON書き出し、キーボードショートカット。",
+  "url": "https://burrell001-max.github.io/velofocus/ja/how-to-use.html",
+  "inLanguage": "ja",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "集中セッションを始める",
+      "text": "25/5、50/10、15/5、フローステートから選び、集中を開始またはスペースキーを押します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "タスクと気晴らしの一時置き場を使う",
+      "text": "カテゴリとスプリント見積もりを付けてタスクを追加してアクティブにし、浮かんだ考えは一時置き場に預けます。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Zenモードとウェイクロックを切り替える",
+      "text": "タイマーカードの拡大アイコンでZenモードを開きます。ウェイクロックはタイマー実行中に自動で要求されます。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "サウンドスケープを調整する",
+      "text": "スライダーでブラウンノイズ、雨音、完了チャイムの音量を設定し、Mでミュートします。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "データを書き出す",
+      "text": "履歴はCSVで、タスクや設定を含む完全なバックアップは設定のJSON書き出しで保存します。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "キーボードショートカットを使う",
+      "text": "Spaceで開始・一時停止、Rでリセットまたは終了、Mでミュート、EscでZenモードを終了します。"
+    }
+  ]
+}
+  </script>
+  <script src="../i18n.js" defer></script>
+  <script src="../theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="VeloFocus ホーム">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+          <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Velo<span>Focus</span></span>
+          <span class="brand-tagline">高モメンタム集中タイマー＆フロー作業空間</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html">タイマー</a>
+        <a href="how-to-use.html" aria-current="page">使い方</a>
+        <a href="blog/index.html">ブログ</a>
+        <a href="about.html">VeloFocusについて</a>
+        <a href="contact.html">お問い合わせ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="ダークモード" title="ライトモードに切り替え">
+          <span class="theme-track" aria-hidden="true">
+            <svg class="theme-opt sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6 6.2 6.2M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+            </svg>
+            <span class="theme-thumb"></span>
+            <svg class="theme-opt moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z"/>
+            </svg>
+          </span>
+        </button>
+        <details class="lang-switch">
+          <summary aria-label="言語: 日本語"><span aria-hidden="true">🌐</span> JA</summary>
+          <ul class="lang-menu">
+          <li><a href="../how-to-use.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../es/how-to-use.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/how-to-use.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../de/how-to-use.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/how-to-use.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/how-to-use.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="how-to-use.html" hreflang="ja" lang="ja" aria-current="true">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/how-to-use.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="../zh/how-to-use.html" hreflang="zh" lang="zh">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/how-to-use.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="index.html">ホーム</a></li>
+        <li aria-current="page">使い方</li>
+      </ol>
+    </nav>
+
+    <header class="page-hero">
+      <p class="eyebrow">VeloFocusの使い方</p>
+      <h1><em>集中タイマーとフロー作業空間</em>の完全ガイド。</h1>
+      <p class="page-lead">VeloFocusは1ステップで開始でき、作業中は邪魔をしません。このガイドでは、25/5・50/10・15/5・フローの各セッションの始め方、タスクと気晴らしの一時置き場の使い方、Zenモード、サウンドスケープの調整、データの書き出し、キーボード操作を紹介します。</p>
+      <div class="page-meta">
+        <span class="meta-pill">アカウント不要</span>
+        <span class="meta-pill">ブラウザで動作</span>
+        <span class="meta-pill">データはすべて端末内</span>
+      </div>
+    </header>
+
+    <article class="page-card prose">
+      <h2 id="session-modes">1. 集中セッションを始める：25/5、50/10、15/5、フロー</h2>
+      <p><a href="index.html">VeloFocusタイマー</a>を開きます。作業空間の上部にモードのピルが並んでいます。作業に合うリズムを選び、<strong>集中を開始</strong>（またはスペースキー）を押します。時間制のモードはどれも集中ブロックと短い休憩を交互に繰り返し、集中ブロックを4回完了すると長い休憩になります。</p>
+
+      <h3>25/5 — ベロシティスプリント</h3>
+      <ol>
+        <li><strong>ベロシティスプリント（25/5）</strong>を選びます。これが既定のモードです。</li>
+        <li>タスクキューにタスクを追加し、クリックしてアクティブなタスクにします。まだタスクがなくても開始できます。</li>
+        <li><strong>集中を開始</strong>を押します。リングがカウントダウンし、タブのタイトルに残り時間が表示されるあいだ、25分間作業します。</li>
+        <li>チャイムが鳴ったら5分間の休憩を取るか、<strong>流れを続ける（延長）</strong>を選んで00:00を過ぎても続けます。スプリントを4回終えたら長い休憩を取りましょう。</li>
+      </ol>
+      <p><strong>こんなときにおすすめ：</strong>なかなか始められないとき、小さなタスクを片づけたいとき、短いブロックで勉強したいとき、一日を通して安定したペースを保ちたいとき。</p>
+
+      <h3>50/10 — ディープワーク</h3>
+      <ol>
+        <li>始める前に<strong>ディープワーク（50/10）</strong>を選びます。モードを切り替えると現在のタイマーはリセットされます。</li>
+        <li>執筆、プログラミング、デザイン、試験勉強など、長い時間が必要な難しいタスクを1つ選びます。</li>
+        <li><strong>集中を開始</strong>を押し、50分間途切れずに作業します。</li>
+        <li>チャイムが鳴ったら画面から離れ、10分間の休憩を取ります。立ち上がって伸びをし、遠くを見ましょう。</li>
+      </ol>
+      <p><strong>こんなときにおすすめ：</strong>25分のチャイムでは流れが途切れてしまうような、集中力を多く使う作業。始める前にスマートフォンを手の届かない場所へ置きましょう。</p>
+
+      <h3>15/5 — クイックリセット</h3>
+      <ol>
+        <li><strong>クイックリセット（15/5）</strong>を選びます。</li>
+        <li>受信箱の整理、計画づくり、メモの見直し、最初のスケッチなど、小さく具体的なタスクを選びます。</li>
+        <li><strong>集中を開始</strong>を押して15分間のスプリントに取り組み、チャイムが鳴ったら5分間の休憩を取ります。</li>
+      </ol>
+      <p><strong>こんなときにおすすめ：</strong>エネルギーが低い午後、事務作業、勉強習慣を身につけたいとき、避けていたタスクの最初の一歩を踏み出したいとき。</p>
+
+      <h3>フローステート — カウントアップストップウォッチ</h3>
+      <ol>
+        <li><strong>フローステート（カウントアップストップウォッチ）</strong>を選びます。カウントダウンではなく00:00から時間を数え、強制的な休憩アラームは鳴りません。</li>
+        <li><strong>集中を開始</strong>を押し、自然に区切りがつくまで作業します。</li>
+        <li>リセット／終了ボタン（または<strong>R</strong>）を押すと、経過した集中時間がアクティブなタスクと日別履歴に保存されます。<strong>獲得休憩</strong>バッジには、集中5分につき休憩1分の目安が表示されます。</li>
+      </ol>
+      <p><strong>こんなときにおすすめ：</strong>決まった間隔よりも深い集中を大切にしたい、執筆、プログラミング、デザイン、勉強のセッション。</p>
+    </article>
+
+    <div class="contact-grid">
+      <section class="contact-card">
+        <h2 id="tasks-parking">2. タスクと気晴らしの一時置き場を使う</h2>
+        <p><strong>タスクキュー。</strong>取り組む内容を入力し、必要ならカテゴリ（ディープワーク、勉強、管理、クリエイティブ）を追加し、見積もりのスプリント数を選んで登録します。タスクをクリックするとアクティブになり、タイマーの下に表示されます。完了したスプリントは自動で記録されます。現在のキューは<strong>テンプレートとして保存</strong>でルーチンテンプレートとして保存し、<strong>テンプレートを読み込む</strong>で後から呼び出せます。</p>
+        <p><strong>終了予定時刻。</strong>タスク一覧の下のバーは、残りのスプリントと休憩を実際の時計の時刻に変換します。始める前に、その計画が午後の予定に収まるかを確認できます。</p>
+        <p><strong>気晴らしの一時置き場（ブレインダンプ）。</strong>セッション中に別の考えが浮かんでも追いかけないでください。一時置き場の入力欄に書いてEnterを押します。メモは端末内に保存され、タイマーの横で待っていてくれます。休憩中に見直し、2分以内で終わることは実行し、本当の仕事はタスクへ移し、残りは削除しましょう。</p>
+      </section>
+      <section class="contact-card">
+        <h2 id="zen-mode">3. Zenモードとウェイクロックを切り替える</h2>
+        <ul class="contact-list">
+          <li><span><strong>Zenモードを開く</strong>タイマーカード右上の拡大アイコンをクリックします。作業空間のほかの部分が隠れ、カウントダウン、アクティブなタスク、ミュートボタンだけが表示されます。</span></li>
+          <li><span><strong>Zenモード内で開始・一時停止</strong>大きな時間表示をクリックするか、スペースキーを押します。Escキーまたは終了ボタンで通常の作業空間に戻ります。</span></li>
+          <li><span><strong>ウェイクロック</strong>タイマーの実行中は、対応ブラウザで画面を起き続けるよう Screen Wake Lock API を使って自動的に要求します。設定は不要です。タブが非表示のあいだは一時停止することがあり、すべてのブラウザが対応しているわけではありません。</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="contact-grid">
+      <section class="contact-card">
+        <h2 id="soundscapes">4. Web Audioサウンドスケープを調整する</h2>
+        <p>VeloFocusはすべての音をブラウザ内の Web Audio API でその場で合成します。音声ファイルはダウンロードされず、第三者からストリーミングもされません。</p>
+        <ol class="contact-list">
+          <li><span><strong>音を選ぶ</strong>タイマー近くのサウンド操作で、ウォームブラウンノイズ、やわらかな雨音、完了チャイムのシンギングボウルを有効にします。</span></li>
+          <li><span><strong>音量を決める</strong>スライダーをドラッグして、それぞれの音量を個別に設定します。ブラウンノイズや雨音は30〜40%が心地よい目安です。完了チャイムは聞こえる程度の音量にしましょう。</span></li>
+          <li><span><strong>すぐミュートする</strong><strong>M</strong>を押すかミュートボタンを使うと、スライダーの位置を保ったまますべての音を切り替えられます。設定はこのブラウザに保存されます。</span></li>
+          <li><span><strong>ヘッドホンを使う</strong>ヘッドホンを使うと、音量を上げすぎずに周囲の話し声を覆えます。音量は周囲の音が聞こえる程度に抑えましょう。</span></li>
+        </ol>
+      </section>
+      <section class="contact-card">
+        <h2 id="export-data">5. CSV履歴とJSONバックアップを書き出す</h2>
+        <p>タスク、一時置き場のメモ、テンプレート、設定、集中履歴は、このブラウザの <code>localStorage</code> にだけ保存されます。VeloFocusにはコピーを残す方法が2つあります。</p>
+        <ul class="contact-list">
+          <li><span><strong>履歴を書き出す（CSV）</strong>集中ログ／履歴のエリアで<strong>履歴を書き出す（CSV）</strong>をクリックすると、保存したセッションの日付、時間、モード、タスク、カテゴリを表計算ソフトで開けるファイルとしてダウンロードします。</span></li>
+          <li><span><strong>バックアップを書き出す（.json）</strong><strong>設定</strong>を開き、<strong>バックアップを書き出す（.json）</strong>をクリックすると、タスク、メモ、ルーチンテンプレート、設定、集中履歴をまとめた完全なバックアップをダウンロードします。</span></li>
+          <li><span><strong>バックアップを読み込む（.json）</strong>別のブラウザや端末では、<strong>設定</strong>を開いて<strong>バックアップを読み込む（.json）</strong>をクリックし、バックアップファイルを選びます。読み込むと現在のローカルデータが置き換わり、実行中のタイマーはリセットされます。現在のデータを残したい場合は、先に新しいバックアップを書き出してください。</span></li>
+          <li><span><strong>すべてのデータをリセット</strong>このブラウザに保存されたVeloFocusのデータをすべて消すには、<strong>設定</strong>を開いて<strong>すべてのデータをリセット</strong>を使います。元に戻すことはできません。</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <article class="page-card prose">
+      <h2 id="keyboard-shortcuts">6. キーボードショートカット</h2>
+      <p>作業から手を離さずに操作できます。次のショートカットは、テキスト入力欄や開いているダイアログの外にフォーカスがあるときに使えます。</p>
+      <div class="shortcut-grid">
+        <div class="shortcut-card"><kbd>Space</kbd><p>タイマーを開始または一時停止します。Zenモード内でも開始・一時停止に使えます。</p></div>
+        <div class="shortcut-card"><kbd>R</kbd><p>タイマーをリセットします。フローステートではセッションを終了して保存し、延長中は延長時間を終了して保存します。</p></div>
+        <div class="shortcut-card"><kbd>M</kbd><p>すべてのサウンドスケープと完了チャイムをミュート／ミュート解除します。</p></div>
+        <div class="shortcut-card"><kbd>Esc</kbd><p>Zenモードのオーバーレイを開いているときに終了します。</p></div>
+      </div>
+      <h3>穏やかな最初の一週間のためのヒント</h3>
+      <ul>
+        <li><strong>1つのモードを選んで繰り返す。</strong>何も変える前に、まず25/5を3日間試しましょう。</li>
+        <li><strong>時間ではなくスプリントで見積もる。</strong>1スプリントは25分の1ブロック（または選んだ集中時間）です。</li>
+        <li><strong>考えは追いかけずに預ける。</strong>一時置き場は保留場所であり、2つ目のToDoリストではありません。</li>
+        <li><strong>金曜日にバックアップする。</strong>JSONバックアップを書き出しておけば、ブラウザのデータを消したり別の端末へ移ったりしても履歴が残ります。</li>
+      </ul>
+    </article>
+
+    <div class="page-cta">
+      <div>
+        <h2>最初のスプリントを始めませんか？</h2>
+        <p>タイマーを開き、タスクを選んでスペースキーを押すだけ。数秒で始められます。</p>
+      </div>
+      <a class="btn btn-primary" href="index.html">VeloFocusタイマーを開く</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="VeloFocus ホーム">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+            <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Velo<span>Focus</span></span>
+            <span class="brand-tagline">高モメンタム集中タイマー＆フロー作業空間</span>
+          </span>
+        </a>
+        <p>深い作業と学習のための、無料でローカルファーストな集中ワークスペース。ベロシティスプリント、フロー状態の計測、端末内で合成するサウンドスケープ、非公開の進捗管理。アカウントもダウンロードも不要、気を散らす要素もありません。</p>
+      </div>
+      <nav class="footer-col" aria-label="製品">
+        <h2>製品</h2>
+        <ul>
+          <li><a href="index.html">集中タイマー</a></li>
+          <li><a href="how-to-use.html">使い方</a></li>
+          <li><a href="blog/index.html">ブログ</a></li>
+          <li><a href="guides/index.html">記事一覧</a></li>
+          <li><a href="index.html#faq">よくある質問</a></li>
+          <li><a href="about.html">VeloFocusについて</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="信頼と法的情報">
+        <h2>信頼と法的情報</h2>
+        <ul>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+          <li><a href="cookie-policy.html">Cookieポリシー</a></li>
+          <li><a href="terms.html">利用規約</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="sitemap.html">サイトマップ</a></li>
+          <li><a href="../sitemap.xml">XMLサイトマップ</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>プライバシー重視</h2>
+        <p>タスク、メモ、集中履歴はこのブラウザ内に保存されます。アカウントもサーバーも不要です。詳しくは<a class="inline-link" href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      </div>
+    </div>
+    <nav class="footer-site-links" aria-label="サイトリンク">
+      <a href="about.html">VeloFocusについて</a>
+      <a href="how-to-use.html">使い方</a>
+      <a href="blog/index.html">ブログ</a>
+      <a href="contact.html">お問い合わせ</a>
+      <a href="mailto:velofocus@outlook.com">velofocus@outlook.com</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="cookie-policy.html">Cookieポリシー</a>
+      <a href="terms.html">利用規約</a>
+      <a href="sitemap.html">サイトマップ</a>
+      <a href="../sitemap.xml">XMLサイトマップ</a>
+    </nav>
+    <div class="footer-bottom">
+      <p>© 2026 VeloFocus。集中作業と穏やかな学習のために作られました。サウンドスケープはローカルで合成され、音声ファイルはダウンロードされません。</p>
+      <div class="footer-meta-links">
+        <a href="privacy.html">プライバシー</a>
+        <a href="cookie-policy.html">Cookie</a>
+        <a href="terms.html">利用規約</a>
+        <a href="contact.html">お問い合わせ</a>
+        <a href="sitemap.html">サイトマップ</a>
+      </div>
+      <div class="footer-lang"><details class="lang-switch">
+          <summary aria-label="言語: 日本語"><span aria-hidden="true">🌐</span> JA</summary>
+          <ul class="lang-menu">
+          <li><a href="../how-to-use.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../es/how-to-use.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/how-to-use.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../de/how-to-use.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/how-to-use.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/how-to-use.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="how-to-use.html" hreflang="ja" lang="ja" aria-current="true">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/how-to-use.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="../zh/how-to-use.html" hreflang="zh" lang="zh">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/how-to-use.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details></div>
+    </div>
+  </footer>
+</body>
+</html>

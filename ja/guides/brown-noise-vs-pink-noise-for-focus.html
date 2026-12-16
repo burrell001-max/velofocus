@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>勉強とディープワークのためのブラウンノイズ・ピンクノイズ・ホワイトノイズ比較 | VeloFocus</title>
+  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/ja/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/guides/brown-noise-vs-pink-noise-for-focus.html">
+  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/ja/guides/brown-noise-vs-pink-noise-for-focus.html">
+<meta name="description" content="勉強におけるブラウンノイズとピンクノイズを比較。集中のための最適な環境音、ディープワークにブラウンノイズが役立つ理由、ミックスの方法を解説します。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VeloFocus 編集チーム">
+  <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="apple-touch-icon" href="../../favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VeloFocus">
+  <meta property="og:title" content="勉強とディープワークのためのブラウンノイズ・ピンクノイズ・ホワイトノイズ比較 | VeloFocus">
+  <meta property="og:description" content="勉強におけるブラウンノイズとピンクノイズを比較。集中のための最適な環境音、ディープワークにブラウンノイズが役立つ理由、ミックスの方法を解説します。">
+  <meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — 高モメンタム集中タイマー＆フロー作業空間">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta property="article:section" content="サウンドと集中">
+  <meta property="article:author" content="VeloFocus 編集チーム">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="勉強とディープワークのためのブラウンノイズ・ピンクノイズ・ホワイトノイズ比較 | VeloFocus">
+  <meta name="twitter:description" content="勉強におけるブラウンノイズとピンクノイズを比較。集中のための最適な環境音、ディープワークにブラウンノイズが役立つ理由、ミックスの方法を解説します。">
+  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — 高モメンタム集中タイマー＆フロー作業空間">
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = window.localStorage.getItem('velofocus.theme.v1');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (error) { /* ストレージを利用できない場合 */ }
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "勉強とディープワークのためのブラウンノイズ・ピンクノイズ・ホワイトノイズ比較",
+      "description": "勉強におけるブラウンノイズとピンクノイズを比較。集中のための最適な環境音、ディープワークにブラウンノイズが役立つ理由、ミックスの方法を解説します。",
+      "image": [
+        "https://burrell001-max.github.io/velofocus/og-image.png"
+      ],
+      "author": {
+        "@type": "Organization",
+        "name": "VeloFocus 編集チーム",
+        "url": "https://burrell001-max.github.io/velofocus/ja/about.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "VeloFocus",
+        "url": "https://burrell001-max.github.io/velofocus/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://burrell001-max.github.io/velofocus/favicon.svg"
+        }
+      },
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://burrell001-max.github.io/velofocus/ja/guides/brown-noise-vs-pink-noise-for-focus.html"
+      },
+      "articleSection": "サウンドと集中",
+      "inLanguage": "ja",
+      "isAccessibleForFree": true,
+      "wordCount": 2600,
+      "url": "https://burrell001-max.github.io/velofocus/ja/guides/brown-noise-vs-pink-noise-for-focus.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burrell001-max.github.io/velofocus/ja/guides/brown-noise-vs-pink-noise-for-focus.html#faq",
+      "url": "https://burrell001-max.github.io/velofocus/ja/guides/brown-noise-vs-pink-noise-for-focus.html#faq",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "勉強にはブラウンノイズとピンクノイズのどちらがよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "どちらかが万能に優れているわけではありません。ブラウンノイズは、遠くの交通音や空調のうなりを覆う低く温かい響きがほしい静かな部屋に向いています。ピンクノイズは、中音域のバランスで声を隠し、ホワイトノイズのようなきついヒス音を出さないため、人の話し声がある部屋に向いています。両方を快適な音量で10分ずつ試し、気にならなくなったほうを選びましょう。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "同じ音量でもブラウンノイズがホワイトノイズより静かに聴こえるのはなぜですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ブラウンノイズは低周波数に多くのエネルギーを置き、人間の耳はその帯域にホワイトノイズが集中する中音域や高音域ほど敏感ではありません。同じ知覚音量ではブラウンノイズのほうが柔らかく深く感じるため、控えめに流しても周囲が気になりにくくなります。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オープンオフィスで人の話し声をピンクノイズで隠せますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "はい。話し声にはピンクノイズのほうが適していることが多いです。人の声はおおよそ 250 Hz〜4,000 Hz に主なエネルギーがあり、ピンクノイズがオクターブごとに一定のエネルギーを保つのはまさにその帯域です。会話の輪郭をぼかす滑らかな土台を敷き、ホワイトノイズの明るく疲れさせる高音域は足しません。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "長時間の勉強でブラウンノイズは耳に安全ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "その上で普通の会話ができるくらい低い音量に保ち、25〜50分ごとに休憩を取り、耳鳴り、痛み、圧迫感に気づいたら止めてください。ノイズで難聴や耳鳴りを治すことはできず、実際の問題を覆い隠すことは治療とは違います。症状が続く場合は聴覚の専門家に相談してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "VeloFocus のブラウンノイズを25分または50分のスプリントで使うには？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VeloFocus タイマーを開き、ベロシティスプリント（25/5）またはディープワーク（50/10）を選び、温かいブラウンノイズを30〜40%、シンギングボウルを60〜80%に設定します。質感を足したいなら柔らかな雨を15〜25%に。開始を押したらチャイムが鳴るまでミキサーには触れず、休憩中にだけ調整しましょう。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <script src="../../i18n.js" defer></script>
+  <script src="../../theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">メインコンテンツへスキップ</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="VeloFocus ホーム">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+            <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+          </svg>
+        <span class="brand-text">
+          <span class="brand-name">Velo<span>Focus</span></span>
+          <span class="brand-tagline">高モメンタム集中タイマー＆フロー作業空間</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../index.html">タイマー</a>
+        <a href="../how-to-use.html">使い方</a>
+        <a href="../blog/index.html">ブログ</a>
+        <a href="../about.html">VeloFocusについて</a>
+        <a href="../contact.html">お問い合わせ</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="ダークモード" title="ライトモードに切り替え">
+          <span class="theme-track" aria-hidden="true">
+            <svg class="theme-opt sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6 6.2 6.2M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+            </svg>
+            <span class="theme-thumb"></span>
+            <svg class="theme-opt moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z"/>
+            </svg>
+          </span>
+        </button>
+        <details class="lang-switch">
+          <summary aria-label="言語: 日本語"><span aria-hidden="true">🌐</span> JA</summary>
+          <ul class="lang-menu">
+          <li><a href="../../guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../../es/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../../fr/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../../de/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../../pt/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../../it/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="brown-noise-vs-pink-noise-for-focus.html" hreflang="ja" lang="ja" aria-current="true">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../../ko/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="../../zh/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="zh" lang="zh">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../../hi/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell article-shell">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <ol>
+        <li><a href="../index.html">ホーム</a></li>
+        <li><a href="index.html">ガイド</a></li>
+        <li aria-current="page">勉強とディープワークのためのブラウンノイズ・ピンクノイズ・ホワイトノイズ比較</li>
+      </ol>
+    </nav>
+
+    <header class="page-hero">
+      <p class="eyebrow">ガイド · サウンドと集中</p>
+      <h1>勉強とディープワークのためのブラウンノイズ・ピンクノイズ・ホワイトノイズ比較</h1>
+      <p class="page-lead">3つの「色」のノイズはどれもランダムな音から作られますが、エネルギーの配分が異なります。その違いが、温かい毛布のように感じるか、明るいヒス音に感じるか、近くの会話をやわらかく遮る盾に感じるかを決めます。ここでは、集中のための最適な環境音の選び方と、<a href="../index.html">VeloFocus 集中タイマー</a>での使い方を紹介します。</p>
+      <div class="page-meta article-meta">
+        <span class="byline"><strong>VeloFocus 編集チーム</strong> · 最終更新日：<time datetime="2026-12-15">2026年12月15日</time></span>
+        <span class="meta-pill">読了 9分</span>
+        <span class="meta-pill">根拠に基づく解説</span>
+      </div>
+    </header>
+
+    <article class="page-card prose article-body">
+      <nav aria-label="このページの内容">
+        <p class="article-toc-label">このページの内容</p>
+        <ul class="guide-toc article-toc">
+          <li><a href="#how-sound-color-works">音の「色」の仕組み</a></li>
+          <li><a href="#comparisonTitle">比較表</a></li>
+          <li><a href="#warm-blanket">ブラウンノイズが温かく感じる理由</a></li>
+          <li><a href="#pink-noise-speech">ピンクノイズと人の声</a></li>
+          <li><a href="#sensory-sensitivity">感覚の敏感さへの合わせ方</a></li>
+          <li><a href="#velofocus-routine">VeloFocus のルーティン</a></li>
+          <li><a href="#faq">よくある質問</a></li>
+        </ul>
+      </nav>
+
+      <section aria-labelledby="how-sound-color-works">
+        <h2 id="how-sound-color-works">音の「色」の仕組み：周波数ロールオフをやさしく解説</h2>
+        <p>音は多くの周波数が同時に混ざり合ったものです。ホワイトノイズ、ピンクノイズ、ブラウンノイズはどれも幅広い周波数を含むため、脳がつかまえるようなメロディーや繰り返しのパターンはありません。3つを分けるのは、低い周波数と比べて高い周波数がどれくらいの大きさで鳴っているかです。音響エンジニアはこの傾きを<strong>ロールオフ</strong>と呼び、1オクターブあたりのデシベル（dB/octave）で表します。1オクターブ上がるごとに、エネルギーが一定の割合で下がっていきます。</p>
+        <h3>ホワイトノイズ：平坦で明るい</h3>
+        <p>ホワイトノイズは平坦なスペクトルを持ち、すべての周波数でエネルギーが同じです。高音域も低音域と同じくらい強いため、ラジオの雑音、ヒス音を立てる扇風機、放送の合わないテレビのように聴こえます。高音域に多くのエネルギーがあるので、キーボードの打鍵音、食器の音、きしむ椅子のような明るく鋭い音を隠すのに非常に効果的です。一方で、耳に刺さるように感じることもあり、実用的な音量で30〜40分聴くと疲れると感じる人も多くいます。</p>
+        <h3>ピンクノイズ：オクターブごとにバランスが取れている</h3>
+        <p>ピンクノイズは約 -3 dB/octave で減衰します。1オクターブごとに3 dB下がるということです。各オクターブが同じ総エネルギーを持つため、人間の聴覚が音の高さをまとめる感覚に近くなります。100〜200 Hz のオクターブと 1,000〜2,000 Hz のオクターブが同じくらいの幅に感じられるのです。その結果、ホワイトノイズより豊かで柔らかく、安定した雨や穏やかな滝に近い音になります。人の声の情報の多くが宿る中音域に、エネルギーが均等に広がります。</p>
+        <h3>ブラウンノイズ：深く、重心が低い</h3>
+        <p>ブラウンノイズは約 -6 dB/octave で減衰し、ピンクノイズの2倍の速さで高周波数のエネルギーを失います。低音域が支配的になるため、遠くの波、深いうなり、強い扇風機、大きな建物の低い唸り声のように聴こえます。名前は Brownian noise（ブラウン運動のノイズ）の略で、信号がランダムウォークに似ていることに由来します。ブラウンノイズを「脳のための温かい毛布」と呼ぶ人がいるのは、この低音域に大きく傾いた性質があるからです。</p>
+      </section>
+
+      <section aria-labelledby="comparisonTitle">
+        <h2 id="comparisonTitle">ブラウン・ピンク・ホワイトノイズの比較</h2>
+        <p>次の表は3つの色をまとめたものです。結論ではなく出発点として使ってください。部屋の音響、耳の敏感さ、周囲の気散らしの種類によって、その日に最適な音は変わります。</p>
+        <div class="table-wrap" role="region" aria-label="ホワイト・ピンク・ブラウンノイズの比較" tabindex="0">
+          <table class="compare-table is-wide">
+            <caption class="sr-only">ホワイトノイズ、ピンクノイズ、ブラウンノイズの比較</caption>
+            <thead>
+              <tr>
+                <th scope="col">ノイズの色</th>
+                <th scope="col">周波数の特徴</th>
+                <th scope="col">聴こえ方</th>
+                <th scope="col">得意なマスキング</th>
+                <th scope="col">耳の疲労リスク</th>
+                <th scope="col">おすすめの用途</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ホワイトノイズ</th>
+                <td data-label="周波数の特徴">平坦なスペクトル。すべての周波数で同じエネルギーがあり、高音域が強い</td>
+                <td data-label="聴こえ方">ラジオの雑音、ヒス音を立てる扇風機、換気口から漏れる空気の音</td>
+                <td data-label="得意なマスキング">キーボード、食器、電気機器のうなりなど、明るく高い音</td>
+                <td data-label="耳の疲労リスク">長時間の使用では高い。高音域がきつく刺さるように感じることがある</td>
+                <td data-label="おすすめの用途">騒がしい部屋での短時間のマスキング、または高い音が主な悩みのとき</td>
+              </tr>
+              <tr>
+                <th scope="row">ピンクノイズ</th>
+                <td data-label="周波数の特徴">1オクターブあたり約 -3 dB。オクターブごとのエネルギーが均等で中音域が安定</td>
+                <td data-label="聴こえ方">安定した雨、遠くの滝、葉を渡る柔らかな風</td>
+                <td data-label="得意なマスキング">250 Hz〜4,000 Hz の人の声と、一般的なオフィスの話し声</td>
+                <td data-label="耳の疲労リスク">中程度。ホワイトノイズより柔らかいが、敏感な耳では中音域が疲れさせることもある</td>
+                <td data-label="おすすめの用途">オープンオフィス、教室、カフェ、近くで人が話している共用の家</td>
+              </tr>
+              <tr>
+                <th scope="row">ブラウンノイズ</th>
+                <td data-label="周波数の特徴">1オクターブあたり約 -6 dB。低音域に大きく傾き、高音域は穏やか</td>
+                <td data-label="聴こえ方">遠くの波、空調の低いうなり、深い滝、温かみのある扇風機</td>
+                <td data-label="得意なマスキング">低い地鳴り、交通音、足音、部屋全体の騒音。突然の音のコントラストも和らげる</td>
+                <td data-label="耳の疲労リスク">音量を控えめにすれば低い。低音の強いヘッドホンではこもって聴こえることがある</td>
+                <td data-label="おすすめの用途">長時間の勉強やディープワーク、読書、執筆、静かな背景がほしい静かな部屋</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="warm-blanket">
+        <h2 id="warm-blanket">ブラウンノイズが集中のための「温かい毛布」に感じられる理由</h2>
+        <p>ディープワークにブラウンノイズが好まれる理由の一部は物理的なものです。実際の部屋には低い周波数の唸りがあふれています。換気設備、遠くの交通、冷蔵庫、建物のボイラー、外でアイドリングするバスの車体。ブラウンノイズは同じ音域に収まるので、部屋と競合せずに溶け込みます。その低い土台が安定していると、突然の音が目立ちにくくなります。ドアが閉まる音やスマートフォンの振動には気づいても、静けさと音の差が小さくなるため、注意を急に引きはがされにくくなります。</p>
+        <p>知覚的な理由もあります。人間の耳は中音域より低音域に敏感ではないため、ブラウンノイズは同じ音量設定のホワイトノイズより静かに聴こえます。そのおかげで実際の音量を控えめに保ちながら、部屋のざわつきを滑らかにできます。うなりを聴くというより体で感じるため、注意を要求せずに背景を満たしてくれる。多くのリスナーがこの効果を「温かい毛布」と表現するのはそのためです。</p>
+        <p>ただし注意点があります。小型のノートパソコンのスピーカーやオープン型イヤホンは深い低音を再生するのが苦手で、ブラウンノイズが薄っぺらくブーンと鳴ることがあります。密閉性のよいヘッドホンやイヤホンなら、より低い音量で本来の重みを感じられます。耳に圧迫感を覚える、こもった音が気を散らす、眠くなる場合は、音量を下げるか低音を減らしたミックスを試してください。</p>
+      </section>
+
+      <section aria-labelledby="pink-noise-speech">
+        <h2 id="pink-noise-speech">ピンクノイズが耳を疲れさせずに人の声を隠す理由</h2>
+        <p>人の話し声の聞き取りに必要なエネルギーは、おおよそ 250 Hz〜4,000 Hz に集中しています。母音や声の芯はその範囲の低い側にあり、<em>s</em>、<em>t</em>、<em>k</em> のような子音は中高音域に広がります。この帯域は耳が最も敏感なところでもあります。会話を気になりにくくするには、ことばの輪郭をぼかすだけのエネルギーをそのオクターブ全体に持ち、刺さるような高音域に余分なエネルギーを足さない背景音が必要です。</p>
+        <p>ピンクノイズはまさにそれを実現します。1オクターブあたりのエネルギーが一定なので、250 Hz〜4,000 Hz の声の帯域が滑らかに均等に満たされます。近くの声ははっきりした文章ではなく、柔らかなざわめきに変わります。ホワイトノイズと違い、4 kHz より上に余分なエネルギーを積み上げないため、長時間の使用で耳を疲れさせるヒス音や歯擦音のきつさが抑えられます。オープンオフィス、教室、キッチン、図書館のグループ学習室、共用アパートなど、主な悩みが「人の話し声」である場所に適しています。</p>
+        <p>ブラウンノイズも、特に声が低い場合や遠い場合は話し声を隠せますが、中音域が薄いため近くの会話は通ってしまいます。実用的な折衷案は、ブラウンノイズに少量の雨音やピンクノイズを重ねる方法です。ブラウンの層が低い騒音や交通音を覆い、明るい層が声をやわらげます。</p>
+      </section>
+
+      <aside class="ad-slot" aria-label="広告">
+        <span class="ad-slot-label">広告</span>
+      </aside>
+
+      <section aria-labelledby="sensory-sensitivity">
+        <h2 id="sensory-sensitivity">感覚の敏感さに合わせて音色を選ぶ方法</h2>
+        <p>背景音の感じ方は人によって異なります。安定した低いノイズに落ち着きを覚え、予測できない外界を遮るために使う人もいます。音に圧倒されやすく、音を増やすのではなく減らすほうがよい人もいます。感覚の敏感さには個人差があり、睡眠、ストレス、ホルモン、環境によっても変わります。以下のアイデアは診断ではなく、自分自身で試す実験として扱ってください。</p>
+        <ul>
+          <li><strong>必要だと思うより小さい音から始める。</strong>普通の会話がその上でできるくらいの音量に設定しましょう。気散らしを隠そうとして音を大きくし、そのあと1時間かけて音そのものに慣れてしまう人が多くいます。</li>
+          <li><strong>10分間試してみる。</strong>音が気にならなくなるかどうかに注目しましょう。波のように自然に感じられればよい兆候です。イライラ、緊張、すぐ消したくなる強い衝動は、役に立つ情報です。</li>
+          <li><strong>一度に1つだけ変える。</strong>まずはブラウンノイズだけから始めましょう。話し声がまだ気を引くなら、雨音を少し足すかピンクノイズを試します。低いうなりが落ち着かないなら、明るめか小さめのミックスにしてみてください。</li>
+          <li><strong>ヘッドホンはルールではなく道具として使う。</strong>密閉性が高いと低い音量でもよく遮れますが、孤立感を強めたり低音を強調したりすることもあります。長時間の使用では、低音量のスピーカーのほうが穏やかに感じる場合もあります。</li>
+          <li><strong>疲労のサインを確認する。</strong>耳鳴り、耳の痛み、耳が詰まった感じ、頭痛があれば音量を下げるか、静かな休憩を取りましょう。</li>
+          <li><strong>静けさが役立つときは静けさを選ぶ。</strong>音を消した静かな部屋も、まったく有効な勉強環境です。ノイズはあくまで道具です。</li>
+        </ul>
+        <div class="note-box">
+          <strong>音への敏感さが日常生活を妨げている場合</strong>
+          聴覚過敏、音嫌悪症、耳鳴り、難聴は医療的な状態であり、専門家の助言を受ける価値があります。マスキング音は一時的な安心を与えることはありますが、治療ではありません。問題を覆い隠すために音量を上げると負担が増えることがあります。痛みを感じたら使用をやめ、症状が続く場合は耳鼻咽喉科医や医師などの資格ある専門家に相談してください。
+        </div>
+      </section>
+
+      <section aria-labelledby="velofocus-routine">
+        <h2 id="velofocus-routine">25/5 または 50/10 スプリントのための VeloFocus ブラウンノイズ・ルーティン</h2>
+        <p>VeloFocus は温かいブラウンノイズと柔らかな雨のアンビエンスを、Web Audio API を使ってブラウザ内に組み込んでいます。何もダウンロードされず、メディアサーバーからストリーミングもされず、音の層はあなたの端末上で生成・調整されます。一貫した音の土台と時間で区切られた集中ブロックを組み合わせるのが簡単になります。毎日繰り返せるルーティンを紹介します。</p>
+        <ol>
+          <li><strong>ミキサーを触る前にインターバルを選ぶ。</strong>始めるハードルを下げたいとき、事務作業、疲れた午後には<strong>ベロシティスプリント（25/5）</strong>を。コーディング、執筆、分析、長い助走が必要な復習には<strong>ディープワーク（50/10）</strong>を選びます。プロジェクトが変わったら VeloFocus タイマーでモードを切り替えられます。</li>
+          <li><strong>基本のミックスを設定する。</strong>温かいブラウンノイズを約30〜40%にします。最初の数回は柔らかな雨をゼロにして、ブラウンの層だけを評価しましょう。</li>
+          <li><strong>完了チャイムを設定する。</strong>シンギングボウルを60〜80%くらいにします。ブロックの終わりに聴き取りやすく、でも飛び上がらないくらい柔らかい音量にしましょう。</li>
+          <li><strong>必要ならヘッドホンを使う。</strong>10秒ほど音量を確認します。耳の奥で低いうなりが重く感じるなら、ブラウンノイズを5ポイント下げるか、少し柔らかな雨に切り替えます。</li>
+          <li><strong>アクティブなタスクを1つ決め、雑念を預ける。</strong>タスクをタスクキューに追加してアクティブに選び、気晴らしの一時置き場を近くに開いておきましょう。考えが浮かんだら、追いかけるのではなく2〜4語で入力して Enter を押します。</li>
+          <li><strong>スプリントを開始し、ミキサーには触らない。</strong>開始を押すか <kbd>Space</kbd> キーを押します。残り時間がブラウザのタブタイトルに表示されるので、リングの進み具合を確認しながら作業を続けられます。</li>
+          <li><strong>調整はブロックの途中ではなく休憩中に。</strong>シンギングボウルが鳴ったら立ち上がり、画面から目を離し、数秒間部屋の音を聴きましょう。タイマーが提案する5分または10分の休憩を取ります。話し声が気になりやすかったなら、次のブロックでは柔らかな雨を15〜25%足すか、ブラウンノイズを少し上げてみます。</li>
+          <li><strong>記録して見直し、週に一度だけ調整する。</strong>完了した分数は1日の目標リングと7日間グラフに反映されます。週末にパターンを探しましょう。朝はブラウンノイズがよく合い、雨の午後は軽めのミックスのほうがよいかもしれません。儀式を楽にしてくれる設定を残してください。</li>
+        </ol>
+        <p>ピンクノイズやホワイトノイズも試したい場合は、別の音源から短いクリップを同じくらい控えめな音量で1ブロック分だけ流し、その音をどれだけ早く忘れられるか確かめてみましょう。VeloFocus は長時間の勉強を最も支える2つの層、温かいブラウンノイズと柔らかな雨だけを意図的に搭載し、イコライザーやプレイリストの複雑さを作業空間から排除しています。</p>
+        <aside class="callout" aria-label="簡単なトラブル対処のヒント">
+          <span class="callout-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3a6 6 0 0 0-4 10.5c.7.6 1.1 1.3 1.1 2.2V17h5.8v-1.3c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3ZM9.5 20.5h5"/></svg></span>
+          <div>
+            <h3>まだ一言一句聴こえてしまう？</h3>
+            <p>うるさいと感じるほど音量を上げないでください。中音域の質感を足すために柔らかな雨を少し加える、音源を自分に近づける、2つの会話の間に座るのではなく壁の方を向く。向きを少し変えるだけで、音量を10段階上げるより効果があることがよくあります。</p>
+          </div>
+        </aside>
+      </section>
+
+      <section aria-labelledby="faqTitle" id="faq">
+        <h2 id="faqTitle">よくある質問</h2>
+        <div class="faq-grid article-faq">
+          <article class="faq-item">
+            <h3>勉強にはブラウンノイズとピンクノイズのどちらがよいですか？</h3>
+            <p>どちらかが万能に優れているわけではありません。ブラウンノイズは、遠くの交通音や空調のうなりを覆う低く温かい響きがほしい静かな部屋に向いています。ピンクノイズは、中音域のバランスで声を隠し、ホワイトノイズのようなきついヒス音を出さないため、人の話し声がある部屋に向いています。両方を快適な音量で10分ずつ試し、気にならなくなったほうを選びましょう。</p>
+          </article>
+          <article class="faq-item">
+            <h3>同じ音量でもブラウンノイズがホワイトノイズより静かに聴こえるのはなぜですか？</h3>
+            <p>ブラウンノイズは低周波数に多くのエネルギーを置き、人間の耳はその帯域にホワイトノイズが集中する中音域や高音域ほど敏感ではありません。同じ知覚音量ではブラウンノイズのほうが柔らかく深く感じるため、控えめに流しても周囲が気になりにくくなります。</p>
+          </article>
+          <article class="faq-item">
+            <h3>オープンオフィスで人の話し声をピンクノイズで隠せますか？</h3>
+            <p>はい。話し声にはピンクノイズのほうが適していることが多いです。人の声はおおよそ 250 Hz〜4,000 Hz に主なエネルギーがあり、ピンクノイズがオクターブごとに一定のエネルギーを保つのはまさにその帯域です。会話の輪郭をぼかす滑らかな土台を敷き、ホワイトノイズの明るく疲れさせる高音域は足しません。</p>
+          </article>
+          <article class="faq-item">
+            <h3>長時間の勉強でブラウンノイズは耳に安全ですか？</h3>
+            <p>その上で普通の会話ができるくらい低い音量に保ち、25〜50分ごとに休憩を取り、耳鳴り、痛み、圧迫感に気づいたら止めてください。ノイズで難聴や耳鳴りを治すことはできず、実際の問題を覆い隠すことは治療とは違います。症状が続く場合は聴覚の専門家に相談してください。</p>
+          </article>
+          <article class="faq-item">
+            <h3>VeloFocus のブラウンノイズを25分または50分のスプリントで使うには？</h3>
+            <p>VeloFocus タイマーを開き、ベロシティスプリント（25/5）またはディープワーク（50/10）を選び、温かいブラウンノイズを30〜40%、シンギングボウルを60〜80%に設定します。質感を足したいなら柔らかな雨を15〜25%に。開始を押したらチャイムが鳴るまでミキサーには触れず、休憩中にだけ調整しましょう。</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="relatedTitle">
+        <h2 id="relatedTitle">関連ガイドと次のステップ</h2>
+        <ul>
+          <li><a href="50-10-vs-25-5-focus-intervals.html">50/10・25/5・フロータイム比較：自分に合う集中インターバルの選び方</a> — サウンドミックスを、作業に合うインターバルと組み合わせましょう。</li>
+          <li><a href="how-to-stop-context-switching-distraction-parking-lot.html">気晴らしの一時置き場でコンテキストスイッチを止める方法</a> — ノイズが守っているブロックを、雑念で中断させないようにしましょう。</li>
+          <li><a href="../index.html#timer">VeloFocus 集中タイマーを開く</a> — ブラウンノイズの音量を設定して、25/5 または 50/10 のスプリントを今すぐ始めましょう。</li>
+        </ul>
+        <p class="article-footnote">このガイドは VeloFocus 編集チームによる一般的な教育コンテンツであり、医療や聴覚のアドバイスではありません。音の好みは人次第です。変化は低い音量で試し、不快に感じたら止めてください。<a href="../about.html">編集方針</a>を読むか、<a href="../contact.html">訂正を送る</a>こともできます。</p>
+      </section>
+    </article>
+
+    <div class="page-cta">
+      <div>
+        <h2>温かいブラウンノイズと時間で区切られたスプリントを試す</h2>
+        <p>VeloFocus タイマーを開き、サウンドスケープミキサーを設定して、気晴らしの一時置き場を隣に置きながら 25/5 または 50/10 のブロックを実行しましょう。</p>
+      </div>
+      <a class="btn btn-primary" href="../index.html#timer">VeloFocus タイマーを開く</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" aria-label="VeloFocus ホーム">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+            <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Velo<span>Focus</span></span>
+            <span class="brand-tagline">高モメンタム集中タイマー＆フロー作業空間</span>
+          </span>
+        </a>
+        <p>深い作業と学習のための、無料でローカルファーストな集中ワークスペース。ベロシティスプリント、フロー状態の計測、端末内で合成するサウンドスケープ、非公開の進捗管理。アカウントもダウンロードも不要、気を散らす要素もありません。</p>
+      </div>
+      <nav class="footer-col" aria-label="製品">
+        <h2>製品</h2>
+        <ul>
+          <li><a href="../index.html">集中タイマー</a></li>
+          <li><a href="../how-to-use.html">使い方</a></li>
+          <li><a href="../blog/index.html">ブログ</a></li>
+          <li><a href="index.html">ガイド一覧</a></li>
+          <li><a href="../index.html#faq">よくある質問</a></li>
+          <li><a href="../about.html">VeloFocusについて</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="信頼と法的情報">
+        <h2>信頼と法的情報</h2>
+        <ul>
+          <li><a href="../privacy.html">プライバシーポリシー</a></li>
+          <li><a href="../cookie-policy.html">Cookieポリシー</a></li>
+          <li><a href="../terms.html">利用規約</a></li>
+          <li><a href="../contact.html">お問い合わせ</a></li>
+          <li><a href="../sitemap.html">サイトマップ</a></li>
+          <li><a href="../../sitemap.xml">XMLサイトマップ</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>プライバシー重視</h2>
+        <p>タスク、メモ、集中履歴はこのブラウザ内に保存されます。アカウントもサーバーも不要です。詳しくは<a class="inline-link" href="../privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      </div>
+    </div>
+    <nav class="footer-site-links" aria-label="サイトリンク">
+      <a href="../about.html">VeloFocusについて</a>
+      <a href="../how-to-use.html">使い方</a>
+      <a href="../blog/index.html">ブログ</a>
+      <a href="../contact.html">お問い合わせ</a>
+      <a href="mailto:velofocus@outlook.com">velofocus@outlook.com</a>
+      <a href="../privacy.html">プライバシーポリシー</a>
+      <a href="../cookie-policy.html">Cookieポリシー</a>
+      <a href="../terms.html">利用規約</a>
+      <a href="../sitemap.html">サイトマップ</a>
+      <a href="../../sitemap.xml">XMLサイトマップ</a>
+    </nav>
+    <div class="footer-bottom">
+      <p>© 2026 VeloFocus。集中作業と穏やかな学習のために作られました。サウンドスケープはローカルで合成され、音声ファイルはダウンロードされません。</p>
+      <div class="footer-meta-links">
+        <a href="../privacy.html">プライバシー</a>
+        <a href="../cookie-policy.html">Cookie</a>
+        <a href="../terms.html">利用規約</a>
+        <a href="../contact.html">お問い合わせ</a>
+        <a href="../sitemap.html">サイトマップ</a>
+      </div>
+      <div class="footer-lang"><details class="lang-switch">
+          <summary aria-label="言語: 日本語"><span aria-hidden="true">🌐</span> JA</summary>
+          <ul class="lang-menu">
+          <li><a href="../../guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../../es/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../../fr/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../../de/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../../pt/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../../it/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="brown-noise-vs-pink-noise-for-focus.html" hreflang="ja" lang="ja" aria-current="true">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../../ko/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="../../zh/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="zh" lang="zh">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../../hi/guides/brown-noise-vs-pink-noise-for-focus.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details></div>
+    </div>
+  </footer>
+</body>
+</html>

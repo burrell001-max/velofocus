@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kostenloser Online-Fokus-Timer &amp; ästhetischer Lerntimer | VeloFocus</title>
+  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/de/">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/">
+  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/">
+  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/">
+  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/">
+  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/">
+  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/de/">
+<meta name="description" content="VeloFocus ist ein kostenloser Online-Fokus-Timer und ästhetischer Lerntimer mit 25/5-Sprints, 50/10-Deep-Work-Blöcken, braunem Rauschen, Aufgabenlisten und Zen-Modus.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VeloFocus">
+  <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="VeloFocus">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VeloFocus">
+  <meta property="og:title" content="Kostenloser Online-Fokus-Timer &amp; ästhetischer Lerntimer | VeloFocus">
+  <meta property="og:description" content="VeloFocus ist ein kostenloser Online-Fokus-Timer und ästhetischer Lerntimer mit 25/5-Sprints, 50/10-Deep-Work-Blöcken, braunem Rauschen, Aufgabenlisten und Zen-Modus.">
+<meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — Fokus-Timer mit Schwung &amp; Flow-Arbeitsbereich">
+  <meta property="og:locale" content="de_DE">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kostenloser Online-Fokus-Timer &amp; ästhetischer Lerntimer | VeloFocus">
+  <meta name="twitter:description" content="VeloFocus ist ein kostenloser Online-Fokus-Timer und ästhetischer Lerntimer mit 25/5-Sprints, 50/10-Deep-Work-Blöcken, braunem Rauschen, Aufgabenlisten und Zen-Modus.">
+  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — Fokus-Timer mit Schwung &amp; Flow-Arbeitsbereich">
+
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = window.localStorage.getItem('velofocus.theme.v1');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (error) { /* storage unavailable */ }
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../i18n.js" defer></script>
+  <script src="../theme.js" defer></script>
+  <script src="../app.js" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burrell001-max.github.io/velofocus/de/#webapp",
+      "name": "VeloFocus",
+      "alternateName": "VeloFocus — Fokus-Timer mit Schwung & Flow-Arbeitsbereich",
+      "url": "https://burrell001-max.github.io/velofocus/de/",
+      "description": "VeloFocus ist ein kostenloser Online-Fokus-Timer und ästhetischer Lerntimer mit 25/5-Sprints, 50/10-Deep-Work-Blöcken, braunem Rauschen, Aufgabenlisten und Zen-Modus.",
+      "applicationCategory": "ProductivityApplication",
+      "applicationSubCategory": "Fokus-Timer",
+      "operatingSystem": "Alle",
+      "browserRequirements": "Erfordert JavaScript und einen modernen Browser mit Unterstützung für localStorage, Web Audio API und Benachrichtigungen.",
+      "isAccessibleForFree": true,
+      "softwareVersion": "3.0",
+      "inLanguage": "de",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "Timer-Modi Tempo-Sprint (25/5), Deep Work (50/10), Kurz-Reset (15/5) und Flow-Zustand (Stoppuhr aufwärts)",
+        "Benutzerdefinierte Fokus-, Kurz- und Langpausenlängen, optionale automatische Pausen nach der Zusatzzeit, eine Leiste mit geschätzter Endzeit und ein tägliches Fokusziel",
+        "Live-Countdown im Browser-Tab-Titel, Web-Benachrichtigungen und Tastenkürzel Space, R und M",
+        "Web-Audio-API-Klanglandschaften: warmes braunes Rauschen, sanfter Regen und eine Klangschale als Abschlussglocke mit einzelnen Lautstärkereglern",
+        "Aufgabenliste mit geschätzten und erledigten Fokussprints, farbcodierten Kategorie-Tags und Auswahl der aktiven Aufgabe",
+        "Routinevorlagen für unbegrenzte, mit einem Klick wiederkehrende Aufgabenlisten im lokalen Speicher",
+        "Zusatzzeit-Modus mit „Weiter im Flow“ nach 00:00 und einem Live-Abzeichen „Verdiente Pause“ im Flow-Zustand (1 Minute Pause pro 5 Minuten Fokus)",
+        "Parkplatz für Ablenkungen als Notizzettel für schnelles Erfassen während eines Sprints",
+        "Vollbild-Zen-Overlay mit Ton-Stummschaltung und Bildschirm-Wachhaltung, solange ein Timer läuft",
+        "Täglicher Fortschrittsring, 7-Tage-Fokusbalkendiagramm, Kategorie-Aufschlüsselung für heute und die letzten 7 Tage, CSV-Verlaufsexport sowie JSON-Backup und -Wiederherstellung mit einem Klick",
+        "Datenschutzorientierter lokaler Speicher mit hellem und dunklem Design"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burrell001-max.github.io/velofocus/de/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Was ist VeloFocus und ist es wirklich kostenlos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VeloFocus ist ein kostenloser Online-Fokus-Timer und ein Flow-Arbeitsbereich, der vollständig in deinem Webbrowser läuft. Jeder Timer-Modus, jede Klanglandschaft, jede Aufgabenliste und jede Fortschrittsfunktion ist kostenlos verfügbar — ohne Konto, ohne Download und ohne kostenpflichtiges Zusatzpaket. Die Seite finanziert sich über Werbung statt über Abonnements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie unterscheidet sich VeloFocus von einem normalen Pomodoro-Timer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ein normaler Pomodoro-Timer bietet nur einen festen Arbeits- und Pausenrhythmus. VeloFocus ergänzt vier Fokusrhythmen (25/5 Tempo-Sprint, 50/10 Deep Work, 15/5 Kurz-Reset und eine aufwärts laufende Flow-Zustand-Stoppuhr), einen Parkplatz für Ablenkungen für aufkommende Gedanken, synthetisiertes braunes Rauschen und Regen, eine Aufgabenliste mit Sprint-Verfolgung, Kategorie-Tags und Routinevorlagen mit einem Klick, eine Leiste mit geschätzter Endzeit, eine Zusatzzeit-Option, ein Zen-Overlay mit Bildschirm-Wachhaltung sowie lokale Auswertungen mit Tageszielring, 7-Tage-Diagramm und Kategorie-Aufschlüsselungen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was ist der Flow-Zustand und wann sollte ich ihn nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Flow-Zustand ist eine offene Stoppuhr, die aufwärts läuft, für Arbeit, die lange, ungestörte Konzentration braucht. Es gibt keinen erzwungenen Pausenalarm; ein Live-Abzeichen „Verdiente Pause“ zeigt eine Minute Pause für alle fünf Minuten Fokus an, und du entscheidest, wann du aufhörst und speicherst die Sitzung anschließend in deinem Tages-Fokustotal. Wähle ihn für Schreib-, Programmier-, Design- oder Lernphasen, in denen eine Glocke nach 25 Minuten deinen Schwung unterbrechen würde."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich diesen Online-Lerntimer ohne Kopfhörer oder Internetverbindung nutzen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kopfhörer sind optional, helfen aber dabei, dass braunes Rauschen und Regen Hintergrundgeräusche überdecken, ohne die Lautstärke zu erhöhen. Jeder Klang wird live in deinem Browser mit der Web Audio API erzeugt. Es werden also keine Audiodateien heruntergeladen und nichts von Drittanbietern gestreamt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wo werden meine Aufgaben, Notizen und mein Fokusverlauf gespeichert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alles, was du eingibst, bleibt auf deinem eigenen Gerät im localStorage des Browsers. VeloFocus sendet keine Aufgaben, Notizen, Vorlagen, Toneinstellungen oder Fokusverläufe an einen Server, und du musst kein Konto erstellen. Da die Daten in einem Browserprofil liegen, werden sie beim Löschen der Websitedaten oder beim Gerätewechsel nicht automatisch übertragen. Nutze deshalb in den Einstellungen „Backup exportieren (.json)“ und im anderen Browser „Backup importieren (.json)“, um Aufgaben, Vorlagen, Einstellungen und Fokusverlauf selbst zu übertragen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert, wenn ich den Browser-Tab während einer Fokussitzung schließe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Der Timer arbeitet zeitbasiert und bleibt daher auch im Hintergrund-Tab genau, und der Countdown wird im Tab-Titel angezeigt. Wenn der Tab geschlossen oder neu geladen wird, stellt VeloFocus beim nächsten Öffnen die verbleibende Zeit aus dem lokalen Speicher wieder her, sodass ein unterbrochener Sprint nicht verloren geht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert bei 00:00, und was ist der Zen-Modus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wenn ein Countdown 00:00 erreicht, spielt VeloFocus die Abschlussglocke und bietet zwei Möglichkeiten: „Pause machen“ oder „Weiter im Flow (Zusatzzeit)“, um zusätzliche Minuten für die aktive Aufgabe weiter aufwärts zu zählen. Wenn du die Zusatzzeit beendest, werden diese Minuten der Aufgabe und dem Fokusverlauf gutgeschrieben. Die Option „Pausen automatisch starten“ greift nach dem Beenden der Zusatzzeit; nach einem normalen Countdown wartet die Pause auf deine Entscheidung. Die Schaltfläche zum Erweitern auf der Timer-Karte öffnet den Zen-Modus: eine reduzierte Ansicht mit Countdown, aktiver Aufgabe und Stummschaltung (Esc beendet sie). Solange ein Timer läuft, fordert VeloFocus außerdem eine Bildschirm-Wachhaltung an, wenn dein Browser dies unterstützt."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Hauptinhalt springen</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="VeloFocus Startseite">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+          <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Velo<span>Focus</span></span>
+          <span class="brand-tagline">Fokus-Timer mit Schwung &amp; Flow-Arbeitsbereich</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Timer</a>
+        <a href="how-to-use.html">Anleitung</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="about.html">Über uns</a>
+        <a href="contact.html">Kontakt</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="Dunkler Modus" title="Zu hellem Modus wechseln">
+          <span class="theme-track" aria-hidden="true">
+            <svg class="theme-opt sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6 6.2 6.2M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+            </svg>
+            <span class="theme-thumb"></span>
+            <svg class="theme-opt moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z"/>
+            </svg>
+          </span>
+        </button>
+        <details class="lang-switch">
+          <summary aria-label="Sprache: Deutsch"><span aria-hidden="true">🌐</span> DE</summary>
+          <ul class="lang-menu">
+          <li><a href="../index.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../es/index.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/index.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="index.html" hreflang="de" lang="de" aria-current="true">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/index.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/index.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="../zh/index.html" hreflang="zh" lang="zh">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/index.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container" id="timer" aria-label="Fokus-Timer-Arbeitsbereich">
+      <div class="hero hero-primary">
+        <div class="hero-main">
+          <p class="eyebrow">Kostenloser Online-Pomodoro- &amp; Flow-Timer</p>
+          <h1>Kostenloser Online-Fokus-Timer &amp; ästhetischer Lerntimer</h1>
+          <p class="hero-copy">Nutze diesen Online-Lerntimer für 25/5-Sprints, 50/10-Deep-Work-Sitzungen oder aufwärts laufende Flow-Blöcke mit integriertem braunem Rauschen, Aufgabenverfolgung und ablenkungsfreiem Zen-Modus.</p>
+        </div>
+      </div>
+
+      <div class="mode-row">
+        <div class="mode-pills" role="group" aria-label="Timer-Modi">
+          <button class="mode-pill is-active" type="button" data-mode="sprint" aria-pressed="true">Tempo-Sprint <span class="pill-sub">(25/5)</span></button>
+          <button class="mode-pill" type="button" data-mode="deep" aria-pressed="false">Deep Work <span class="pill-sub">(50/10)</span></button>
+          <button class="mode-pill" type="button" data-mode="quick" aria-pressed="false">Kurz-Reset <span class="pill-sub">(15/5)</span></button>
+          <button class="mode-pill" type="button" data-mode="flow" aria-pressed="false">Flow-Zustand <span class="pill-sub">(Stoppuhr aufwärts)</span></button>
+          <button class="mode-pill" type="button" data-mode="custom" aria-pressed="false">Benutzerdefiniert <span class="pill-sub" id="customPillSub">(30/8)</span></button>
+        </div>
+        <button class="btn btn-settings" id="openSettings" type="button" aria-haspopup="dialog" aria-controls="settingsDialog">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/>
+            <circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>
+          </svg>
+          Einstellungen
+        </button>
+      </div>
+
+      <div class="workspace">
+        <!-- Timer -->
+        <article class="panel timer-card" data-phase="focus" aria-label="Fokus-Timer">
+          <div class="timer-top">
+            <span class="phase-chip" id="phaseChip"><span class="phase-dot" aria-hidden="true"></span><span id="phaseLabel">Fokus</span></span>
+            <span class="cycle-meter" aria-live="off">
+              <span id="cycleText">Sprint 1 von 4</span>
+              <span class="cycle-dots" id="cycleDots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="earned-break" id="earnedBreakBadge" hidden title="Verdiente Pause: 1 Minute Pause pro 5 Minuten Fokus">
+              <span class="earned-dot" aria-hidden="true"></span>Verdiente Pause <strong id="earnedBreakValue">0 Min.</strong>
+            </span>
+            <span class="mode-readout" id="modeReadout">25 / 5 · 20</span>
+            <button class="zen-toggle" id="zenToggleBtn" type="button" aria-label="Zen-Modus öffnen" title="Zen-Modus öffnen" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            </button>
+          </div>
+
+          <div class="timer-mid">
+            <div class="timer-ring">
+              <svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+                <circle class="ring-ticks" cx="160" cy="160" r="150" pathLength="360"/>
+                <circle class="ring-core" cx="160" cy="160" r="130"/>
+                <circle class="ring-track" cx="160" cy="160" r="140"/>
+                <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="140" transform="rotate(-90 160 160)"/>
+              </svg>
+              <div class="timer-face">
+                <span class="sr-only" id="timerLive" aria-live="polite"></span>
+                <div class="time-display" id="timeDisplay" role="timer" aria-label="Verbleibende Zeit">25:00</div>
+                <div class="time-sub" id="timeSub">Fokusintervall</div>
+              </div>
+            </div>
+
+            <div class="controls" role="group" aria-label="Timer-Steuerung">
+              <button class="btn btn-primary" id="startPauseBtn" type="button">
+                <span id="startPauseIcon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M7.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.6-6.4a.8.8 0 0 0 0-1.4L8.7 4.9a.8.8 0 0 0-1.2.7Z"/></svg></span>
+                <span id="startPauseLabel">Fokus starten</span>
+              </button>
+              <button class="btn btn-icon" id="resetBtn" type="button" aria-label="Timer zurücksetzen" title="Timer zurücksetzen (R)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/>
+                </svg>
+              </button>
+              <button class="btn btn-icon" id="muteBtn" type="button" aria-label="Ton stummschalten" aria-pressed="false" title="Ton stumm- oder einschalten (M)">
+                <span id="muteIcon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 9.5v5h3.5l4.5 4V5.5l-4.5 4H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.6 7.6 0 0 1 0 11"/></svg></span>
+              </button>
+            </div>
+
+            <div class="overtime-bar" id="overtimeBar" hidden>
+              <span class="overtime-text" id="overtimeText">Fokus erfasst. Weiter?</span>
+              <button class="btn btn-small overtime-btn" id="overtimeBtn" type="button">Weiter im Flow (Zusatzzeit)</button>
+            </div>
+          </div>
+
+          <div class="timer-foot">
+            <div class="now-task">
+              <span class="now-label"><span class="now-pulse" aria-hidden="true"></span>Jetzt</span>
+              <span class="now-title is-empty" id="nowTask">Keine Aufgabe ausgewählt. Füge eine in der Aufgabenliste hinzu.</span>
+            </div>
+            <p class="shortcut-line" id="shortcutLine"><kbd>Space</kbd> Start / Pause <span aria-hidden="true">·</span> <kbd>R</kbd> zurücksetzen <span aria-hidden="true">·</span> <kbd>M</kbd> stumm</p>
+          </div>
+        </article>
+
+        <!-- Tasks -->
+        <article class="panel tasks-panel" aria-labelledby="tasksTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Aktive Aufgabenliste</p>
+              <h2 id="tasksTitle">Aufgaben</h2>
+            </div>
+            <span class="count-badge" id="taskCount" aria-label="Aufgaben in der Liste">0</span>
+          </div>
+          <form class="task-form" id="taskForm" autocomplete="off">
+            <div class="task-form-row">
+              <label class="sr-only" for="taskInput">Aufgabenbeschreibung</label>
+              <input class="task-input" id="taskInput" name="task" type="text" maxlength="100" placeholder="Worauf konzentrierst du dich?" required>
+              <button class="btn btn-outline" type="submit" aria-label="Aufgabe hinzufügen" title="Aufgabe hinzufügen">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+            <div class="task-form-row task-form-meta">
+              <label class="sr-only" for="taskCategory">Kategorie-Tag</label>
+              <input class="cat-input" id="taskCategory" name="category" type="text" maxlength="24" list="taskCategoryOptions" placeholder="Kategorie: Deep Work, Lernen…" autocomplete="off">
+              <datalist id="taskCategoryOptions">
+                <option value="Deep Work"></option>
+                <option value="Lernen"></option>
+                <option value="Verwaltung"></option>
+                <option value="Kreativ"></option>
+              </datalist>
+              <label class="sr-only" for="taskEstimate">Geschätzte Sprints</label>
+              <select class="est-select" id="taskEstimate" name="estimate" title="Geschätzte Fokussprints">
+                <option value="1">1 Sprint</option>
+                <option value="2">2 Sprints</option>
+                <option value="3" selected>3 Sprints</option>
+                <option value="4">4 Sprints</option>
+                <option value="5">5 Sprints</option>
+                <option value="6">6 Sprints</option>
+                <option value="8">8 Sprints</option>
+              </select>
+            </div>
+          </form>
+          <ul class="task-list" id="taskList" aria-label="Aufgabenliste"></ul>
+          <div class="empty-state" id="taskEmpty" hidden><strong>Noch nichts in der Liste</strong>Füge oben eine Aufgabe hinzu, schätze ihre Fokussprints und klicke sie an, um sie zu aktivieren.</div>
+          <div class="finish-bar" id="finishBar" role="status" aria-live="polite">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+            <span id="finishText">Füge eine Aufgabe hinzu, um deine geschätzte Endzeit zu sehen.</span>
+          </div>
+          <div class="template-actions">
+            <button class="btn btn-small btn-outline" id="saveTemplateBtn" type="button" title="Aktuelle Aufgabenliste als wiederverwendbare Routine speichern">Als Vorlage speichern</button>
+            <button class="btn btn-small btn-outline" id="loadTemplateBtn" type="button" title="Gespeicherte Routinevorlage laden">Vorlage laden</button>
+          </div>
+        </article>
+
+        <!-- Distraction parking lot -->
+        <article class="panel parking-panel" aria-labelledby="parkingTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Parkplatz für Ablenkungen</p>
+              <h2 id="parkingTitle">Gedankenspeicher</h2>
+            </div>
+            <span class="count-badge" id="noteCount" aria-label="Geparkte Gedanken">0</span>
+          </div>
+          <form class="note-form" id="noteForm" autocomplete="off">
+            <label class="sr-only" for="noteInput">Ablenkung parken</label>
+            <input class="note-input" id="noteInput" name="note" type="text" maxlength="240" placeholder="Gedanken kurz parken…" required>
+            <button class="btn btn-outline" type="submit" aria-label="Gedanken parken" title="Gedanken parken">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </form>
+          <ul class="note-list" id="noteList" aria-label="Geparkte Gedanken"></ul>
+          <div class="empty-state" id="noteEmpty" hidden><strong>Platz für Ideen schaffen</strong>Tippe einen Gedanken ein und drücke die Eingabetaste, um ihn bis zum Ende deines Sprints zu parken.</div>
+          <p class="parking-tip">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.5 7 9.5 4.2-2 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+            Jetzt parken, später entscheiden. Notizen bleiben auf diesem Gerät.
+          </p>
+        </article>
+
+        <!-- Soundscape -->
+        <article class="panel sound-panel" aria-labelledby="soundTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Klanglandschaft</p>
+              <h2 id="soundTitle">Umgebungsgeräusche</h2>
+            </div>
+            <span class="mini-tag">Live-Synthese</span>
+          </div>
+          <div class="sound-body">
+            <div class="sound-slider">
+              <div class="sound-slider-top">
+                <label for="brownRange">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 8c2.2 0 2.2-2 4.5-2S9.7 8 12 8s2.2-2 4.5-2S18.7 8 21 8M3 13c2.2 0 2.2-2 4.5-2s2.2 2 4.5 2 2.2-2 4.5-2 2.2 2 4.5 2M3 18c2.2 0 2.2-2 4.5-2s2.2 2 4.5 2 2.2-2 4.5-2 2.2 2 4.5 2"/></svg>
+                  Warmes braunes Rauschen
+                </label>
+                <output class="sound-value" id="brownOut" for="brownRange">35%</output>
+              </div>
+              <input type="range" id="brownRange" min="0" max="100" step="1" value="35" data-sound="brown" aria-label="Lautstärke Warmes braunes Rauschen">
+            </div>
+            <div class="sound-slider">
+              <div class="sound-slider-top">
+                <label for="rainRange">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15.5a4.2 4.2 0 0 1-.4-8.4 5.6 5.6 0 0 1 10.8 1.2A3.7 3.7 0 0 1 17 15.5H7Z"/><path d="M8 18.5v1.6M12 18v2.2M16 18.5v1.6"/></svg>
+                  Sanfter Regen
+                </label>
+                <output class="sound-value" id="rainOut" for="rainRange">0%</output>
+              </div>
+              <input type="range" id="rainRange" min="0" max="100" step="1" value="0" data-sound="rain" aria-label="Lautstärke Sanfter Regen">
+            </div>
+            <div class="sound-slider">
+              <div class="sound-slider-top">
+                <label for="chimeRange">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16.5h12l-1.4-2a6 6 0 0 0-1.3-7.6 5 5 0 0 0-6.6 0 6 6 0 0 0-1.3 7.6l-1.4 2Z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/><path d="M12 3v1.2"/></svg>
+                  Klangschale / Glocke
+                </label>
+                <output class="sound-value" id="chimeOut" for="chimeRange">70%</output>
+              </div>
+              <input type="range" id="chimeRange" min="0" max="100" step="1" value="70" data-sound="chime" aria-label="Lautstärke Klangschale und Glocke">
+            </div>
+          </div>
+          <p class="sound-foot">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+            Live in deinem Browser synthetisiert. Keine Audiodateien, keine Downloads.
+          </p>
+        </article>
+
+        <!-- Daily progress & local analytics -->
+        <article class="panel stats-panel" aria-labelledby="statsTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Lokale Auswertung</p>
+              <h2 id="statsTitle">Tagesfortschritt</h2>
+            </div>
+            <span class="mini-tag">Privat</span>
+          </div>
+          <div class="stats-body">
+            <div class="analytics-grid">
+              <div class="goal-wrap">
+                <div class="goal-ring-box" id="goalRingBox">
+                  <svg class="goal-ring" viewBox="0 0 100 100" role="img" aria-labelledby="goalRingTitle">
+                    <title id="goalRingTitle">Heutiger Fokusfortschritt</title>
+                    <circle class="goal-ring-track" cx="50" cy="50" r="40"/>
+                    <circle class="goal-ring-progress" id="goalRingProgress" cx="50" cy="50" r="40" transform="rotate(-90 50 50)"/>
+                  </svg>
+                  <div class="goal-ring-face" aria-hidden="true"><strong id="goalRingText">0/90</strong><span>Min.</span></div>
+                </div>
+                <p class="goal-caption" id="goalCaption">0 von 90 Min. heute</p>
+              </div>
+              <div class="chart-wrap" id="weekChartWrap">
+                <div id="weekChart" role="img" aria-label="Fokusminuten für jeden der letzten sieben Tage"></div>
+              </div>
+            </div>
+            <div class="category-breakdown" id="categoryBreakdown" aria-label="Fokusminuten nach Kategorie">
+              <div class="cat-period">
+                <div class="cat-head"><span class="cat-label">Heute nach Kategorie</span><span class="cat-total" id="catTodayTotal">0m</span></div>
+                <div class="cat-bar is-empty" id="catBarToday" role="img" aria-label="Heute noch kein Fokus erfasst"></div>
+                <div class="cat-legend" id="catLegendToday"><span class="cat-empty">Noch kein Fokus erfasst</span></div>
+              </div>
+              <div class="cat-period">
+                <div class="cat-head"><span class="cat-label">Letzte 7 Tage nach Kategorie</span><span class="cat-total" id="catWeekTotal">0m</span></div>
+                <div class="cat-bar is-empty" id="catBarWeek" role="img" aria-label="In den letzten sieben Tagen noch kein Fokus erfasst"></div>
+                <div class="cat-legend" id="catLegendWeek"><span class="cat-empty">Noch kein Fokus erfasst</span></div>
+              </div>
+            </div>
+            <div class="stats-foot">
+              <span class="week-total" id="weekTotal"><strong>0 Min.</strong> · 0 Sprints</span>
+              <button class="btn btn-small btn-outline" id="exportCsvBtn" type="button" title="Lokalen Fokusverlauf als CSV-Datei herunterladen">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+                Verlauf exportieren (CSV)
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="Werbung">
+      <span class="ad-slot-label">Werbung</span>
+    </aside>
+
+    <section class="guide" id="guide" aria-label="VeloFocus Fokus-Leitfaden">
+      <div class="guide-inner">
+        <header class="guide-head">
+          <p class="eyebrow">Der VeloFocus Praxis-Leitfaden</p>
+          <h2 class="guide-title">Dein kostenloser Online-Fokus-Timer &amp; ästhetischer Lerntimer für konzentriertes Arbeiten</h2>
+          <p class="guide-lead">Konzentration ist keine Persönlichkeitseigenschaft, die man entweder hat oder nicht. Sie ist ein <strong>Gestaltungsproblem</strong>: Gestalte den nächsten Zeitblock so, dass der Anfang leichtfällt, Ablenkungen einen Platz haben und dein Fortschritt am Ende sichtbar wird. Dieser Leitfaden zeigt, wie VeloFocus aus dieser Idee einen praktischen <em>kostenlosen Online-Fokus-Timer und ästhetischen Lerntimer</em> macht — und wie du ihn an deine Arbeitslast, Energie und Aufmerksamkeitsspanne anpasst.</p>
+          <nav aria-label="Inhaltsverzeichnis des Leitfadens">
+            <ul class="guide-toc">
+              <li><a href="#what-is-velofocus"><span>01</span> Methode</a></li>
+              <li><a href="#choosing-interval"><span>02</span> Intervalle</a></li>
+              <li><a href="#flow-toolkit"><span>03</span> Flow-Werkzeuge</a></li>
+              <li><a href="#shortcuts-privacy"><span>04</span> Tastenkürzel &amp; Datenschutz</a></li>
+              <li><a href="#featured-guides"><span>05</span> Ratgeber</a></li>
+              <li><a href="#faq"><span>06</span> FAQ</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <section class="editorial-section" id="what-is-velofocus" aria-labelledby="whatIsTitle">
+          <p class="section-label">01 · Die Methode</p>
+          <h2 id="whatIsTitle">Was ist VeloFocus und wie funktioniert Velocity Time-Blocking?</h2>
+          <p>VeloFocus ist ein <strong>kostenloser Online-Pomodoro-Timer</strong> und ein Flow-Arbeitsbereich, der vollständig in deinem Webbrowser läuft. Die meisten Timer hören beim Countdown auf. VeloFocus versteht eine Fokussitzung als kurzen Moment der Beschleunigung: Wähle ein Ziel, gib ihm einen einzigen Zeitblock, parke alles, was dich ablenkt, und erfasse dann das Ergebnis. Diesen Kreislauf nennen wir <strong>Velocity Time-Blocking</strong>. Tempo zählt, weil es zwei Dinge gleich gewichtet: das <strong>Tempo</strong> — wie schnell du beginnst und in Bewegung bleibst — und die <strong>Richtung</strong> — die eine Aufgabe, die der Block voranbringen soll.</p>
+          <h3>Vom Küchentimer zum Arbeitsrhythmus</h3>
+          <p>Die ursprüngliche Pomodoro-Technik entstand aus einem tomatenförmigen Küchentimer, den Francesco Cirillo in den späten 1980er-Jahren als Student benutzte: fünfundzwanzig Minuten Arbeit, eine kurze Pause, wiederholen. Die bleibende Erkenntnis lag nie in der Magie der Zahl fünfundzwanzig. Ein begrenztes Intervall macht eine große Aufgabe startbar, und eine geplante Pause verhindert, dass Müdigkeit die Qualität deiner Aufmerksamkeit still untergräbt. VeloFocus behält diesen Rhythmus und erweitert ihn auf drei Arten: Es ergänzt längere und kürzere Intervalle für unterschiedliche Arbeiten, es gibt aufkommenden Gedanken einen festen Platz zum Warten und es macht jeden abgeschlossenen Block zu sichtbaren Daten, aus denen du lernen kannst.</p>
+          <h3>Der dreiteilige Kreislauf: vorbereiten, sprinten, pausieren</h3>
+          <p>Jede VeloFocus-Sitzung folgt demselben einfachen Kreislauf, egal ob du einen Bericht schreibst, für eine Prüfung lernst oder einen Stapel kleiner Aufgaben abarbeitest:</p>
+          <ul>
+            <li><strong>Vorbereiten.</strong> Wähle eine Aufgabe aus der Aufgabenliste, notiere, wie viele Sprints du schätzt, und stelle bei Bedarf die Lautstärke der Klanglandschaft ein. Unklarheit ist der Feind des Anfangs; eine benannte Aufgabe und eine sichtbare Schätzung nehmen dir diese Hürde.</li>
+            <li><strong>Sprint.</strong> Drücke Start oder die Leertaste. Der Ring zählt herunter und die verbleibende Zeit erscheint im Browser-Tab-Titel, sodass du kurz auf die Tab-Leiste schauen kannst, ohne deinen Gedankengang zu verlieren. Wenn ein Gedanke auftaucht, lege ihn auf dem Parkplatz für Ablenkungen ab, statt ihm zu folgen. Warmes braunes Rauschen oder sanfter Regen können den Raum um dich herum überdecken.</li>
+            <li><strong>Pausieren und erfassen.</strong> Am Ende des Blocks erklingt die Klangschale. Mach die kurze Pause oder nach vier abgeschlossenen Sprints die lange Pause. Deine erfassten Minuten fließen in den Tageszielring und das 7-Tage-Diagramm, und du wählst den nächsten kleinen Schritt.</li>
+          </ul>
+          <p>Eine Leiste mit geschätzter Endzeit unter der Aufgabenliste rechnet aus den verbleibenden Sprints und Pausen eine echte Uhrzeit aus, sodass du weißt, ob dein Plan in den Nachmittag passt. Bei 00:00 erklingt die Glocke und du wählst „Pause machen“ oder „Weiter im Flow (Zusatzzeit)“, um für die aktive Aufgabe weiter aufwärts zu zählen; nach jeweils vier abgeschlossenen Fokussprints folgt eine lange Pause, und Routinevorlagen laden eine wiederkehrende Aufgabenliste mit einem Klick neu. Wenn die Arbeit mehr Anlauf braucht, kannst du auch zu einem 50/10-Deep-Work-Timer oder einem offenen Flow-Zustand-Timer wechseln; im Flow-Zustand zeigt ein Abzeichen „Verdiente Pause“ eine Minute Pause pro fünf Minuten Fokus an. Es geht nie darum, einer Uhr um ihrer selbst willen zu gehorchen; konzentrierte Arbeit soll der Weg des geringsten Widerstands sein.</p>
+        </section>
+
+        <section class="editorial-section" id="choosing-interval" aria-labelledby="intervalsTitle">
+          <p class="section-label">02 · Dein Intervall wählen</p>
+          <h2 id="intervalsTitle">So nutzt du VeloFocus als Online-Lerntimer (25/5, 50/10 &amp; Flow)</h2>
+          <p>Es gibt kein allgemein überlegenes Intervall. Ein kürzerer Block senkt die Hürde für den Anfang, während ein längerer Block die Anlaufkosten verringert, die bei jedem Kontextwechsel anfallen. Die hilfreiche Frage lautet nicht „Welcher Timer ist der beste?“, sondern „Wie viel Zeit braucht diese Aufgabe, bevor eine Pause mehr hilft als stört?“ Der Vergleich unten zeigt, wie die drei Kernmodi von VeloFocus diese Frage unterschiedlich beantworten.</p>
+          <h3>Die drei Kernmodi im Vergleich</h3>
+          <div class="table-wrap" role="region" aria-label="Vergleich der VeloFocus-Fokusmodi" tabindex="0">
+            <table class="compare-table">
+              <caption class="sr-only">Vergleich der Fokusintervalle Tempo-Sprint, Deep Work und Flow-Zustand</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Funktion</th>
+                  <th scope="col">Tempo-Sprint <span>25/5-Zyklus</span></th>
+                  <th scope="col">Deep Work <span>50/10-Zyklus</span></th>
+                  <th scope="col">Flow-Zustand <span>Stoppuhr aufwärts</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Fokusblock</th>
+                  <td>25 Minuten</td>
+                  <td>50 Minuten</td>
+                  <td class="is-flow">Zählt aufwärts, bis du beendest und speicherst</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pausenrhythmus</th>
+                  <td>5 Minuten kurze Pause; 20 Minuten lange Pause nach 4 Sprints</td>
+                  <td>10 Minuten kurze Pause; 25 Minuten lange Pause nach 4 Blöcken</td>
+                  <td>Keine erzwungene Pause; du bestimmst, wann du aufhörst</td>
+                </tr>
+                <tr>
+                  <th scope="row">Am besten für</th>
+                  <td>Start an Tagen mit wenig Energie, Wiederholungsübungen, Verwaltungs- und Posteingangs-Sprints</td>
+                  <td>Programmieren, Schreiben, Design und Prüfungsvorbereitung mit klarem Ziel</td>
+                  <td>Offenes Schreiben, kreative Arbeit und Lernphasen mit langem Anlauf</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fokusstil</th>
+                  <td>Schneller Start mit häufigen Zwischenstopps</td>
+                  <td>Geschützte Tiefe innerhalb einer klaren Grenze</td>
+                  <td>Ungestörtes Eintauchen mit sanftem Abschluss</td>
+                </tr>
+                <tr>
+                  <th scope="row">Abschluss</th>
+                  <td>Klangschale, dann Pause machen oder Weiter im Flow (Zusatzzeit)</td>
+                  <td>Klangschale, dann 10 Minuten Pause oder Zusatzzeit</td>
+                  <td>Glocke beim Beenden; Live-Abzeichen „Verdiente Pause“ mit 1 Minute pro 5 Minuten Fokus</td>
+                </tr>
+                <tr>
+                  <th scope="row">Worauf achten</th>
+                  <td>Zu viele Wechsel, wenn eine Aufgabe lange braucht, um in Gang zu kommen</td>
+                  <td>Müdigkeit, wenn du Pausen auslässt oder Blöcke ohne Plan stapelst</td>
+                  <td>Zeitblindheit — setze dir vorher einen sanften Zwischenstopp</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>VeloFocus enthält außerdem die vierte Voreinstellung <strong>Kurz-Reset (15/5)</strong> für kurze Lesephasen, fünfminütige Verwaltungsaufgaben oder als Aufwärmen vor konzentrierter Arbeit. Mit der Schaltfläche <strong>Benutzerdefiniert</strong> legst du deine eigenen Längen für Fokus, kurze Pause und lange Pause fest — von einem Ein-Minuten-Start bis zum 180-Minuten-Marathon — und behältst dabei den Langpausenrhythmus nach jeweils vier Sprints bei.</p>
+          <h3>In zehn Sekunden wählen</h3>
+          <ol>
+            <li><strong>Die Aufgabe dauert unter zwanzig Minuten oder deine Energie ist niedrig:</strong> Wähle Kurz-Reset oder Tempo-Sprint. Ein kurzer Block ist kein schlechterer Block; er ist ein Weg mit wenig Reibung, um anzufangen.</li>
+            <li><strong>Du musst intensiv nachdenken und kannst etwa eine Stunde abschirmen:</strong> Wähle Deep Work. Fünfzig Minuten geben Ideen Zeit, sich zu entwickeln, und das feste Ziel hält Perfektionismus im Zaum.</li>
+            <li><strong>Die Arbeit ist offen und Pausen bringen dich leicht aus dem Tritt:</strong> Wähle den Flow-Zustand. Zähle aufwärts, solange deine Konzentration hält, pausiere, wenn du Luft brauchst, und beende und speichere die Sitzung, wenn du fertig bist.</li>
+            <li><strong>Du bist unsicher:</strong> Nutze eine Woche lang standardmäßig Tempo-Sprint und beobachte das 7-Tage-Diagramm. Wenn deine beste Arbeit spät am Tag entsteht, schütze dieses Zeitfenster mit Deep Work. Wenn deine Sitzungen regelmäßig ohne Anstrengung über 50 Minuten hinausgehen, mache den Flow-Zustand für dieses Projekt zu deinem Standard.</li>
+          </ol>
+          <p>Betrachte die Modi als aufeinander abgestimmtes Set und nicht als Rangliste. Ein häufiges Muster ist ein Deep-Work-Block am Morgen, zwei oder drei Tempo-Sprints nach dem Mittagessen für Routineaufgaben und der Flow-Zustand für ein Wochenprojekt, das einen langen Anlauf braucht. Deine <strong>Produktivitäts-Sprint-Uhr</strong> sollte sich dem Verlauf deines Tages anpassen, nicht umgekehrt.</p>
+        </section>
+
+        <section class="editorial-section" id="flow-toolkit" aria-labelledby="flowToolkitTitle">
+          <p class="section-label">03 · Die Flow-Werkzeuge</p>
+          <h2 id="flowToolkitTitle">So bleiben du mit dem Parkplatz für Ablenkungen &amp; braunem Rauschen im Flow</h2>
+          <p>Zwei Arten von Unterbrechungen reißen dich aus einem Fokusblock. Äußere Unterbrechungen sind die offensichtlichen: Benachrichtigungen, Gespräche, die schnelle Frage einer Kollegin. Innere Unterbrechungen sind heimtückischer — der plötzliche Drang, einen Spielstand zu prüfen, daran zu denken, eine E-Mail zu senden, oder eine Tatsache nachzuschlagen, die für den Satz, den du gerade schreibst, keine Rolle spielt. VeloFocus bietet für beide Arten eine praktische Gegenmaßnahme: einen Parkplatz für Ablenkungen für aufkommende Gedanken und eine kleine synthetisierte Klanglandschaft für den Raum um dich herum.</p>
+          <h3>Gedanken parken, Sprint schützen</h3>
+          <p>Der <strong>Parkplatz für Ablenkungen</strong>, im Arbeitsbereich „Gedankenspeicher“ genannt, ist ein Notizzettel für schnelles Erfassen neben dem Timer. Er funktioniert, weil ein nicht notierter Gedanke dringend wirkt: Dein Kopf wiederholt ihn immer wieder, damit du ihn nicht vergisst. Ihn aufzuschreiben löst diese Spannung. Nutze ihn in vier Schritten:</p>
+          <ol>
+            <li><strong>Benenne ihn in wenigen Worten.</strong> „Priya wegen der Rechnung schreiben“ oder „Zugzeit prüfen“ reicht. Du entwirfst nicht die Nachricht, sondern markierst nur den Gedanken, damit er aufhört, sich im Kreis zu drehen.</li>
+            <li><strong>Drücke die Eingabetaste und kehre zur Aufgabe zurück.</strong> Die Notiz verschwindet aus dem Eingabefeld und wartet in der Liste. Zwei Sekunden zum Erfassen sind weit günstiger, als dem Gedanken zehn Minuten zu folgen.</li>
+            <li><strong>Bei der Pause durchsehen.</strong> Wenn die Sitzung endet, sieh dir den Parkplatz an. Erledige alles, was unter zwei Minuten dauert, verschiebe echte Arbeit in die Aufgabenliste und lösche den Rest.</li>
+            <li><strong>Am Tagesende leeren.</strong> Ein Parkplatz ist ein Zwischenlager, keine zweite To-do-Liste. Wenn eine Notiz jede Durchsicht übersteht, gehört sie mit einer Schätzung versehen in die Aufgaben.</li>
+          </ol>
+          <p>Der Parkplatz wird zusammen mit deinen Aufgaben lokal gespeichert. Eine Idee, die du mitten im Sprint erfasst, ist also auch nach einer Pause oder einem Neuladen noch da. Er ist bewusst schlicht: ein Eingabefeld, eine Liste, keine Tags, keine Erinnerungen und keine Benachrichtigungen. Jede Funktion, die du ignorieren kannst, kann dich nicht unterbrechen.</p>
+          <h3>Warum braunes Rauschen als Fokusdecke wirkt</h3>
+          <p>Warmes braunes Rauschen ist der tiefere, sanftere Verwandte des weißen Rauschens und hat mehr Energie in den tiefen Frequenzen. Viele Menschen empfinden es wie fernes Meeresrauschen oder gleichmäßigen Regen. Sein praktischer Nutzen liegt darin, dass es den Kontrast zwischen Stille und plötzlichen Geräuschen verringert: Ein vibrierendes Handy, eine klappernde Tastatur oder ein Gespräch in der Nähe treten vor einem gleichmäßigen, sanften Hintergrund weniger hervor. Dadurch lässt sich ein <strong>Lerntimer mit braunem Rauschen</strong> leichter in Großraumbüros, Cafés, WGs und belebten Lernräumen nutzen. Die Ebene „Sanfter Regen“ ergänzt feinere Struktur — einzelne Tropfen über einem weichen, bewegten Rauschen — für alle, denen reines Rauschen zu flach ist.</p>
+          <p>VeloFocus synthetisiert jeden Klang live in deinem Browser mit der Web Audio API. Die Ebene für braunes Rauschen baut einen langen, wiederholten Puffer aus gefilterten Zufallssamples auf und formt ihn mit einem Tiefpassfilter; die Regenebene verbindet gefilterte Rauschbetten mit vereinzelten Tropfensalven; und die Abschlussglocke bildet eine Klangschale nach, mit einem sanften Grundton nahe 392 Hz, weichen Obertönen und einem langen ausklingenden Nachhall. Es werden keine MP3-Dateien geladen, kein Audio gestreamt und kein Mediaplayer eines Drittanbieters eingebettet. Das hält die Seite schnell, und die Klanglandschaft startet in dem Moment, in dem du einen Regler bewegst.</p>
+          <p>Für deinen eigenen Mix starte mit „Warmes braunes Rauschen“ zwischen 30 und 40 Prozent und ergänze „Sanfter Regen“ um etwa 15 bis 25 Prozent, wenn du mehr hohe Textur möchtest. Halte die Klangschale oder Glocke zwischen 60 und 80 Prozent, damit du das Ende eines Blocks hörst, ohne zusammenzuzucken. Kopfhörer sind optional, aber sie lassen dich Gespräche meist bei geringerer Lautstärke überdecken. Wenn du nur Stille brauchst, ziehe beide Regler für Umgebungsgeräusche auf null und drücke <kbd>M</kbd>, wann immer du den ganzen Mix stumm- oder wieder einschalten willst, ohne deine Pegel zu verlieren.</p>
+          <h3>Warum ein ästhetischer Fokus-Timer beim Lernen für Beständigkeit sorgt</h3>
+          <p>Beständigkeit hängt davon ab, wie gern du dich für die nächste Sitzung hinsetzt. Ein ruhiger, aufgeräumter Bildschirm senkt diese Hürde: VeloFocus kombiniert ein warmes dunkles <strong>Midnight-Slate</strong>-Design für späte Lernphasen mit einem hellen <strong>Alabaster</strong>-Design für helle Schreibtische und Kurse am Tag. Beide Designs nutzen dasselbe ruhige Layout, sodass sich der Timer vertraut anfühlt, ob du um 9 Uhr morgens oder um 23 Uhr lernst.</p>
+          <p>Die bildschirmfüllende Zen-Ansicht reduziert den Arbeitsbereich auf Countdown, aktive Aufgabe und Stummschaltung. So bleibt visuelles Rauschen aus dem Weg, wenn du dich konzentrieren musst. Umgebungsklänge — warmes braunes Rauschen, sanfter Regen und eine in deinem Browser synthetisierte Klangschale — runden die Umgebung ohne Playlists oder Pop-ups ab. Ein ästhetischer Fokus-Timer erledigt das Lernen nicht für dich, aber er macht den Raum um die Arbeit ruhiger und jeden Tag leichter zugänglich.</p>
+          <aside class="callout" aria-label="Tipp für dein Flow-Ritual">
+            <span class="callout-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></span>
+            <div>
+              <h3>Ein 30-Sekunden-Flow-Ritual zum Ausprobieren</h3>
+              <p>Parke vor dem Drücken auf Start einen offenen Gedanken, wähle eine Aufgabe aus und stelle „Warmes braunes Rauschen“ auf etwa 35 Prozent sowie die Klangschale auf etwa 70 Prozent. Wenn mitten im Sprint ein Gedanke auftaucht, parke ihn, statt ihm zu folgen. Wenn die Schale erklingt, steh auf, schau vom Bildschirm weg und sieh dir erst dann den Parkplatz an.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="editorial-section" id="shortcuts-privacy" aria-labelledby="shortcutsTitle">
+          <p class="section-label">04 · Tempo &amp; Datenschutz</p>
+          <h2 id="shortcutsTitle">Tastenkürzel &amp; datenschutzfreundlicher lokaler Speicher</h2>
+          <p>Ein Fokus-Werkzeug sollte verschwinden, während du arbeitest. Zwei Designentscheidungen in VeloFocus dienen diesem Ziel: Tastenkürzel, die deine Hände bei der Aufgabe lassen, und lokaler Speicher, der deine Pläne und deinen Verlauf auf deinem eigenen Gerät hält.</p>
+          <h3>Drei Tastenkürzel, die du dir merken solltest</h3>
+          <div class="shortcut-grid">
+            <div class="shortcut-card">
+              <div class="shortcut-keys"><kbd>Space</kbd></div>
+              <h3>Starten oder pausieren</h3>
+              <p>Starte das aktuelle Intervall oder halte es an. Das Kürzel wird ignoriert, während du eine Aufgabe, einen geparkten Gedanken oder ein Einstellungsfeld tippst, damit es die Texteingabe nie unterbricht.</p>
+            </div>
+            <div class="shortcut-card">
+              <div class="shortcut-keys"><kbd>R</kbd></div>
+              <h3>Intervall zurücksetzen</h3>
+              <p>Setze den aktuellen Fokusblock auf seine volle Dauer zurück und pausiere ihn. Während einer Pause überspringt R die Pause und bringt dich zurück zum Fokus. Im Flow-Zustand beendet R die Stoppuhr und speichert die vergangenen Minuten in deinem heutigen Gesamtwert.</p>
+            </div>
+            <div class="shortcut-card">
+              <div class="shortcut-keys"><kbd>M</kbd></div>
+              <h3>Stumm- oder einschalten</h3>
+              <p>Schalte braunes Rauschen, Regen und die Abschlussglocke stumm oder wieder ein, ohne einen Regler zu bewegen. Deine gespeicherten Lautstärkewerte bleiben genau so, wie du sie eingestellt hast.</p>
+            </div>
+          </div>
+          <p>Die Leertaste ist das Kürzel, das du am häufigsten nutzt. Sie funktioniert überall auf der Seite außer in einem Textfeld. Im Flow-Zustand zählt die Stoppuhr weiter aufwärts und die Leertaste pausiert oder setzt sie fort; drücke R oder den Zurücksetzen-Button, wenn du die Sitzung erfassen möchtest. Deine aktive Aufgabe, benutzerdefinierten Dauern und dein Soundmix bleiben nach einem Neuladen erhalten. Für eine ablenkungsfreie Ansicht öffne mit der Erweitern-Schaltfläche auf der Timer-Karte den Zen-Modus: eine reduzierte Ansicht mit Countdown, Titel der aktiven Aufgabe und Stummschaltung. Drücke die Leertaste oder klicke auf den Countdown, um zu starten oder zu pausieren, und Esc zum Beenden. Solange ein Timer läuft, fordert VeloFocus eine Bildschirm-Wachhaltung an, sofern dein Browser dies unterstützt.</p>
+          <h3>Was auf deinem Gerät bleibt</h3>
+          <p>VeloFocus verlangt kein Konto und sendet deinen Arbeitsbereich nicht an einen Server. Alles, was du erstellst, wird im lokalen Speicher deines Browsers unter dem Schlüssel <code>velofocus.state.v1</code> gespeichert; deine Anzeigeeinstellung nutzt einen eigenen Schlüssel, <code>velofocus.theme.v1</code>. Das umfasst:</p>
+          <ul>
+            <li><strong>Timer-Einrichtung:</strong> der gewählte Modus, benutzerdefinierte Fokus- und Pausenlängen, die Einstellung für automatische Pausen, das Tagesziel und jedes laufende Intervall, einschließlich der Zusatzzeit.</li>
+            <li><strong>Aufgabenliste:</strong> Aufgabentitel, Sprint-Schätzungen, farbcodierte Kategorie-Tags, abgeschlossene Sprints, Zusatzminuten, Erledigt-Markierungen und die aktuell aktive Aufgabe.</li>
+            <li><strong>Routinevorlagen:</strong> unbegrenzte gespeicherte Aufgabenlisten mit Titeln, Sprint-Schätzungen und Kategorien, bereit zum Laden mit einem Klick.</li>
+            <li><strong>Parkplatz:</strong> jeder aufkommende Gedanke, den du erfasst, getrennt von den Aufgaben gehalten, damit die schnelle Eingabe schnell bleibt.</li>
+            <li><strong>Soundmix:</strong> die Lautstärkewerte für Warmes braunes Rauschen, Sanfter Regen und Klangschale sowie deine Stummschaltungseinstellung.</li>
+            <li><strong>Fokusverlauf:</strong> Minuten, abgeschlossene Sprints und Kategorie-Aufschlüsselungen pro Tag, die den Tageszielring, das 7-Tage-Diagramm, die Kategorie-Aufschlüsselungen und den CSV-Export speisen.</li>
+            <li><strong>Darstellung:</strong> deine Wahl zwischen hellem und dunklem Design, angewendet auf jeder VeloFocus-Seite, bevor der Inhalt gezeichnet wird.</li>
+          </ul>
+          <p>Die praktischen Vorteile sind Schnelligkeit und Privatsphäre. Die App öffnet sich, ohne dich anzumelden, hat keine Anbieterdatenbank über deine Arbeitsthemen und behält deine Fokusdaten auf demselben Gerät, dem du bereits deine Notizen anvertraust. Lokaler Speicher hat auch Nachteile: Dein Verlauf gehört zu einem Browserprofil auf einem Gerät. Wenn du Websitedaten löschst, ein privates Fenster nutzt oder den Computer wechselst, wird er nicht mitgenommen. Exportiere deinen Verlauf als CSV-Datei für eine Tabellenkalkulation oder nutze in den Einstellungen <strong>Backup exportieren (.json)</strong>, um Aufgaben, Vorlagen, Einstellungen und Fokusverlauf in einer portablen Datei zu speichern.</p>
+          <h3>Verlauf exportieren, sichern und zurücksetzen</h3>
+          <p>Die Schaltfläche <strong>Verlauf exportieren (CSV)</strong> in der Karte „Tagesfortschritt“ lädt eine Texttabelle mit einer Zeile pro erfasstem Tag herunter: Datum, Fokusminuten, Sprints, Zielminuten und ob das Ziel erreicht wurde. Öffne sie in einer Tabellenkalkulation, um deine Wochen zu prüfen, oder bewahre sie als persönliches Backup auf. Um deinen gesamten Arbeitsbereich in einen anderen Browser oder auf einen anderen Computer zu übertragen, öffne die Einstellungen und wähle <strong>Backup exportieren (.json)</strong>; nutze auf dem anderen Gerät <strong>Backup importieren (.json)</strong>, um Aufgaben, Vorlagen, Einstellungen und Fokusverlauf ohne Konto wiederherzustellen. Der Import eines Backups ersetzt die aktuellen lokalen Daten und setzt den Timer auf den Ruhezustand zurück. Um alles zu löschen, öffne die Einstellungen und wähle „Alle Daten zurücksetzen“; der Arbeitsbereich kehrt in seinen Standardzustand zurück und der lokale Eintrag wird entfernt. Mehr dazu, wie Hosting, Cookies und Werbung gehandhabt werden, liest du in der <a href="privacy.html">Datenschutzerklärung</a>, und die Gedanken hinter dem Design findest du auf der <a href="about.html">Über-uns-Seite</a>.</p>
+        </section>
+
+        <aside class="ad-slot" aria-label="Werbung">
+          <span class="ad-slot-label">Werbung</span>
+        </aside>
+
+        <section class="editorial-section featured-guides" id="featured-guides" aria-labelledby="featuredGuidesTitle">
+          <p class="section-label">05 · Ausgewählte Ratgeber</p>
+          <h2 id="featuredGuidesTitle">Ausgewählte Fokus-Ratgeber</h2>
+          <p>Geh tiefer mit praktischen, evidenzbasierten Leitfäden vom VeloFocus-Redaktionsteam. Jeder Ratgeber verbindet die Forschung hinter dem Thema Fokus mit einer einfachen Routine, die du im Timer oben ausprobieren kannst.</p>
+          <div class="guide-cards">
+            <article class="guide-card">
+              <div class="guide-card-top"><span class="guide-tag">Klang &amp; Fokus</span><span class="guide-read">9 Min. Lesezeit</span></div>
+              <h3><a href="guides/brown-noise-vs-pink-noise-for-focus.html">Braunes Rauschen vs. rosa Rauschen vs. weißes Rauschen für Lernen &amp; konzentriertes Arbeiten</a></h3>
+              <p>Vergleiche die Frequenzprofile von weißem, rosa und braunem Rauschen, finde heraus, welche Farbe Sprache oder tiefe Geräusche am besten überdeckt, und baue einen ruhigen Soundmix für 25- oder 50-Minuten-Sprints.</p>
+              <a class="guide-card-link" href="guides/brown-noise-vs-pink-noise-for-focus.html" aria-label="Ratgeber lesen: Braunes Rauschen vs. rosa Rauschen vs. weißes Rauschen für Lernen und konzentriertes Arbeiten">Ratgeber lesen <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="guide-card">
+              <div class="guide-card-top"><span class="guide-tag">Intervalle &amp; Rhythmus</span><span class="guide-read">11 Min. Lesezeit</span></div>
+              <h3><a href="guides/50-10-vs-25-5-focus-intervals.html">50/10 vs. 25/5 vs. Flowtime: So findest du das richtige Fokusintervall</a></h3>
+              <p>Lerne, wann ein 25-Minuten-Pomodoro das Aufschieben besiegt, wie 50/10-Blöcke den Schwung beim Programmieren und Schreiben schützen und wann eine aufwärts laufende Flow-Zustand-Sitzung besser passt.</p>
+              <a class="guide-card-link" href="guides/50-10-vs-25-5-focus-intervals.html" aria-label="Ratgeber lesen: 50/10 vs. 25/5 vs. Flowtime, So findest du das richtige Fokusintervall">Ratgeber lesen <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="guide-card">
+              <div class="guide-card-top"><span class="guide-tag">Aufmerksamkeit &amp; Gewohnheiten</span><span class="guide-read">12 Min. Lesezeit</span></div>
+              <h3><a href="guides/how-to-stop-context-switching-distraction-parking-lot.html">Kontextwechsel mit einem Parkplatz für Ablenkungen beenden</a></h3>
+              <p>Erfahre, was Aufmerksamkeitsreste kosten, unterscheide äußere von inneren Unterbrechungen und folge einem dreistufigen Erfassungsablauf, der dich im Homeoffice fokussiert hält.</p>
+              <a class="guide-card-link" href="guides/how-to-stop-context-switching-distraction-parking-lot.html" aria-label="Ratgeber lesen: Kontextwechsel mit einem Parkplatz für Ablenkungen beenden">Ratgeber lesen <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <div class="featured-guides-foot">
+            <a class="btn btn-outline" href="guides/index.html">Alle Fokus-Ratgeber ansehen</a>
+          </div>
+        </section>
+
+        <section class="editorial-section" id="faq" aria-labelledby="faqTitle">
+          <p class="section-label">06 · Fragen</p>
+          <h2 id="faqTitle">Häufige Fragen</h2>
+          <div class="faq-grid">
+            <article class="faq-item">
+              <h3>Was ist VeloFocus und ist es wirklich kostenlos?</h3>
+              <p>VeloFocus ist ein kostenloser Online-Fokus-Timer und ein Flow-Arbeitsbereich, der vollständig in deinem Webbrowser läuft. Jeder Timer-Modus, jede Klanglandschaft, jede Aufgabenliste und jede Fortschrittsfunktion ist kostenlos verfügbar — ohne Konto, ohne Download und ohne kostenpflichtiges Zusatzpaket. Die Seite finanziert sich über Werbung statt über Abonnements.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Wie unterscheidet sich VeloFocus von einem normalen Pomodoro-Timer?</h3>
+              <p>Ein normaler Pomodoro-Timer bietet nur einen festen Arbeits- und Pausenrhythmus. VeloFocus ergänzt vier Fokusrhythmen (25/5 Tempo-Sprint, 50/10 Deep Work, 15/5 Kurz-Reset und eine aufwärts laufende Flow-Zustand-Stoppuhr), einen Parkplatz für Ablenkungen für aufkommende Gedanken, synthetisiertes braunes Rauschen und Regen, eine Aufgabenliste mit Sprint-Verfolgung, Kategorie-Tags und Routinevorlagen mit einem Klick, eine Leiste mit geschätzter Endzeit, eine Zusatzzeit-Option, ein Zen-Overlay mit Bildschirm-Wachhaltung sowie lokale Auswertungen mit Tageszielring, 7-Tage-Diagramm und Kategorie-Aufschlüsselungen.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Was ist der Flow-Zustand und wann sollte ich ihn nutzen?</h3>
+              <p>Der Flow-Zustand ist eine offene Stoppuhr, die aufwärts läuft, für Arbeit, die lange, ungestörte Konzentration braucht. Es gibt keinen erzwungenen Pausenalarm; ein Live-Abzeichen „Verdiente Pause“ zeigt eine Minute Pause für alle fünf Minuten Fokus an, und du entscheidest, wann du aufhörst und speicherst die Sitzung anschließend in deinem Tages-Fokustotal. Wähle ihn für Schreib-, Programmier-, Design- oder Lernphasen, in denen eine Glocke nach 25 Minuten deinen Schwung unterbrechen würde.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Kann ich diesen Online-Lerntimer ohne Kopfhörer oder Internetverbindung nutzen?</h3>
+              <p>Kopfhörer sind optional, helfen aber dabei, dass braunes Rauschen und Regen Hintergrundgeräusche überdecken, ohne die Lautstärke zu erhöhen. Jeder Klang wird live in deinem Browser mit der Web Audio API erzeugt. Es werden also keine Audiodateien heruntergeladen und nichts von Drittanbietern gestreamt.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Wo werden meine Aufgaben, Notizen und mein Fokusverlauf gespeichert?</h3>
+              <p>Alles, was du eingibst, bleibt auf deinem eigenen Gerät im localStorage des Browsers. VeloFocus sendet keine Aufgaben, Notizen, Vorlagen, Toneinstellungen oder Fokusverläufe an einen Server, und du musst kein Konto erstellen. Da die Daten in einem Browserprofil liegen, werden sie beim Löschen der Websitedaten oder beim Gerätewechsel nicht automatisch übertragen. Nutze deshalb in den Einstellungen „Backup exportieren (.json)“ und im anderen Browser „Backup importieren (.json)“, um Aufgaben, Vorlagen, Einstellungen und Fokusverlauf selbst zu übertragen.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Was passiert, wenn ich den Browser-Tab während einer Fokussitzung schließe?</h3>
+              <p>Der Timer arbeitet zeitbasiert und bleibt daher auch im Hintergrund-Tab genau, und der Countdown wird im Tab-Titel angezeigt. Wenn der Tab geschlossen oder neu geladen wird, stellt VeloFocus beim nächsten Öffnen die verbleibende Zeit aus dem lokalen Speicher wieder her, sodass ein unterbrochener Sprint nicht verloren geht.</p>
+            </article>
+            <article class="faq-item">
+              <h3>Was passiert bei 00:00, und was ist der Zen-Modus?</h3>
+              <p>Wenn ein Countdown 00:00 erreicht, spielt VeloFocus die Abschlussglocke und bietet zwei Möglichkeiten: „Pause machen“ oder „Weiter im Flow (Zusatzzeit)“, um zusätzliche Minuten für die aktive Aufgabe weiter aufwärts zu zählen. Wenn du die Zusatzzeit beendest, werden diese Minuten der Aufgabe und dem Fokusverlauf gutgeschrieben. Die Option „Pausen automatisch starten“ greift nach dem Beenden der Zusatzzeit; nach einem normalen Countdown wartet die Pause auf deine Entscheidung. Die Schaltfläche zum Erweitern auf der Timer-Karte öffnet den Zen-Modus: eine reduzierte Ansicht mit Countdown, aktiver Aufgabe und Stummschaltung (Esc beendet sie). Solange ein Timer läuft, fordert VeloFocus außerdem eine Bildschirm-Wachhaltung an, wenn dein Browser dies unterstützt.</p>
+            </article>
+          </div>
+        </section>
+
+        <div class="guide-end">
+          <p><strong>Bereit, die Methode in die Tat umzusetzen?</strong>Wähle eine Aufgabe und ein Intervall und lass den nächsten Fokusblock zu einem leichten Erfolg werden.</p>
+          <a class="btn btn-primary" href="#timer">Fokus-Sprint starten</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="VeloFocus Startseite">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+            <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Velo<span>Focus</span></span>
+            <span class="brand-tagline">Fokus-Timer mit Schwung &amp; Flow-Arbeitsbereich</span>
+          </span>
+        </a>
+        <p>Ein kostenloser, lokaler Fokus-Arbeitsbereich für konzentriertes Arbeiten und Lernen. Tempo-Sprints, Flow-Zustand-Timing, synthetisierte Klanglandschaften und privater Fortschritt — kein Konto, keine Downloads, keine Ablenkungen.</p>
+      </div>
+      <nav class="footer-col" aria-label="Produkt">
+        <h2>Produkt</h2>
+        <ul>
+          <li><a href="index.html">Fokus-Timer</a></li>
+          <li><a href="index.html#guide">Fokus-Leitfaden</a></li>
+          <li><a href="guides/index.html">Ratgeber</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="about.html">Über VeloFocus</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Vertrauen und Rechtliches">
+        <h2>Vertrauen &amp; Rechtliches</h2>
+        <ul>
+          <li><a href="privacy.html">Datenschutzerklärung</a></li>
+          <li><a href="terms.html">Nutzungsbedingungen</a></li>
+          <li><a href="contact.html">Kontakt</a></li>
+          <li><a href="../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Datenschutz zuerst</h2>
+        <p>Aufgaben, Notizen und Fokusverlauf bleiben in diesem Browser. Es ist kein Konto und kein Server nötig. Weitere Details findest du in der <a class="inline-link" href="privacy.html">Datenschutzerklärung</a>.</p>
+      </div>
+    </div>
+    <nav class="footer-site-links" aria-label="Website-Links">
+      <a href="about.html">Über uns</a>
+      <a href="how-to-use.html">Anleitung</a>
+      <a href="blog/index.html">Blog</a>
+      <a href="contact.html">Kontakt</a>
+      <a href="mailto:velofocus@outlook.com">velofocus@outlook.com</a>
+      <a href="privacy.html">Datenschutzerklärung</a>
+      <a href="cookie-policy.html">Cookie-Richtlinie</a>
+      <a href="terms.html">Nutzungsbedingungen</a>
+      <a href="sitemap.html">Sitemap</a>
+      <a href="../sitemap.xml">XML-Sitemap</a>
+    </nav>
+    <div class="footer-bottom">
+      <p>© 2026 VeloFocus. Für konzentriertes Arbeiten und ruhiges Lernen gebaut. Klanglandschaften werden lokal synthetisiert; es werden keine Audiodateien heruntergeladen.</p>
+      <div class="footer-meta-links">
+        <a href="privacy.html">Datenschutz</a>
+        <a href="terms.html">Nutzungsbedingungen</a>
+        <a href="contact.html">Kontakt</a>
+      </div>
+      <div class="footer-lang"><details class="lang-switch">
+          <summary aria-label="Sprache: Deutsch"><span aria-hidden="true">🌐</span> DE</summary>
+          <ul class="lang-menu">
+          <li><a href="../index.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../es/index.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/index.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="index.html" hreflang="de" lang="de" aria-current="true">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/index.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/index.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="../zh/index.html" hreflang="zh" lang="zh">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/index.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details></div>
+    </div>
+  </footer>
+
+  <!-- Custom duration settings -->
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form class="settings-form" id="settingsForm" method="dialog" novalidate>
+      <header class="settings-head">
+        <div>
+          <h2 id="settingsTitle">Timer-Einstellungen</h2>
+          <p>Stelle Intervalle, Tagesziel und Pausenrhythmus ein.</p>
+        </div>
+        <button class="dialog-close" id="closeSettings" type="button" aria-label="Einstellungen schließen">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="settings-body">
+        <div class="settings-row">
+          <div class="field">
+            <label for="focusMinInput">Fokus (Min.)</label>
+            <input id="focusMinInput" name="focusMin" type="number" min="1" max="180" step="1" inputmode="numeric" value="25">
+          </div>
+          <div class="field">
+            <label for="shortBreakInput">Kurze Pause (Min.)</label>
+            <input id="shortBreakInput" name="shortBreakMin" type="number" min="1" max="60" step="1" inputmode="numeric" value="5">
+          </div>
+          <div class="field">
+            <label for="longBreakInput">Lange Pause (Min.)</label>
+            <input id="longBreakInput" name="longBreakMin" type="number" min="1" max="90" step="1" inputmode="numeric" value="20">
+          </div>
+        </div>
+        <div class="field">
+          <label for="goalInput">Tägliches Fokusziel (Minuten)</label>
+          <input id="goalInput" name="goal" type="number" min="5" max="720" step="5" inputmode="numeric" value="90">
+          <small>Wird für deinen täglichen Fortschrittsring und das Wochendiagramm verwendet. Ein typischer Deep-Work-Tag umfasst 90–240 Minuten.</small>
+        </div>
+        <label class="toggle-row" for="autoStartInput">
+          <span>
+            <strong>Pausen automatisch starten</strong>
+            <small>Startet die nächste Pause automatisch, wenn du eine Zusatzzeit-Sitzung beendest. Nach einem normalen Countdown wartet die Pause auf deine Entscheidung.</small>
+          </span>
+          <span class="switch">
+            <input id="autoStartInput" name="autoStartBreaks" type="checkbox" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <div class="backup-box">
+          <div class="backup-copy">
+            <strong>Backup &amp; Wiederherstellung</strong>
+            <small>Speichere Aufgaben, Vorlagen, Einstellungen und Fokusverlauf in einer JSON-Datei. Importiere sie in einem anderen Browser oder auf einem anderen Computer, um alles zu übertragen.</small>
+          </div>
+          <div class="backup-actions">
+            <button class="btn btn-small btn-outline" id="exportBackupBtn" type="button" title="Aufgaben, Vorlagen, Einstellungen und Fokusverlauf als JSON-Datei herunterladen">Backup exportieren (.json)</button>
+            <button class="btn btn-small btn-outline" id="importBackupBtn" type="button" title="Eine VeloFocus-JSON-Backup-Datei wiederherstellen">Backup importieren (.json)</button>
+            <input id="importBackupInput" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <p class="settings-note">Benutzerdefinierte Dauern gelten, wenn du „Benutzerdefiniert“ wählst. Lange Pausen kommen nach jeweils 4 abgeschlossenen Fokussprints. Die Voreinstellungen bleiben fest: Tempo-Sprint 25/5, Deep Work 50/10 und Kurz-Reset 15/5, jeweils mit einer langen Pause nach vier Sprints.</p>
+      </div>
+      <footer class="settings-foot">
+        <button class="btn-text-danger" id="resetDataBtn" type="button">Alle Daten zurücksetzen</button>
+        <button class="btn btn-primary" id="saveSettingsBtn" type="submit">Einstellungen speichern</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Routine templates library -->
+  <dialog class="settings-dialog templates-dialog" id="templatesDialog" aria-labelledby="templatesTitle">
+    <div class="settings-form">
+      <header class="settings-head">
+        <div>
+          <h2 id="templatesTitle">Routinevorlagen</h2>
+          <p>Lade eine gespeicherte Aufgabenliste für heute. Beim Laden einer Vorlage wird die aktuelle Liste durch frische Kopien ersetzt.</p>
+        </div>
+        <button class="dialog-close" id="closeTemplates" type="button" aria-label="Vorlagen schließen">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="settings-body" id="templateList"></div>
+      <footer class="settings-foot">
+        <span class="template-count" id="templateCount">0 Vorlagen gespeichert</span>
+        <button class="btn btn-primary" id="templatesDoneBtn" type="button">Fertig</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Save routine template dialog -->
+  <dialog class="settings-dialog template-save-dialog" id="saveTemplateDialog" aria-labelledby="saveTemplateTitle">
+    <form class="settings-form" id="saveTemplateForm" method="dialog" novalidate>
+      <header class="settings-head">
+        <div>
+          <h2 id="saveTemplateTitle">Routinevorlage speichern</h2>
+          <p>Speichere die aktuellen Aufgabentitel, Sprint-Schätzungen und Kategorien als wiederverwendbare Liste.</p>
+        </div>
+        <button class="dialog-close" id="cancelSaveTemplate" type="button" aria-label="Dialog zum Speichern der Vorlage schließen">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="settings-body">
+        <div class="field">
+          <label for="templateNameInput">Vorlagenname</label>
+          <input id="templateNameInput" name="templateName" type="text" maxlength="60" placeholder="Deep Work am Morgen" autocomplete="off" required>
+        </div>
+        <p class="settings-note">Vorlagen werden mit deinen anderen lokalen Daten in diesem Browser gespeichert. Jedes Laden erstellt frische Aufgaben aus der gespeicherten Liste. Wenn du denselben Namen wie bei einer vorhandenen Vorlage verwendest, wird diese Vorlage aktualisiert.</p>
+      </div>
+      <footer class="settings-foot">
+        <button class="btn btn-outline" id="cancelSaveTemplateBtn" type="button">Abbrechen</button>
+        <button class="btn btn-primary" id="saveTemplateSubmit" type="submit">Vorlage speichern</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Zen mode overlay -->
+  <div class="zen-overlay" id="zenOverlay" role="dialog" aria-modal="true" aria-label="Zen-Fokusmodus" hidden>
+    <div class="zen-top">
+      <span class="zen-brand">Velo<span>Focus</span> <em>Zen</em></span>
+      <div class="zen-actions">
+        <button class="zen-mute" id="zenMuteBtn" type="button" aria-label="Ton stummschalten" aria-pressed="false" title="Ton stumm- oder einschalten (M)">
+          <span id="zenMuteIcon" aria-hidden="true"></span>
+        </button>
+        <button class="zen-exit" id="zenExitBtn" type="button" title="Zen-Modus beenden (Esc)">
+          Beenden <kbd>Esc</kbd>
+        </button>
+      </div>
+    </div>
+    <div class="zen-center">
+      <button class="zen-time" id="zenTimeBtn" type="button" title="Timer starten oder pausieren" aria-label="Timer starten oder pausieren"><span id="zenTime">25:00</span></button>
+      <p class="zen-task is-empty" id="zenTask">Keine Aufgabe ausgewählt</p>
+    </div>
+    <p class="zen-hint"><kbd>Space</kbd> Start / Pause <span aria-hidden="true">·</span> <kbd>M</kbd> stumm <span aria-hidden="true">·</span> <kbd>Esc</kbd> beenden</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

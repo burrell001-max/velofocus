@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>免费在线专注计时器与美学学习计时器 | VeloFocus</title>
+  <link rel="canonical" href="https://burrell001-max.github.io/velofocus/zh/">
+  <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/velofocus/">
+  <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/velofocus/es/">
+  <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/velofocus/fr/">
+  <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/velofocus/de/">
+  <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/velofocus/pt/">
+  <link rel="alternate" hreflang="it" href="https://burrell001-max.github.io/velofocus/it/">
+  <link rel="alternate" hreflang="ja" href="https://burrell001-max.github.io/velofocus/ja/">
+  <link rel="alternate" hreflang="ko" href="https://burrell001-max.github.io/velofocus/ko/">
+  <link rel="alternate" hreflang="zh" href="https://burrell001-max.github.io/velofocus/zh/">
+  <link rel="alternate" hreflang="hi" href="https://burrell001-max.github.io/velofocus/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/velofocus/">
+  <meta property="og:url" content="https://burrell001-max.github.io/velofocus/zh/">
+<meta name="description" content="VeloFocus 是一款免费在线专注计时器与美学学习计时器，支持 25/5 冲刺、50/10 深度工作区块、布朗噪音、任务清单和 Zen 模式。">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="VeloFocus">
+  <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <meta name="color-scheme" content="dark light">
+  <meta name="application-name" content="VeloFocus">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" href="../favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VeloFocus">
+  <meta property="og:title" content="免费在线专注计时器与美学学习计时器 | VeloFocus">
+  <meta property="og:description" content="VeloFocus 是一款免费在线专注计时器与美学学习计时器，支持 25/5 冲刺、50/10 深度工作区块、布朗噪音、任务清单和 Zen 模式。">
+<meta property="og:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
+  <meta property="og:locale" content="zh_CN">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="免费在线专注计时器与美学学习计时器 | VeloFocus">
+  <meta name="twitter:description" content="VeloFocus 是一款免费在线专注计时器与美学学习计时器，支持 25/5 冲刺、50/10 深度工作区块、布朗噪音、任务清单和 Zen 模式。">
+  <meta name="twitter:image" content="https://burrell001-max.github.io/velofocus/og-image.png">
+  <meta name="twitter:image:alt" content="VeloFocus — 高动能专注计时器与心流工作区">
+
+  <script>
+    (function () {
+      var theme = 'dark';
+      try {
+        var saved = window.localStorage.getItem('velofocus.theme.v1');
+        if (saved === 'light' || saved === 'dark') theme = saved;
+      } catch (error) { /* storage unavailable */ }
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../i18n.js" defer></script>
+  <script src="../theme.js" defer></script>
+  <script src="../app.js" defer></script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://burrell001-max.github.io/velofocus/zh/#webapp",
+      "name": "VeloFocus",
+      "alternateName": "VeloFocus — 高动能专注计时器与心流工作区",
+      "url": "https://burrell001-max.github.io/velofocus/zh/",
+      "description": "VeloFocus 是一款免费在线专注计时器与美学学习计时器，支持 25/5 冲刺、50/10 深度工作区块、布朗噪音、任务清单和 Zen 模式。",
+      "applicationCategory": "ProductivityApplication",
+      "applicationSubCategory": "专注计时器",
+      "operatingSystem": "任意系统",
+      "browserRequirements": "需要 JavaScript，以及支持 localStorage、Web Audio API 和通知功能的现代浏览器。",
+      "isAccessibleForFree": true,
+      "softwareVersion": "3.0",
+      "inLanguage": "zh",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "极速冲刺（25/5）、深度工作（50/10）、快速重置（15/5）和心流状态（正计时秒表）计时模式",
+        "自定义专注、短休息和长休息时长，可选加班后自动开始休息，预计完成时间条和每日专注目标",
+        "浏览器标签页标题实时倒计时、网页通知，以及 Space、R、M 键盘快捷键",
+        "Web Audio API 音景：温暖布朗噪音、柔和雨声和颂钵完成提示音，均可单独调节音量",
+        "任务队列支持预计与已完成专注冲刺、彩色分类标签和当前任务选择",
+        "例行模板可保存无限个一键复用的重复任务清单，并存储在本地",
+        "00:00 后可继续心流的加班模式，以及心流状态中实时显示的可兑换休息徽章（每专注 5 分钟获得 1 分钟休息）",
+        "分心停车场便签，可在冲刺期间快速记录杂念",
+        "Zen 全屏专注界面，支持静音，并在计时运行时保持屏幕唤醒",
+        "每日进度环、7 天专注柱状图、今日与最近 7 天分类明细、CSV 历史导出，以及一键 JSON 备份与恢复",
+        "隐私优先的本地存储，支持浅色与深色主题"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://burrell001-max.github.io/velofocus/zh/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "VeloFocus 是什么？真的免费吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "VeloFocus 是一款完全在浏览器中运行的免费在线专注计时器与心流工作区。所有计时模式、音景、任务清单和进度功能都免费提供，无需账号、无需下载，也没有付费墙。网站通过广告而非订阅维持运营。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "VeloFocus 与普通番茄钟有什么不同？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "普通番茄钟只提供一种固定的工作与休息节奏。VeloFocus 提供四种专注节奏（25/5 极速冲刺、50/10 深度工作、15/5 快速重置和正计时心流状态），还有记录杂念的分心停车场、实时合成的布朗噪音与雨声、带冲刺追踪的任务队列、分类标签和一键例行模板、预计完成时间条、加班选项、带屏幕唤醒的 Zen 界面，以及包含每日目标环、7 天图表和分类明细的本地分析。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "什么是心流状态模式？什么时候使用？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "心流状态是一种开放式正计时秒表，适合需要长时间不间断专注的工作。它不会强制响起休息提醒；实时可兑换休息徽章会显示每专注 5 分钟可获得 1 分钟休息。你决定何时停止，然后把本次记录保存到当日专注总时长。写作、编程、设计或学习时，如果 25 分钟的提示音会打断你的势头，就选择它。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以在没有耳机或网络连接的情况下使用这个在线学习计时器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "耳机是可选的，但它们能帮助布朗噪音和雨声在不提高音量的情况下掩盖背景谈话。所有声音都由浏览器通过 Web Audio API 实时合成，因此不会下载音频文件，也不会从第三方流式传输任何内容。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我的任务、笔记和专注记录保存在哪里？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "你输入的所有内容都保存在自己设备的浏览器 localStorage 中。VeloFocus 不会把任务、笔记、模板、声音设置或专注记录发送到服务器，也不需要创建账号。由于数据只存在于一个浏览器配置文件中，清除网站数据或更换设备不会自动带走记录。你可以使用设置中的“导出备份 (.json)”和另一浏览器中的“导入备份 (.json)”，自行迁移任务、模板、设置和专注记录。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "专注期间关闭浏览器标签页会怎样？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "计时器基于时间计算，因此即使标签页在后台也能保持准确，倒计时还会显示在标签页标题中。如果标签页被关闭或刷新，下次打开 VeloFocus 时会从本地存储恢复剩余时间，所以中断的冲刺不会丢失。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "倒计时到 00:00 时会发生什么？Zen 模式是什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "倒计时到 00:00 时，VeloFocus 会播放完成提示音，并提供两个选择：开始休息，或“继续心流（加班）”，把额外分钟继续计入当前任务。结束加班后，这些分钟会加入任务和专注记录。自动开始休息只在你结束加班后生效；普通倒计时结束后，休息会等待你的选择。计时卡上的展开按钮会打开 Zen 模式，只显示倒计时、当前任务和静音开关（按 Esc 退出）；浏览器支持时，VeloFocus 会在计时运行期间请求屏幕唤醒锁。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="VeloFocus 首页">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+          <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+          <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Velo<span>Focus</span></span>
+          <span class="brand-tagline">高动能专注计时器与心流工作区</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">计时器</a>
+        <a href="how-to-use.html">使用方法</a>
+        <a href="blog/index.html">博客</a>
+        <a href="about.html">关于我们</a>
+        <a href="contact.html">联系我们</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="true" aria-label="深色模式" title="切换到浅色模式">
+          <span class="theme-track" aria-hidden="true">
+            <svg class="theme-opt sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" focusable="false">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6 6.2 6.2M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/>
+            </svg>
+            <span class="theme-thumb"></span>
+            <svg class="theme-opt moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8 8.6 8.6 0 1 0 20.2 14.6Z"/>
+            </svg>
+          </span>
+        </button>
+        <details class="lang-switch">
+          <summary aria-label="语言: 中文"><span aria-hidden="true">🌐</span> ZH</summary>
+          <ul class="lang-menu">
+          <li><a href="../index.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../es/index.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/index.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../de/index.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/index.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/index.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="index.html" hreflang="zh" lang="zh" aria-current="true">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/index.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container" id="timer" aria-label="专注计时器工作区">
+      <div class="hero hero-primary">
+        <div class="hero-main">
+          <p class="eyebrow">免费在线番茄钟与心流计时器</p>
+          <h1>免费在线专注计时器与美学学习计时器</h1>
+          <p class="hero-copy">使用这款在线学习计时器，运行 25/5 冲刺、50/10 深度工作时段或正计时心流区块，并搭配内置布朗噪音、任务追踪和无干扰的 Zen 模式。</p>
+        </div>
+      </div>
+
+      <div class="mode-row">
+        <div class="mode-pills" role="group" aria-label="计时模式">
+          <button class="mode-pill is-active" type="button" data-mode="sprint" aria-pressed="true">极速冲刺 <span class="pill-sub">(25/5)</span></button>
+          <button class="mode-pill" type="button" data-mode="deep" aria-pressed="false">深度工作 <span class="pill-sub">(50/10)</span></button>
+          <button class="mode-pill" type="button" data-mode="quick" aria-pressed="false">快速重置 <span class="pill-sub">(15/5)</span></button>
+          <button class="mode-pill" type="button" data-mode="flow" aria-pressed="false">心流状态 <span class="pill-sub">(正计时秒表)</span></button>
+          <button class="mode-pill" type="button" data-mode="custom" aria-pressed="false">自定义 <span class="pill-sub" id="customPillSub">(30/8)</span></button>
+        </div>
+        <button class="btn btn-settings" id="openSettings" type="button" aria-haspopup="dialog" aria-controls="settingsDialog">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/>
+            <circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>
+          </svg>
+          设置
+        </button>
+      </div>
+
+      <div class="workspace">
+        <!-- Timer -->
+        <article class="panel timer-card" data-phase="focus" aria-label="专注计时器">
+          <div class="timer-top">
+            <span class="phase-chip" id="phaseChip"><span class="phase-dot" aria-hidden="true"></span><span id="phaseLabel">专注</span></span>
+            <span class="cycle-meter" aria-live="off">
+              <span id="cycleText">第 1 个冲刺，共 4 个</span>
+              <span class="cycle-dots" id="cycleDots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="earned-break" id="earnedBreakBadge" hidden title="可兑换休息：每专注 5 分钟可休息 1 分钟">
+              <span class="earned-dot" aria-hidden="true"></span>可兑换休息 <strong id="earnedBreakValue">0 分钟</strong>
+            </span>
+            <span class="mode-readout" id="modeReadout">25 / 5 · 20</span>
+            <button class="zen-toggle" id="zenToggleBtn" type="button" aria-label="进入 Zen 模式" title="进入 Zen 模式" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+            </button>
+          </div>
+
+          <div class="timer-mid">
+            <div class="timer-ring">
+              <svg viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+                <circle class="ring-ticks" cx="160" cy="160" r="150" pathLength="360"/>
+                <circle class="ring-core" cx="160" cy="160" r="130"/>
+                <circle class="ring-track" cx="160" cy="160" r="140"/>
+                <circle class="ring-progress" id="ringProgress" cx="160" cy="160" r="140" transform="rotate(-90 160 160)"/>
+              </svg>
+              <div class="timer-face">
+                <span class="sr-only" id="timerLive" aria-live="polite"></span>
+                <div class="time-display" id="timeDisplay" role="timer" aria-label="剩余时间">25:00</div>
+                <div class="time-sub" id="timeSub">专注间隔</div>
+              </div>
+            </div>
+
+            <div class="controls" role="group" aria-label="计时器控制">
+              <button class="btn btn-primary" id="startPauseBtn" type="button">
+                <span id="startPauseIcon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M7.5 5.6v12.8a.8.8 0 0 0 1.2.7l10.6-6.4a.8.8 0 0 0 0-1.4L8.7 4.9a.8.8 0 0 0-1.2.7Z"/></svg></span>
+                <span id="startPauseLabel">开始专注</span>
+              </button>
+              <button class="btn btn-icon" id="resetBtn" type="button" aria-label="重置计时器" title="重置计时器 (R)">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v5h5"/>
+                </svg>
+              </button>
+              <button class="btn btn-icon" id="muteBtn" type="button" aria-label="静音" aria-pressed="false" title="静音或取消静音 (M)">
+                <span id="muteIcon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 9.5v5h3.5l4.5 4V5.5l-4.5 4H4Z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.5a7.6 7.6 0 0 1 0 11"/></svg></span>
+              </button>
+            </div>
+
+            <div class="overtime-bar" id="overtimeBar" hidden>
+              <span class="overtime-text" id="overtimeText">专注已记录。继续吗？</span>
+              <button class="btn btn-small overtime-btn" id="overtimeBtn" type="button">继续心流（加班）</button>
+            </div>
+          </div>
+
+          <div class="timer-foot">
+            <div class="now-task">
+              <span class="now-label"><span class="now-pulse" aria-hidden="true"></span>当前</span>
+              <span class="now-title is-empty" id="nowTask">尚未选择任务。请在任务队列中添加一个。</span>
+            </div>
+            <p class="shortcut-line" id="shortcutLine"><kbd>Space</kbd> 开始 / 暂停 <span aria-hidden="true">·</span> <kbd>R</kbd> 重置 <span aria-hidden="true">·</span> <kbd>M</kbd> 静音</p>
+          </div>
+        </article>
+
+        <!-- 任务 -->
+        <article class="panel tasks-panel" aria-labelledby="tasksTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">当前任务队列</p>
+              <h2 id="tasksTitle">任务</h2>
+            </div>
+            <span class="count-badge" id="taskCount" aria-label="队列中的任务">0</span>
+          </div>
+          <form class="task-form" id="taskForm" autocomplete="off">
+            <div class="task-form-row">
+              <label class="sr-only" for="taskInput">任务描述</label>
+              <input class="task-input" id="taskInput" name="task" type="text" maxlength="100" placeholder="你正在专注什么？" required>
+              <button class="btn btn-outline" type="submit" aria-label="添加任务" title="添加任务">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+            <div class="task-form-row task-form-meta">
+              <label class="sr-only" for="taskCategory">分类标签</label>
+              <input class="cat-input" id="taskCategory" name="category" type="text" maxlength="24" list="taskCategoryOptions" placeholder="分类：深度工作、学习…" autocomplete="off">
+              <datalist id="taskCategoryOptions">
+                <option value="深度工作"></option>
+                <option value="学习"></option>
+                <option value="事务"></option>
+                <option value="创意"></option>
+              </datalist>
+              <label class="sr-only" for="taskEstimate">预计冲刺数</label>
+              <select class="est-select" id="taskEstimate" name="estimate" title="预计专注冲刺数">
+                <option value="1">1 个冲刺</option>
+                <option value="2">2 个冲刺</option>
+                <option value="3" selected>3 个冲刺</option>
+                <option value="4">4 个冲刺</option>
+                <option value="5">5 个冲刺</option>
+                <option value="6">6 个冲刺</option>
+                <option value="8">8 个冲刺</option>
+              </select>
+            </div>
+          </form>
+          <ul class="task-list" id="taskList" aria-label="任务队列"></ul>
+          <div class="empty-state" id="taskEmpty" hidden><strong>队列还是空的</strong>在上方添加任务，估算需要的专注冲刺数，然后点击任务将其设为当前任务。</div>
+          <div class="finish-bar" id="finishBar" role="status" aria-live="polite">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+            <span id="finishText">添加任务后即可查看预计完成时间。</span>
+          </div>
+          <div class="template-actions">
+            <button class="btn btn-small btn-outline" id="saveTemplateBtn" type="button" title="把当前任务队列保存为可复用的例行清单">保存为模板</button>
+            <button class="btn btn-small btn-outline" id="loadTemplateBtn" type="button" title="加载已保存的例行模板">加载模板</button>
+          </div>
+        </article>
+
+        <!-- 分心停车场 -->
+        <article class="panel parking-panel" aria-labelledby="parkingTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">分心停车场</p>
+              <h2 id="parkingTitle">杂念倾倒</h2>
+            </div>
+            <span class="count-badge" id="noteCount" aria-label="已停放的想法">0</span>
+          </div>
+          <form class="note-form" id="noteForm" autocomplete="off">
+            <label class="sr-only" for="noteInput">停放一个分心念头</label>
+            <input class="note-input" id="noteInput" name="note" type="text" maxlength="240" placeholder="停放一个杂念…" required>
+            <button class="btn btn-outline" type="submit" aria-label="停放想法" title="停放想法">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </form>
+          <ul class="note-list" id="noteList" aria-label="已停放的想法"></ul>
+          <div class="empty-state" id="noteEmpty" hidden><strong>为想法腾出空间</strong>输入一个杂念并按 Enter，把它停放起来，直到本次冲刺结束。</div>
+          <p class="parking-tip">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.5 7 9.5 4.2-2 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
+            现在停放，稍后决定。笔记只保存在此设备上。
+          </p>
+        </article>
+
+        <!-- 音景 -->
+        <article class="panel sound-panel" aria-labelledby="soundTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">音景</p>
+              <h2 id="soundTitle">环境音频</h2>
+            </div>
+            <span class="mini-tag">实时合成</span>
+          </div>
+          <div class="sound-body">
+            <div class="sound-slider">
+              <div class="sound-slider-top">
+                <label for="brownRange">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 8c2.2 0 2.2-2 4.5-2S9.7 8 12 8s2.2-2 4.5-2S18.7 8 21 8M3 13c2.2 0 2.2-2 4.5-2s2.2 2 4.5 2 2.2-2 4.5-2 2.2 2 4.5 2M3 18c2.2 0 2.2-2 4.5-2s2.2 2 4.5 2 2.2-2 4.5-2 2.2 2 4.5 2"/></svg>
+                  温暖布朗噪音
+                </label>
+                <output class="sound-value" id="brownOut" for="brownRange">35%</output>
+              </div>
+              <input type="range" id="brownRange" min="0" max="100" step="1" value="35" data-sound="brown" aria-label="温暖布朗噪音音量">
+            </div>
+            <div class="sound-slider">
+              <div class="sound-slider-top">
+                <label for="rainRange">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 15.5a4.2 4.2 0 0 1-.4-8.4 5.6 5.6 0 0 1 10.8 1.2A3.7 3.7 0 0 1 17 15.5H7Z"/><path d="M8 18.5v1.6M12 18v2.2M16 18.5v1.6"/></svg>
+                  柔和雨声
+                </label>
+                <output class="sound-value" id="rainOut" for="rainRange">0%</output>
+              </div>
+              <input type="range" id="rainRange" min="0" max="100" step="1" value="0" data-sound="rain" aria-label="柔和雨声音量">
+            </div>
+            <div class="sound-slider">
+              <div class="sound-slider-top">
+                <label for="chimeRange">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 16.5h12l-1.4-2a6 6 0 0 0-1.3-7.6 5 5 0 0 0-6.6 0 6 6 0 0 0-1.3 7.6l-1.4 2Z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/><path d="M12 3v1.2"/></svg>
+                  颂钵 / 提示音
+                </label>
+                <output class="sound-value" id="chimeOut" for="chimeRange">70%</output>
+              </div>
+              <input type="range" id="chimeRange" min="0" max="100" step="1" value="70" data-sound="chime" aria-label="颂钵与提示音音量">
+            </div>
+          </div>
+          <p class="sound-foot">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg>
+            在浏览器中实时合成。无需音频文件，无需下载。
+          </p>
+        </article>
+
+        <!-- 每日进度 & local analytics -->
+        <article class="panel stats-panel" aria-labelledby="statsTitle">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">本地分析</p>
+              <h2 id="statsTitle">每日进度</h2>
+            </div>
+            <span class="mini-tag">私密</span>
+          </div>
+          <div class="stats-body">
+            <div class="analytics-grid">
+              <div class="goal-wrap">
+                <div class="goal-ring-box" id="goalRingBox">
+                  <svg class="goal-ring" viewBox="0 0 100 100" role="img" aria-labelledby="goalRingTitle">
+                    <title id="goalRingTitle">今日专注进度</title>
+                    <circle class="goal-ring-track" cx="50" cy="50" r="40"/>
+                    <circle class="goal-ring-progress" id="goalRingProgress" cx="50" cy="50" r="40" transform="rotate(-90 50 50)"/>
+                  </svg>
+                  <div class="goal-ring-face" aria-hidden="true"><strong id="goalRingText">0/90</strong><span>分钟</span></div>
+                </div>
+                <p class="goal-caption" id="goalCaption">今日 0 / 90 分钟</p>
+              </div>
+              <div class="chart-wrap" id="weekChartWrap">
+                <div id="weekChart" role="img" aria-label="最近七天的每日专注分钟数"></div>
+              </div>
+            </div>
+            <div class="category-breakdown" id="categoryBreakdown" aria-label="按分类统计的专注分钟数">
+              <div class="cat-period">
+                <div class="cat-head"><span class="cat-label">今日分类</span><span class="cat-total" id="catTodayTotal">0 分钟</span></div>
+                <div class="cat-bar is-empty" id="catBarToday" role="img" aria-label="今日尚无专注记录"></div>
+                <div class="cat-legend" id="catLegendToday"><span class="cat-empty">尚无专注记录</span></div>
+              </div>
+              <div class="cat-period">
+                <div class="cat-head"><span class="cat-label">最近 7 天分类</span><span class="cat-total" id="catWeekTotal">0 分钟</span></div>
+                <div class="cat-bar is-empty" id="catBarWeek" role="img" aria-label="最近七天尚无专注记录"></div>
+                <div class="cat-legend" id="catLegendWeek"><span class="cat-empty">尚无专注记录</span></div>
+              </div>
+            </div>
+            <div class="stats-foot">
+              <span class="week-total" id="weekTotal"><strong>0 分钟</strong> · 0 个冲刺</span>
+              <button class="btn btn-small btn-outline" id="exportCsvBtn" type="button" title="将本地专注记录下载为 CSV 文件">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+                导出历史 (CSV)
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <aside class="ad-slot" aria-label="广告">
+      <span class="ad-slot-label">广告</span>
+    </aside>
+
+    <section class="guide" id="guide" aria-label="VeloFocus 专注指南">
+      <div class="guide-inner">
+        <header class="guide-head">
+          <p class="eyebrow">VeloFocus 专注指南</p>
+          <h2 class="guide-title">你的免费在线专注计时器与美学学习计时器，助力深度工作</h2>
+          <p class="guide-lead">专注不是一种“有或没有”的性格特质，而是一个<strong>设计问题</strong>：把下一段时间安排好，让开始变得容易，让分心有处可去，并在结束时看见进度。本指南说明 VeloFocus 如何把这一理念变成一款实用的<em>免费在线专注计时器与美学学习计时器</em>，以及如何根据你的工作负荷、精力和注意力时长灵活调整。</p>
+          <nav aria-label="指南目录">
+            <ul class="guide-toc">
+              <li><a href="#what-is-velofocus"><span>01</span> 方法</a></li>
+              <li><a href="#choosing-interval"><span>02</span> 间隔</a></li>
+              <li><a href="#flow-toolkit"><span>03</span> 心流工具箱</a></li>
+              <li><a href="#shortcuts-privacy"><span>04</span> 快捷键与隐私</a></li>
+              <li><a href="#featured-guides"><span>05</span> 专题指南</a></li>
+              <li><a href="#faq"><span>06</span> 常见问题</a></li>
+            </ul>
+          </nav>
+        </header>
+
+        <section class="editorial-section" id="what-is-velofocus" aria-labelledby="whatIsTitle">
+          <p class="section-label">01 · 方法</p>
+          <h2 id="whatIsTitle">VeloFocus 是什么？极速时间块如何运作？</h2>
+          <p>VeloFocus 是一款完全在浏览器中运行的<strong>免费在线番茄钟</strong>与心流工作区。大多数计时器只停留在倒计时，而 VeloFocus 把每次专注看作一小段势能：选定一个目标，给它一个明确的时间块，把任何拉走注意力的东西停放起来，然后记录结果。我们把这个循环称为<strong>极速时间块</strong>。速度之所以重要，是因为它同时重视<strong>节奏</strong>——你开始并保持前进的速度——和<strong>方向</strong>——这个时间块要推进的唯一任务。</p>
+          <h3>从厨房计时器到工作节奏</h3>
+          <p>最初的番茄工作法起源于 20 世纪 80 年代末。当时还是大学生的弗朗西斯科·西里洛使用一个番茄形状的厨房计时器：工作二十五分钟，短暂休息，然后重复。它经久不衰的洞见从来不是“二十五”这个数字有什么魔力。有限的间隔让庞大的任务看起来可以开始，按计划安排的休息则防止疲劳悄悄侵蚀注意力质量。VeloFocus 保留了这个节奏，并从三个方面加以扩展：为不同类型的工作增加更长或更短的间隔；给杂念一个正式的等待位置；把每个完成的专注块变成可以学习借鉴的可见数据。</p>
+          <h3>三步循环：准备、冲刺、暂停</h3>
+          <p>无论你是在写报告、备考复习，还是清理一堆小任务，每次 VeloFocus 专注都遵循同样简单的循环：</p>
+          <ul>
+            <li><strong>准备。</strong>从任务队列中选择一个任务，估算它需要几个冲刺；如果愿意，再设置音景音量。模糊是开始的最大敌人，一个明确命名的任务和可见的估算能消除这种模糊。</li>
+            <li><strong>冲刺。</strong>点击开始或按 Space。圆环开始倒计时，剩余时间会显示在浏览器标签页标题中，你可以瞥一眼标签栏而不打断思路。当杂念冒出来时，把它丢进分心停车场，而不是去追它。温暖布朗噪音或柔和雨声可以掩盖周围环境的声音。</li>
+            <li><strong>暂停并记录。</strong>专注块结束时颂钵会响起。你可以进行短休息，或在完成四个冲刺后进入长休息。完成的分钟数会进入每日目标环和七天图表，然后你选择下一个最小的行动。</li>
+          </ul>
+          <p>任务队列下方的预计完成时间条会把剩余冲刺和休息换算成真实的钟点，让你知道这个计划是否适合下午的时间安排。到 00:00 时提示音响起，你可以选择开始休息，或选择“继续心流（加班）”，把额外时间继续计入当前任务；每完成四个专注冲刺会有一次长休息，例行模板还能一键重新加载重复任务清单。如果工作需要更长的连续时间，你也可以切换到 50/10 深度工作计时器或开放式心流状态计时器；在心流状态中，可兑换休息徽章会显示每专注 5 分钟可获得 1 分钟休息。重点从来不是服从时钟，而是让专注努力成为最省力的选择。</p>
+        </section>
+
+        <section class="editorial-section" id="choosing-interval" aria-labelledby="intervalsTitle">
+          <p class="section-label">02 · 选择你的间隔</p>
+          <h2 id="intervalsTitle">如何把 VeloFocus 用作在线学习计时器（25/5、50/10 与心流）</h2>
+          <p>没有一种放之四海而皆准的间隔。较短的时间块降低开始的门槛，较长的时间块减少每次切换情境都要支付的“热身税”。真正有用的问题不是“哪个计时器最好”，而是“这个任务需要多长时间，休息才会比打断更有帮助”。下面的对比展示 VeloFocus 三种核心模式如何以不同方式回答这个问题。</p>
+          <h3>比较三种核心模式</h3>
+          <div class="table-wrap" role="region" aria-label="VeloFocus 专注模式对比" tabindex="0">
+            <table class="compare-table">
+              <caption class="sr-only">极速冲刺、深度工作与心流状态专注间隔对比</caption>
+              <thead>
+                <tr>
+                  <th scope="col">功能</th>
+                  <th scope="col">极速冲刺 <span>25/5 循环</span></th>
+                  <th scope="col">深度工作 <span>50/10 循环</span></th>
+                  <th scope="col">心流状态 <span>正计时秒表</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">专注块</th>
+                  <td>25 分钟</td>
+                  <td>50 分钟</td>
+                  <td class="is-flow">正计时，直到你结束并保存</td>
+                </tr>
+                <tr>
+                  <th scope="row">休息节奏</th>
+                  <td>5 分钟短休息；完成 4 个冲刺后 20 分钟长休息</td>
+                  <td>10 分钟短休息；完成 4 个专注块后 25 分钟长休息</td>
+                  <td>没有强制休息；由你决定何时停止</td>
+                </tr>
+                <tr>
+                  <th scope="row">最适合</th>
+                  <td>低精力日子的启动、复习练习、事务处理和邮件冲刺</td>
+                  <td>目标明确的编程、写作、设计和考试准备</td>
+                  <td>需要较长热身时间的开放式写作、创意工作和学习</td>
+                </tr>
+                <tr>
+                  <th scope="row">节奏风格</th>
+                  <td>快速开始，频繁检查进度</td>
+                  <td>在明确边界内保护深度</td>
+                  <td>不被打断地沉浸，柔和收尾</td>
+                </tr>
+                <tr>
+                  <th scope="row">完成方式</th>
+                  <td>颂钵提示音，然后选择开始休息或继续心流（加班）</td>
+                  <td>颂钵提示音，然后休息 10 分钟或加班</td>
+                  <td>结束时提示音；实时可兑换休息徽章按每 5 分钟专注兑换 1 分钟休息</td>
+                </tr>
+                <tr>
+                  <th scope="row">注意事项</th>
+                  <td>任务需要长时间热身时，切换可能过多</td>
+                  <td>跳过休息或无计划地堆叠专注块容易疲劳</td>
+                  <td>容易忘记时间——开始前先设定一个温和的检查点</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>VeloFocus 还提供第四个预设<strong>快速重置 (15/5)</strong>，适合短时间阅读、五分钟事务任务或深度工作前的热身。<strong>自定义</strong>模式可以让你自行设置专注、短休息和长休息时长——从 1 分钟起步到 180 分钟马拉松都可以——同时保留相同的四冲刺长休息节奏。</p>
+          <h3>十秒钟做出选择</h3>
+          <ol>
+            <li><strong>任务不到二十分钟，或者你精力较低：</strong>选择快速重置或极速冲刺。短时间块并不低人一等，它是一种低摩擦的开始方式。</li>
+            <li><strong>你需要深入思考，并且能保护大约一小时：</strong>选择深度工作。五十分钟让想法有时间发展，固定的终点也能防止完美主义失控。</li>
+            <li><strong>工作没有明确终点，休息反而容易打乱状态：</strong>选择心流状态。只要注意力还在，就继续正计时；需要喘口气时暂停；完成后结束并保存本次记录。</li>
+            <li><strong>你不确定：</strong>先默认使用极速冲刺一周，观察七天图表。如果你最好的状态出现在一天中较晚的时候，就用深度工作保护那段时间。如果你的专注经常轻松超过 50 分钟，就把那个项目默认设为心流状态。</li>
+          </ol>
+          <p>把这些模式看作一套互相配合的工具，而不是排名。常见的组合是：上午一个深度工作块，午餐后两三个极速冲刺处理维护型任务，每周再用一次心流状态推进需要长时间投入的项目。你的<strong>效率冲刺时钟</strong>应该顺应一天的形状，而不是让一天去迁就时钟。</p>
+        </section>
+
+        <section class="editorial-section" id="flow-toolkit" aria-labelledby="flowToolkitTitle">
+          <p class="section-label">03 · 心流工具箱</p>
+          <h2 id="flowToolkitTitle">如何用分心停车场与布朗噪音保持心流</h2>
+          <p>打断专注块的有两类干扰。外部干扰很明显：通知、对话、同事随口问的问题。内部干扰更隐蔽——突然想查看比分、记起要发一封邮件，或者去查一个正在写的句子根本不需要的事实。VeloFocus 为两类干扰各提供了一种实用对策：用分心停车场收留杂念，用一组实时合成的音景应对周围环境的声音。</p>
+          <h3>停放念头，保护冲刺</h3>
+          <p>工作区中标为“杂念倾倒”的<strong>分心停车场</strong>，是计时器旁边的一块快速记录便签。它之所以有效，是因为没有被记录的念头会显得很紧急：大脑会不断排练它，以免忘记。写下来就能释放这种控制。可以按四步使用：</p>
+          <ol>
+            <li><strong>用几个词命名它。</strong>“给 Priya 发邮件问发票”或“查火车时间”就够了。你不是在起草信息，只是在标记这个念头，让它停止循环。</li>
+            <li><strong>按 Enter，然后回到任务。</strong>笔记会从输入框消失，留在列表中等待。花两秒记录，远比跟着念头跑十分钟划算。</li>
+            <li><strong>休息时回顾。</strong>本次专注结束后，浏览停车场。两分钟内能做完的事就立刻处理，真正的工作移进任务队列，其余的删掉。</li>
+            <li><strong>一天结束时清空。</strong>停车场只是暂存区，不是第二份待办清单。如果某条笔记每次回顾都还在，它就该带着预估冲刺数进入任务列表。</li>
+          </ol>
+          <p>停车场会随任务一起保存在本地，所以冲刺中途记下的想法在休息或刷新后仍然存在。它刻意保持简单：一个输入框、一份列表，没有标签、没有提醒，也没有通知。任何你可以忽略的功能，都无法打断你。</p>
+          <h3>为什么布朗噪音能像专注毯一样工作</h3>
+          <p>温暖布朗噪音是白噪音更深、更柔和的一种表亲，能量更多集中在低频。很多人觉得它像远处的海浪或稳定的雨声。它的实用价值在于降低安静与突发声音之间的反差：在持续而温和的背景声里，手机震动、键盘敲击或附近的谈话都不再那么突出。这让<strong>带布朗噪音的学习计时器</strong>更适合在开放式办公室、咖啡馆、合租房和繁忙自习室使用。柔和雨声层则增加了更细腻的质感——在柔和流动的雨幕上点缀一颗颗雨滴——适合觉得纯噪音过于单调的听众。</p>
+          <p>VeloFocus 通过 Web Audio API 在浏览器中实时合成所有声音。布朗噪音层用过滤后的随机样本构建一段长循环缓冲区，再通过低通滤波器塑形；雨声层把过滤后的噪音底与零散的雨滴声混合；完成提示音则模拟颂钵，以接近 392 Hz 的柔和基频、轻柔的泛音和长长的衰减尾音构成。不会下载 MP3 文件，不会流式播放音频，也没有嵌入第三方媒体播放器。这既让页面保持快速，也意味着你一拖动滑块，音景就会立即响起。</p>
+          <p>要调配自己的混音，可以把温暖布朗噪音设在 30% 到 40% 之间；如果想要更多高频质感，就加入 15% 到 25% 左右的柔和雨声。把颂钵或提示音保持在 60% 到 80% 之间，既能听见专注块结束，又不会被吓一跳。耳机是可选的，但通常能让你以更低音量掩盖谈话声。如果你只需要安静，把两个环境音量滑块都拖到零，并随时按 <kbd>M</kbd> 静音或取消静音，而不会丢失当前音量设置。</p>
+          <h3>为什么美学专注计时器能提升学习持续性</h3>
+          <p>持续性取决于你有多愿意坐下来开始下一次专注。安静、不杂乱的界面能降低这种摩擦：VeloFocus 为深夜学习准备了温暖的 <strong>Midnight Slate（午夜石板）</strong>深色主题，也为明亮书桌和白天课堂准备了 <strong>Alabaster（雪花石膏）</strong>浅色主题。两套主题使用同样安静的布局，所以无论你早上 9 点还是晚上 11 点学习，计时器都同样熟悉。</p>
+          <p>全屏 Zen 视图把工作区精简到只剩倒计时、当前任务和静音开关，在你需要专注时把视觉噪音移开。环境音景——在浏览器中实时合成的温暖布朗噪音、柔和雨声和颂钵提示音——无需播放列表或弹窗，就能补全整个氛围。美学专注计时器不会替你学习，但它让工作周围的空间更平静，让你每天更容易回到这里。</p>
+          <aside class="callout" aria-label="心流仪式提示">
+            <span class="callout-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></span>
+            <div>
+              <h3>可以试试的 30 秒心流仪式</h3>
+              <p>按下开始之前，先停放一个未了的心事，选择一个任务，把温暖布朗噪音设在 35% 左右，颂钵设在 70% 左右。冲刺中途出现杂念时，把它停放起来，而不是去追它。颂钵响起时，站起来，把视线移开屏幕，然后再回顾停车场。</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="editorial-section" id="shortcuts-privacy" aria-labelledby="shortcutsTitle">
+          <p class="section-label">04 · 速度与隐私</p>
+          <h2 id="shortcutsTitle">键盘快捷键与隐私优先的本地存储</h2>
+          <p>专注工具应该在你工作时“消失”。VeloFocus 的两个设计选择服务于这一目标：让双手留在任务上的键盘快捷键，以及把你的计划和记录保存在自己设备上的本地优先存储。</p>
+          <h3>三个值得记住的快捷键</h3>
+          <div class="shortcut-grid">
+            <div class="shortcut-card">
+              <div class="shortcut-keys"><kbd>Space</kbd></div>
+              <h3>开始或暂停</h3>
+              <p>开始当前间隔或让它保持暂停。当你在输入任务、停放想法或填写设置字段时，该快捷键会被忽略，因此不会打断文字输入。</p>
+            </div>
+            <div class="shortcut-card">
+              <div class="shortcut-keys"><kbd>R</kbd></div>
+              <h3>重置间隔</h3>
+              <p>把当前专注块恢复到完整时长并暂停。休息期间，按 R 会跳过休息并回到专注。在心流状态下，按 R 会结束秒表，把已经过去的分钟数保存到今日总时长。</p>
+            </div>
+            <div class="shortcut-card">
+              <div class="shortcut-keys"><kbd>M</kbd></div>
+              <h3>静音或取消静音</h3>
+              <p>无需拖动滑块，就能静音或恢复布朗噪音、雨声和完成提示音。已保存的音量设置会原样保留。</p>
+            </div>
+          </div>
+          <p>Space 是你最常用的快捷键，所以除了文本输入框内部之外，它可以在页面任何位置使用。在心流状态下，秒表会持续正计时，Space 可以暂停或继续；准备好记录本次专注时，按 R 或使用重置按钮。当前任务、自定义时长和声音混音在刷新后都会保留。想要无干扰视图时，点击计时卡上的展开按钮打开 Zen 模式：一个只保留倒计时、当前任务标题和静音开关的极简界面。按 Space 或点击倒计时可以开始或暂停，按 Esc 退出；浏览器支持时，VeloFocus 会在计时器运行时请求屏幕唤醒锁。</p>
+          <h3>哪些内容保存在你的设备上</h3>
+          <p>VeloFocus 不需要账号，也不会把工作区发送到服务器。你创建的所有内容都保存在浏览器本地存储的键 <code>velofocus.state.v1</code> 下；显示偏好使用单独的键 <code>velofocus.theme.v1</code>。保存的内容包括：</p>
+          <ul>
+            <li><strong>计时器设置：</strong>所选模式、自定义专注与休息时长、自动开始偏好、每日目标，以及正在进行中的间隔（包括加班）。</li>
+            <li><strong>任务队列：</strong>任务标题、冲刺预估、彩色分类标签、已完成冲刺、加班分钟、完成勾选标记以及当前任务。</li>
+            <li><strong>例行模板：</strong>无限数量的已保存任务清单，包括标题、冲刺预估和分类，随时一键加载。</li>
+            <li><strong>停车场：</strong>你记录的每一个杂念，与任务分开保存，让快速输入保持轻快。</li>
+            <li><strong>声音混音：</strong>温暖布朗噪音、柔和雨声和颂钵的音量设置，以及你的静音偏好。</li>
+            <li><strong>专注记录：</strong>每天的专注分钟数、已完成冲刺和分类明细，用于生成每日目标环、七天图表、分类明细和 CSV 导出。</li>
+            <li><strong>外观：</strong>你选择的浅色或深色主题，会在每个 VeloFocus 页面的内容绘制前应用。</li>
+          </ul>
+          <p>实际好处是速度和隐私。应用无需登录即可打开，没有保存你工作主题的厂商数据库，并把专注记录保存在你已经用来存放笔记的同一台设备上。本地优先存储也有取舍：记录只属于一台设备上的一个浏览器配置文件，因此清除网站数据、使用无痕窗口或更换电脑都不会自动带走它。你可以把历史导出为 CSV 表格文件，或在设置中使用<strong>导出备份 (.json)</strong>，把任务、模板、设置和专注记录保存为一个便携文件。</p>
+          <h3>导出、备份与重置记录</h3>
+          <p>每日进度卡中的<strong>导出历史 (CSV)</strong>按钮会下载一个纯文本表格，每个记录日一行：日期、专注分钟数、冲刺数、目标分钟数以及是否达成目标。你可以在任何表格应用中打开它来回顾每周情况，或把它归档为个人备份。要把整个工作区迁移到另一个浏览器或电脑，请打开设置并选择<strong>导出备份 (.json)</strong>；在另一台设备上使用<strong>导入备份 (.json)</strong>，无需账号即可恢复任务、模板、设置和专注记录。导入备份会替换当前本地数据，并把计时器重置为空闲状态。要彻底清除所有内容，请打开设置并选择“重置所有数据”；工作区将恢复默认状态，本地记录会被删除。关于托管、Cookie 和广告的更多细节，请阅读<a href="privacy.html">隐私政策</a>；关于设计背后的思考，请查看<a href="about.html">关于页面</a>。</p>
+        </section>
+
+        <aside class="ad-slot" aria-label="广告">
+          <span class="ad-slot-label">广告</span>
+        </aside>
+
+        <section class="editorial-section featured-guides" id="featured-guides" aria-labelledby="featuredGuidesTitle">
+          <p class="section-label">05 · 精选指南</p>
+          <h2 id="featuredGuidesTitle">精选专注指南</h2>
+          <p>阅读 VeloFocus 编辑团队提供的实用、基于证据的深度指南。每篇指南都把专注研究背后的原理，与一个可以在上方计时器中立即执行的简单流程结合起来。</p>
+          <div class="guide-cards">
+            <article class="guide-card">
+              <div class="guide-card-top"><span class="guide-tag">声音与专注</span><span class="guide-read">阅读约 9 分钟</span></div>
+              <h3><a href="guides/brown-noise-vs-pink-noise-for-focus.html">学习与深度工作：布朗噪音、粉红噪音与白噪音对比</a></h3>
+              <p>比较白噪音、粉红噪音和布朗噪音的频率特征，了解哪种颜色最适合掩盖谈话声或低沉轰鸣，并为 25 或 50 分钟的冲刺搭配一组平静的声音混音。</p>
+              <a class="guide-card-link" href="guides/brown-noise-vs-pink-noise-for-focus.html" aria-label="阅读指南：学习与深度工作中的布朗噪音、粉红噪音与白噪音对比">阅读指南 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="guide-card">
+              <div class="guide-card-top"><span class="guide-tag">间隔与节奏</span><span class="guide-read">阅读约 11 分钟</span></div>
+              <h3><a href="guides/50-10-vs-25-5-focus-intervals.html">50/10、25/5 与 Flowtime：如何选择适合的专注间隔</a></h3>
+              <p>了解 25 分钟番茄钟何时最能战胜拖延，50/10 时间块如何为编程和写作保护势头，以及什么时候正计时的心流状态更合适。</p>
+              <a class="guide-card-link" href="guides/50-10-vs-25-5-focus-intervals.html" aria-label="阅读指南：50/10、25/5 与 Flowtime，如何选择适合的专注间隔">阅读指南 <span aria-hidden="true">→</span></a>
+            </article>
+            <article class="guide-card">
+              <div class="guide-card-top"><span class="guide-tag">注意力与习惯</span><span class="guide-read">阅读约 12 分钟</span></div>
+              <h3><a href="guides/how-to-stop-context-switching-distraction-parking-lot.html">如何用分心停车场停止情境切换</a></h3>
+              <p>了解注意力残留的代价，区分外部干扰和内部干扰，并按照三步记录流程，在家工作时也能保持专注。</p>
+              <a class="guide-card-link" href="guides/how-to-stop-context-switching-distraction-parking-lot.html" aria-label="阅读指南：如何用分心停车场停止情境切换">阅读指南 <span aria-hidden="true">→</span></a>
+            </article>
+          </div>
+          <div class="featured-guides-foot">
+            <a class="btn btn-outline" href="guides/index.html">浏览全部专注指南</a>
+          </div>
+        </section>
+
+        <section class="editorial-section" id="faq" aria-labelledby="faqTitle">
+          <p class="section-label">06 · 常见问题</p>
+          <h2 id="faqTitle">常见问题</h2>
+          <div class="faq-grid">
+            <article class="faq-item">
+              <h3>VeloFocus 是什么？真的免费吗？</h3>
+              <p>VeloFocus 是一款完全在浏览器中运行的免费在线专注计时器与心流工作区。所有计时模式、音景、任务清单和进度功能都免费提供，无需账号、无需下载，也没有付费墙。网站通过广告而非订阅维持运营。</p>
+            </article>
+            <article class="faq-item">
+              <h3>VeloFocus 与普通番茄钟有什么不同？</h3>
+              <p>普通番茄钟只提供一种固定的工作与休息节奏。VeloFocus 提供四种专注节奏（25/5 极速冲刺、50/10 深度工作、15/5 快速重置和正计时心流状态），还有记录杂念的分心停车场、实时合成的布朗噪音与雨声、带冲刺追踪的任务队列、分类标签和一键例行模板、预计完成时间条、加班选项、带屏幕唤醒的 Zen 界面，以及包含每日目标环、7 天图表和分类明细的本地分析。</p>
+            </article>
+            <article class="faq-item">
+              <h3>什么是心流状态模式？什么时候使用？</h3>
+              <p>心流状态是一种开放式正计时秒表，适合需要长时间不间断专注的工作。它不会强制响起休息提醒；实时可兑换休息徽章会显示每专注 5 分钟可获得 1 分钟休息。你决定何时停止，然后把本次记录保存到当日专注总时长。写作、编程、设计或学习时，如果 25 分钟的提示音会打断你的势头，就选择它。</p>
+            </article>
+            <article class="faq-item">
+              <h3>可以在没有耳机或网络连接的情况下使用这个在线学习计时器吗？</h3>
+              <p>耳机是可选的，但它们能帮助布朗噪音和雨声在不提高音量的情况下掩盖背景谈话。所有声音都由浏览器通过 Web Audio API 实时合成，因此不会下载音频文件，也不会从第三方流式传输任何内容。</p>
+            </article>
+            <article class="faq-item">
+              <h3>我的任务、笔记和专注记录保存在哪里？</h3>
+              <p>你输入的所有内容都保存在自己设备的浏览器 localStorage 中。VeloFocus 不会把任务、笔记、模板、声音设置或专注记录发送到服务器，也不需要创建账号。由于数据只存在于一个浏览器配置文件中，清除网站数据或更换设备不会自动带走记录。你可以使用设置中的“导出备份 (.json)”和另一浏览器中的“导入备份 (.json)”，自行迁移任务、模板、设置和专注记录。</p>
+            </article>
+            <article class="faq-item">
+              <h3>专注期间关闭浏览器标签页会怎样？</h3>
+              <p>计时器基于时间计算，因此即使标签页在后台也能保持准确，倒计时还会显示在标签页标题中。如果标签页被关闭或刷新，下次打开 VeloFocus 时会从本地存储恢复剩余时间，所以中断的冲刺不会丢失。</p>
+            </article>
+            <article class="faq-item">
+              <h3>倒计时到 00:00 时会发生什么？Zen 模式是什么？</h3>
+              <p>倒计时到 00:00 时，VeloFocus 会播放完成提示音，并提供两个选择：开始休息，或“继续心流（加班）”，把额外分钟继续计入当前任务。结束加班后，这些分钟会加入任务和专注记录。自动开始休息只在你结束加班后生效；普通倒计时结束后，休息会等待你的选择。计时卡上的展开按钮会打开 Zen 模式，只显示倒计时、当前任务和静音开关（按 Esc 退出）；浏览器支持时，VeloFocus 会在计时运行期间请求屏幕唤醒锁。</p>
+            </article>
+          </div>
+        </section>
+
+        <div class="guide-end">
+          <p><strong>准备好把方法付诸实践了吗？</strong>选择一个任务，挑一个间隔，让下一个专注块成为一次轻松的胜利。</p>
+          <a class="btn btn-primary" href="#timer">开始一次专注冲刺</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="VeloFocus 首页">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <rect class="mark-tile" x="1.5" y="1.5" width="37" height="37" rx="10.5"/>
+            <path class="mark-arc" d="M28.6 7.4A14.6 14.6 0 0 1 35.5 21.2" fill="none" stroke-width="2.6" stroke-linecap="round"/>
+            <path class="mark-v" d="M10.2 12.4 20 30l9.8-17.6" fill="none" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="mark-dot" cx="31" cy="8.8" r="1.9"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Velo<span>Focus</span></span>
+            <span class="brand-tagline">高动能专注计时器与心流工作区</span>
+          </span>
+        </a>
+        <p>一个免费、本地优先的专注工作区，适合深度工作与学习。极速冲刺、心流计时、实时合成音景和私密进度记录——无需账号，无需下载，没有干扰。</p>
+      </div>
+      <nav class="footer-col" aria-label="产品">
+        <h2>产品</h2>
+        <ul>
+          <li><a href="index.html">专注计时器</a></li>
+          <li><a href="index.html#guide">专注指南</a></li>
+          <li><a href="guides/index.html">专题指南</a></li>
+          <li><a href="index.html#faq">常见问题</a></li>
+          <li><a href="about.html">关于 VeloFocus</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="信任与法律">
+        <h2>信任与法律</h2>
+        <ul>
+          <li><a href="privacy.html">隐私政策</a></li>
+          <li><a href="terms.html">使用条款</a></li>
+          <li><a href="contact.html">联系</a></li>
+          <li><a href="../sitemap.xml">网站地图</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>隐私优先</h2>
+        <p>任务、笔记和专注记录都保存在此浏览器中。无需账号或服务器。详情请阅读<a class="inline-link" href="privacy.html">隐私政策</a>。</p>
+      </div>
+    </div>
+    <nav class="footer-site-links" aria-label="网站链接">
+      <a href="about.html">关于我们</a>
+      <a href="how-to-use.html">使用方法</a>
+      <a href="blog/index.html">博客</a>
+      <a href="contact.html">联系我们</a>
+      <a href="mailto:velofocus@outlook.com">velofocus@outlook.com</a>
+      <a href="privacy.html">隐私政策</a>
+      <a href="cookie-policy.html">Cookie 政策</a>
+      <a href="terms.html">服务条款</a>
+      <a href="sitemap.html">网站地图</a>
+      <a href="../sitemap.xml">XML 网站地图</a>
+    </nav>
+    <div class="footer-bottom">
+      <p>© 2026 VeloFocus。为专注工作与平静学习而打造。音景在本地合成，不会下载任何音频文件。</p>
+      <div class="footer-meta-links">
+        <a href="privacy.html">隐私</a>
+        <a href="terms.html">条款</a>
+        <a href="contact.html">联系</a>
+      </div>
+      <div class="footer-lang"><details class="lang-switch">
+          <summary aria-label="语言: 中文"><span aria-hidden="true">🌐</span> ZH</summary>
+          <ul class="lang-menu">
+          <li><a href="../index.html" hreflang="en" lang="en">English <span class="lang-code">EN</span></a></li>
+          <li><a href="../es/index.html" hreflang="es" lang="es">Español <span class="lang-code">ES</span></a></li>
+          <li><a href="../fr/index.html" hreflang="fr" lang="fr">Français <span class="lang-code">FR</span></a></li>
+          <li><a href="../de/index.html" hreflang="de" lang="de">Deutsch <span class="lang-code">DE</span></a></li>
+          <li><a href="../pt/index.html" hreflang="pt" lang="pt">Português <span class="lang-code">PT</span></a></li>
+          <li><a href="../it/index.html" hreflang="it" lang="it">Italiano <span class="lang-code">IT</span></a></li>
+          <li><a href="../ja/index.html" hreflang="ja" lang="ja">日本語 <span class="lang-code">JA</span></a></li>
+          <li><a href="../ko/index.html" hreflang="ko" lang="ko">한국어 <span class="lang-code">KO</span></a></li>
+          <li><a href="index.html" hreflang="zh" lang="zh" aria-current="true">中文 <span class="lang-code">ZH</span></a></li>
+          <li><a href="../hi/index.html" hreflang="hi" lang="hi">हिन्दी <span class="lang-code">HI</span></a></li>
+          </ul>
+        </details></div>
+    </div>
+  </footer>
+
+  <!-- Custom duration settings -->
+  <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form class="settings-form" id="settingsForm" method="dialog" novalidate>
+      <header class="settings-head">
+        <div>
+          <h2 id="settingsTitle">计时器设置</h2>
+          <p>调整你的专注间隔、每日目标和休息节奏。</p>
+        </div>
+        <button class="dialog-close" id="closeSettings" type="button" aria-label="关闭设置">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="settings-body">
+        <div class="settings-row">
+          <div class="field">
+            <label for="focusMinInput">专注（分钟）</label>
+            <input id="focusMinInput" name="focusMin" type="number" min="1" max="180" step="1" inputmode="numeric" value="25">
+          </div>
+          <div class="field">
+            <label for="shortBreakInput">短休息（分钟）</label>
+            <input id="shortBreakInput" name="shortBreakMin" type="number" min="1" max="60" step="1" inputmode="numeric" value="5">
+          </div>
+          <div class="field">
+            <label for="longBreakInput">长休息（分钟）</label>
+            <input id="longBreakInput" name="longBreakMin" type="number" min="1" max="90" step="1" inputmode="numeric" value="20">
+          </div>
+        </div>
+        <div class="field">
+          <label for="goalInput">每日专注目标（分钟）</label>
+          <input id="goalInput" name="goal" type="number" min="5" max="720" step="5" inputmode="numeric" value="90">
+          <small>用于每日进度环和每周图表。典型的深度工作日为 90–240 分钟。</small>
+        </div>
+        <label class="toggle-row" for="autoStartInput">
+          <span>
+            <strong>自动开始休息</strong>
+            <small>结束加班后自动开始下一次休息。普通倒计时结束后，休息会等待你的选择。</small>
+          </span>
+          <span class="switch">
+            <input id="autoStartInput" name="autoStartBreaks" type="checkbox" checked>
+            <span class="switch-track" aria-hidden="true"></span>
+          </span>
+        </label>
+        <div class="backup-box">
+          <div class="backup-copy">
+            <strong>备份与恢复</strong>
+            <small>把任务、模板、设置和专注记录保存到一个 JSON 文件中。在另一浏览器或电脑中导入，即可迁移所有内容。</small>
+          </div>
+          <div class="backup-actions">
+            <button class="btn btn-small btn-outline" id="exportBackupBtn" type="button" title="把任务、模板、设置和专注记录下载为 JSON 文件">导出备份 (.json)</button>
+            <button class="btn btn-small btn-outline" id="importBackupBtn" type="button" title="恢复 VeloFocus JSON 备份文件">导入备份 (.json)</button>
+            <input id="importBackupInput" type="file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <p class="settings-note">自定义时长会在你选择“自定义”模式时生效。每完成 4 个专注冲刺后进入长休息。预设时长固定：极速冲刺 25/5、深度工作 50/10、快速重置 15/5，均在四个冲刺后进入长休息。</p>
+      </div>
+      <footer class="settings-foot">
+        <button class="btn-text-danger" id="resetDataBtn" type="button">重置所有数据</button>
+        <button class="btn btn-primary" id="saveSettingsBtn" type="submit">保存设置</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 例行模板库 -->
+  <dialog class="settings-dialog templates-dialog" id="templatesDialog" aria-labelledby="templatesTitle">
+    <div class="settings-form">
+      <header class="settings-head">
+        <div>
+          <h2 id="templatesTitle">例行模板</h2>
+          <p>加载今天已保存的任务清单。加载模板会用全新的副本替换当前队列。</p>
+        </div>
+        <button class="dialog-close" id="closeTemplates" type="button" aria-label="关闭模板">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="settings-body" id="templateList"></div>
+      <footer class="settings-foot">
+        <span class="template-count" id="templateCount">已保存 0 个模板</span>
+        <button class="btn btn-primary" id="templatesDoneBtn" type="button">完成</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- 保存例行模板 dialog -->
+  <dialog class="settings-dialog template-save-dialog" id="saveTemplateDialog" aria-labelledby="saveTemplateTitle">
+    <form class="settings-form" id="saveTemplateForm" method="dialog" novalidate>
+      <header class="settings-head">
+        <div>
+          <h2 id="saveTemplateTitle">保存例行模板</h2>
+          <p>把当前任务标题、冲刺预估和分类保存为可复用的清单。</p>
+        </div>
+        <button class="dialog-close" id="cancelSaveTemplate" type="button" aria-label="关闭保存模板对话框">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="settings-body">
+        <div class="field">
+          <label for="templateNameInput">模板名称</label>
+          <input id="templateNameInput" name="templateName" type="text" maxlength="60" placeholder="晨间深度工作" autocomplete="off" required>
+        </div>
+        <p class="settings-note">模板会和其他本地数据一起保存在此浏览器中。每次加载都会根据已保存的清单创建新任务。如果使用与现有模板相同的名称，就会更新那个模板。</p>
+      </div>
+      <footer class="settings-foot">
+        <button class="btn btn-outline" id="cancelSaveTemplateBtn" type="button">取消</button>
+        <button class="btn btn-primary" id="saveTemplateSubmit" type="submit">保存模板</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Zen mode overlay -->
+  <div class="zen-overlay" id="zenOverlay" role="dialog" aria-modal="true" aria-label="Zen 专注模式" hidden>
+    <div class="zen-top">
+      <span class="zen-brand">Velo<span>Focus</span> <em>Zen</em></span>
+      <div class="zen-actions">
+        <button class="zen-mute" id="zenMuteBtn" type="button" aria-label="静音" aria-pressed="false" title="静音或取消静音 (M)">
+          <span id="zenMuteIcon" aria-hidden="true"></span>
+        </button>
+        <button class="zen-exit" id="zenExitBtn" type="button" title="退出 Zen 模式 (Esc)">
+          退出 <kbd>Esc</kbd>
+        </button>
+      </div>
+    </div>
+    <div class="zen-center">
+      <button class="zen-time" id="zenTimeBtn" type="button" title="开始或暂停计时器" aria-label="开始或暂停计时器"><span id="zenTime">25:00</span></button>
+      <p class="zen-task is-empty" id="zenTask">尚未选择任务</p>
+    </div>
+    <p class="zen-hint"><kbd>Space</kbd> 开始 / 暂停 <span aria-hidden="true">·</span> <kbd>M</kbd> 静音 <span aria-hidden="true">·</span> <kbd>Esc</kbd> 退出</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
