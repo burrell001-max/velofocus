@@ -21,6 +21,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="VeloFocus">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
   <meta name="application-name" content="VeloFocus">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -90,8 +91,8 @@
         "Aufgabenliste mit geschätzten und erledigten Fokussprints, farbcodierten Kategorie-Tags und Auswahl der aktiven Aufgabe",
         "Routinevorlagen für unbegrenzte, mit einem Klick wiederkehrende Aufgabenlisten im lokalen Speicher",
         "Zusatzzeit-Modus mit „Weiter im Flow“ nach 00:00 und einem Live-Abzeichen „Verdiente Pause“ im Flow-Zustand (1 Minute Pause pro 5 Minuten Fokus)",
-        "Parkplatz für Ablenkungen als Notizzettel für schnelles Erfassen während eines Sprints",
-        "Vollbild-Zen-Overlay mit Ton-Stummschaltung und Bildschirm-Wachhaltung, solange ein Timer läuft",
+        "Ablage für Ablenkungen als Notizzettel für schnelles Erfassen während eines Sprints",
+        "Vollbild-Zen-Overlay mit Ton-Stummschaltung und Bildschirm-Wachmodus, solange ein Timer läuft",
         "Täglicher Fortschrittsring, 7-Tage-Fokusbalkendiagramm, Kategorie-Aufschlüsselung für heute und die letzten 7 Tage, CSV-Verlaufsexport sowie JSON-Backup und -Wiederherstellung mit einem Klick",
         "Datenschutzorientierter lokaler Speicher mit hellem und dunklem Design"
       ]
@@ -113,7 +114,7 @@
           "name": "Wie unterscheidet sich VeloFocus von einem normalen Pomodoro-Timer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ein normaler Pomodoro-Timer bietet nur einen festen Arbeits- und Pausenrhythmus. VeloFocus ergänzt vier Fokusrhythmen (25/5 Tempo-Sprint, 50/10 Deep Work, 15/5 Kurz-Reset und eine aufwärts laufende Flow-Zustand-Stoppuhr), einen Parkplatz für Ablenkungen für aufkommende Gedanken, synthetisiertes braunes Rauschen und Regen, eine Aufgabenliste mit Sprint-Verfolgung, Kategorie-Tags und Routinevorlagen mit einem Klick, eine Leiste mit geschätzter Endzeit, eine Zusatzzeit-Option, ein Zen-Overlay mit Bildschirm-Wachhaltung sowie lokale Auswertungen mit Tageszielring, 7-Tage-Diagramm und Kategorie-Aufschlüsselungen."
+            "text": "Ein normaler Pomodoro-Timer bietet nur einen festen Arbeits- und Pausenrhythmus. VeloFocus ergänzt vier Fokusrhythmen (25/5 Tempo-Sprint, 50/10 Deep Work, 15/5 Kurz-Reset und eine aufwärts laufende Flow-Zustand-Stoppuhr), eine Ablage für Ablenkungen für aufkommende Gedanken, synthetisiertes braunes Rauschen und Regen, eine Aufgabenliste mit Sprint-Verfolgung, Kategorie-Tags und Routinevorlagen mit einem Klick, eine Leiste mit geschätzter Endzeit, eine Zusatzzeit-Option, ein Zen-Overlay mit Bildschirm-Wachmodus sowie lokale Auswertungen mit Tageszielring, 7-Tage-Diagramm und Kategorie-Aufschlüsselungen."
           }
         },
         {
@@ -121,7 +122,7 @@
           "name": "Was ist der Flow-Zustand und wann sollte ich ihn nutzen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Der Flow-Zustand ist eine offene Stoppuhr, die aufwärts läuft, für Arbeit, die lange, ungestörte Konzentration braucht. Es gibt keinen erzwungenen Pausenalarm; ein Live-Abzeichen „Verdiente Pause“ zeigt eine Minute Pause für alle fünf Minuten Fokus an, und du entscheidest, wann du aufhörst und speicherst die Sitzung anschließend in deinem Tages-Fokustotal. Wähle ihn für Schreib-, Programmier-, Design- oder Lernphasen, in denen eine Glocke nach 25 Minuten deinen Schwung unterbrechen würde."
+            "text": "Der Flow-Zustand ist eine offene Stoppuhr, die aufwärts läuft, für Arbeit, die lange, ungestörte Konzentration braucht. Es gibt keinen erzwungenen Pausenalarm; Die Anzeige „Verdiente Pause“ zeigt für fünf Minuten Fokus eine Minute Pause an; du entscheidest, wann du aufhörst, und speicherst die Sitzung anschließend in deinem Tages-Fokustotal. Wähle ihn für Schreib-, Programmier-, Design- oder Lernphasen, in denen eine Glocke nach 25 Minuten deinen Schwung unterbrechen würde."
           }
         },
         {
@@ -153,7 +154,7 @@
           "name": "Was passiert bei 00:00, und was ist der Zen-Modus?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Wenn ein Countdown 00:00 erreicht, spielt VeloFocus die Abschlussglocke und bietet zwei Möglichkeiten: „Pause machen“ oder „Weiter im Flow (Zusatzzeit)“, um zusätzliche Minuten für die aktive Aufgabe weiter aufwärts zu zählen. Wenn du die Zusatzzeit beendest, werden diese Minuten der Aufgabe und dem Fokusverlauf gutgeschrieben. Die Option „Pausen automatisch starten“ greift nach dem Beenden der Zusatzzeit; nach einem normalen Countdown wartet die Pause auf deine Entscheidung. Die Schaltfläche zum Erweitern auf der Timer-Karte öffnet den Zen-Modus: eine reduzierte Ansicht mit Countdown, aktiver Aufgabe und Stummschaltung (Esc beendet sie). Solange ein Timer läuft, fordert VeloFocus außerdem eine Bildschirm-Wachhaltung an, wenn dein Browser dies unterstützt."
+            "text": "Wenn ein Countdown 00:00 erreicht, spielt VeloFocus die Abschlussglocke und bietet zwei Möglichkeiten: „Pause machen“ oder „Weiter im Flow (Zusatzzeit)“, um zusätzliche Minuten für die aktive Aufgabe weiter aufwärts zu zählen. Wenn du die Zusatzzeit beendest, werden diese Minuten der Aufgabe und dem Fokusverlauf gutgeschrieben. Die Option „Pausen automatisch starten“ greift nach dem Beenden der Zusatzzeit; nach einem normalen Countdown wartet die Pause auf deine Entscheidung. Die Schaltfläche zum Erweitern auf der Timer-Karte öffnet den Zen-Modus: eine reduzierte Ansicht mit Countdown, aktiver Aufgabe und Stummschaltung (Esc beendet sie). Solange ein Timer läuft, fordert VeloFocus außerdem einen Bildschirm-Wachmodus an, wenn dein Browser dies unterstützt."
           }
         }
       ]
@@ -306,7 +307,7 @@
               <span class="now-label"><span class="now-pulse" aria-hidden="true"></span>Jetzt</span>
               <span class="now-title is-empty" id="nowTask">Keine Aufgabe ausgewählt. Füge eine in der Aufgabenliste hinzu.</span>
             </div>
-            <p class="shortcut-line" id="shortcutLine"><kbd>Space</kbd> Start / Pause <span aria-hidden="true">·</span> <kbd>R</kbd> zurücksetzen <span aria-hidden="true">·</span> <kbd>M</kbd> stumm</p>
+            <p class="shortcut-line" id="shortcutLine"><kbd>Leertaste</kbd> Start / Pause <span aria-hidden="true">·</span> <kbd>R</kbd> zurücksetzen <span aria-hidden="true">·</span> <kbd>M</kbd> stumm</p>
           </div>
         </article>
 
@@ -364,23 +365,23 @@
         <article class="panel parking-panel" aria-labelledby="parkingTitle">
           <div class="panel-head">
             <div>
-              <p class="panel-kicker">Parkplatz für Ablenkungen</p>
+              <p class="panel-kicker">Ablage für Ablenkungen</p>
               <h2 id="parkingTitle">Gedankenspeicher</h2>
             </div>
-            <span class="count-badge" id="noteCount" aria-label="Geparkte Gedanken">0</span>
+            <span class="count-badge" id="noteCount" aria-label="Abgelegte Gedanken">0</span>
           </div>
           <form class="note-form" id="noteForm" autocomplete="off">
-            <label class="sr-only" for="noteInput">Ablenkung parken</label>
-            <input class="note-input" id="noteInput" name="note" type="text" maxlength="240" placeholder="Gedanken kurz parken…" required>
-            <button class="btn btn-outline" type="submit" aria-label="Gedanken parken" title="Gedanken parken">
+            <label class="sr-only" for="noteInput">Ablenkung ablegen</label>
+            <input class="note-input" id="noteInput" name="note" type="text" maxlength="240" placeholder="Gedanken kurz ablegen…" required>
+            <button class="btn btn-outline" type="submit" aria-label="Gedanken ablegen" title="Gedanken ablegen">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
             </button>
           </form>
-          <ul class="note-list" id="noteList" aria-label="Geparkte Gedanken"></ul>
-          <div class="empty-state" id="noteEmpty" hidden><strong>Platz für Ideen schaffen</strong>Tippe einen Gedanken ein und drücke die Eingabetaste, um ihn bis zum Ende deines Sprints zu parken.</div>
+          <ul class="note-list" id="noteList" aria-label="Abgelegte Gedanken"></ul>
+          <div class="empty-state" id="noteEmpty" hidden><strong>Platz für Ideen schaffen</strong>Tippe einen Gedanken ein und drücke die Eingabetaste, um ihn bis zum Ende deines Sprints abzulegen.</div>
           <p class="parking-tip">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.5 7 9.5 4.2-2 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
-            Jetzt parken, später entscheiden. Notizen bleiben auf diesem Gerät.
+            Jetzt notieren, später entscheiden. Notizen bleiben auf diesem Gerät.
           </p>
         </article>
 
@@ -459,12 +460,12 @@
             </div>
             <div class="category-breakdown" id="categoryBreakdown" aria-label="Fokusminuten nach Kategorie">
               <div class="cat-period">
-                <div class="cat-head"><span class="cat-label">Heute nach Kategorie</span><span class="cat-total" id="catTodayTotal">0m</span></div>
+                <div class="cat-head"><span class="cat-label">Heute nach Kategorie</span><span class="cat-total" id="catTodayTotal">0 Min.</span></div>
                 <div class="cat-bar is-empty" id="catBarToday" role="img" aria-label="Heute noch kein Fokus erfasst"></div>
                 <div class="cat-legend" id="catLegendToday"><span class="cat-empty">Noch kein Fokus erfasst</span></div>
               </div>
               <div class="cat-period">
-                <div class="cat-head"><span class="cat-label">Letzte 7 Tage nach Kategorie</span><span class="cat-total" id="catWeekTotal">0m</span></div>
+                <div class="cat-head"><span class="cat-label">Letzte 7 Tage nach Kategorie</span><span class="cat-total" id="catWeekTotal">0 Min.</span></div>
                 <div class="cat-bar is-empty" id="catBarWeek" role="img" aria-label="In den letzten sieben Tagen noch kein Fokus erfasst"></div>
                 <div class="cat-legend" id="catLegendWeek"><span class="cat-empty">Noch kein Fokus erfasst</span></div>
               </div>
@@ -506,14 +507,14 @@
         <section class="editorial-section" id="what-is-velofocus" aria-labelledby="whatIsTitle">
           <p class="section-label">01 · Die Methode</p>
           <h2 id="whatIsTitle">Was ist VeloFocus und wie funktioniert Velocity Time-Blocking?</h2>
-          <p>VeloFocus ist ein <strong>kostenloser Online-Pomodoro-Timer</strong> und ein Flow-Arbeitsbereich, der vollständig in deinem Webbrowser läuft. Die meisten Timer hören beim Countdown auf. VeloFocus versteht eine Fokussitzung als kurzen Moment der Beschleunigung: Wähle ein Ziel, gib ihm einen einzigen Zeitblock, parke alles, was dich ablenkt, und erfasse dann das Ergebnis. Diesen Kreislauf nennen wir <strong>Velocity Time-Blocking</strong>. Tempo zählt, weil es zwei Dinge gleich gewichtet: das <strong>Tempo</strong> — wie schnell du beginnst und in Bewegung bleibst — und die <strong>Richtung</strong> — die eine Aufgabe, die der Block voranbringen soll.</p>
+          <p>VeloFocus ist ein <strong>kostenloser Online-Pomodoro-Timer</strong> und ein Flow-Arbeitsbereich, der vollständig in deinem Webbrowser läuft. Die meisten Timer hören beim Countdown auf. VeloFocus versteht eine Fokussitzung als kurzen Moment der Beschleunigung: Wähle ein Ziel, gib ihm einen einzigen Zeitblock, lege alles ab, was dich ablenkt, und erfasse dann das Ergebnis. Diesen Kreislauf nennen wir <strong>Velocity Time-Blocking</strong>. Tempo zählt, weil es zwei Dinge gleich gewichtet: das <strong>Tempo</strong> — wie schnell du beginnst und in Bewegung bleibst — und die <strong>Richtung</strong> — die eine Aufgabe, die der Block voranbringen soll.</p>
           <h3>Vom Küchentimer zum Arbeitsrhythmus</h3>
           <p>Die ursprüngliche Pomodoro-Technik entstand aus einem tomatenförmigen Küchentimer, den Francesco Cirillo in den späten 1980er-Jahren als Student benutzte: fünfundzwanzig Minuten Arbeit, eine kurze Pause, wiederholen. Die bleibende Erkenntnis lag nie in der Magie der Zahl fünfundzwanzig. Ein begrenztes Intervall macht eine große Aufgabe startbar, und eine geplante Pause verhindert, dass Müdigkeit die Qualität deiner Aufmerksamkeit still untergräbt. VeloFocus behält diesen Rhythmus und erweitert ihn auf drei Arten: Es ergänzt längere und kürzere Intervalle für unterschiedliche Arbeiten, es gibt aufkommenden Gedanken einen festen Platz zum Warten und es macht jeden abgeschlossenen Block zu sichtbaren Daten, aus denen du lernen kannst.</p>
           <h3>Der dreiteilige Kreislauf: vorbereiten, sprinten, pausieren</h3>
           <p>Jede VeloFocus-Sitzung folgt demselben einfachen Kreislauf, egal ob du einen Bericht schreibst, für eine Prüfung lernst oder einen Stapel kleiner Aufgaben abarbeitest:</p>
           <ul>
             <li><strong>Vorbereiten.</strong> Wähle eine Aufgabe aus der Aufgabenliste, notiere, wie viele Sprints du schätzt, und stelle bei Bedarf die Lautstärke der Klanglandschaft ein. Unklarheit ist der Feind des Anfangs; eine benannte Aufgabe und eine sichtbare Schätzung nehmen dir diese Hürde.</li>
-            <li><strong>Sprint.</strong> Drücke Start oder die Leertaste. Der Ring zählt herunter und die verbleibende Zeit erscheint im Browser-Tab-Titel, sodass du kurz auf die Tab-Leiste schauen kannst, ohne deinen Gedankengang zu verlieren. Wenn ein Gedanke auftaucht, lege ihn auf dem Parkplatz für Ablenkungen ab, statt ihm zu folgen. Warmes braunes Rauschen oder sanfter Regen können den Raum um dich herum überdecken.</li>
+            <li><strong>Sprint.</strong> Drücke Start oder die Leertaste. Der Ring zählt herunter und die verbleibende Zeit erscheint im Browser-Tab-Titel, sodass du kurz auf die Tab-Leiste schauen kannst, ohne deinen Gedankengang zu verlieren. Wenn ein Gedanke auftaucht, lege ihn in der Ablage für Ablenkungen ab, statt ihm zu folgen. Warmes braunes Rauschen oder sanfter Regen können den Raum um dich herum überdecken.</li>
             <li><strong>Pausieren und erfassen.</strong> Am Ende des Blocks erklingt die Klangschale. Mach die kurze Pause oder nach vier abgeschlossenen Sprints die lange Pause. Deine erfassten Minuten fließen in den Tageszielring und das 7-Tage-Diagramm, und du wählst den nächsten kleinen Schritt.</li>
           </ul>
           <p>Eine Leiste mit geschätzter Endzeit unter der Aufgabenliste rechnet aus den verbleibenden Sprints und Pausen eine echte Uhrzeit aus, sodass du weißt, ob dein Plan in den Nachmittag passt. Bei 00:00 erklingt die Glocke und du wählst „Pause machen“ oder „Weiter im Flow (Zusatzzeit)“, um für die aktive Aufgabe weiter aufwärts zu zählen; nach jeweils vier abgeschlossenen Fokussprints folgt eine lange Pause, und Routinevorlagen laden eine wiederkehrende Aufgabenliste mit einem Klick neu. Wenn die Arbeit mehr Anlauf braucht, kannst du auch zu einem 50/10-Deep-Work-Timer oder einem offenen Flow-Zustand-Timer wechseln; im Flow-Zustand zeigt ein Abzeichen „Verdiente Pause“ eine Minute Pause pro fünf Minuten Fokus an. Es geht nie darum, einer Uhr um ihrer selbst willen zu gehorchen; konzentrierte Arbeit soll der Weg des geringsten Widerstands sein.</p>
@@ -588,17 +589,17 @@
 
         <section class="editorial-section" id="flow-toolkit" aria-labelledby="flowToolkitTitle">
           <p class="section-label">03 · Die Flow-Werkzeuge</p>
-          <h2 id="flowToolkitTitle">So bleiben du mit dem Parkplatz für Ablenkungen &amp; braunem Rauschen im Flow</h2>
-          <p>Zwei Arten von Unterbrechungen reißen dich aus einem Fokusblock. Äußere Unterbrechungen sind die offensichtlichen: Benachrichtigungen, Gespräche, die schnelle Frage einer Kollegin. Innere Unterbrechungen sind heimtückischer — der plötzliche Drang, einen Spielstand zu prüfen, daran zu denken, eine E-Mail zu senden, oder eine Tatsache nachzuschlagen, die für den Satz, den du gerade schreibst, keine Rolle spielt. VeloFocus bietet für beide Arten eine praktische Gegenmaßnahme: einen Parkplatz für Ablenkungen für aufkommende Gedanken und eine kleine synthetisierte Klanglandschaft für den Raum um dich herum.</p>
-          <h3>Gedanken parken, Sprint schützen</h3>
-          <p>Der <strong>Parkplatz für Ablenkungen</strong>, im Arbeitsbereich „Gedankenspeicher“ genannt, ist ein Notizzettel für schnelles Erfassen neben dem Timer. Er funktioniert, weil ein nicht notierter Gedanke dringend wirkt: Dein Kopf wiederholt ihn immer wieder, damit du ihn nicht vergisst. Ihn aufzuschreiben löst diese Spannung. Nutze ihn in vier Schritten:</p>
+          <h2 id="flowToolkitTitle">So bleibst du mit der Ablage für Ablenkungen &amp; braunem Rauschen im Flow</h2>
+          <p>Zwei Arten von Unterbrechungen reißen dich aus einem Fokusblock. Äußere Unterbrechungen sind die offensichtlichen: Benachrichtigungen, Gespräche, die schnelle Frage einer Kollegin. Innere Unterbrechungen sind heimtückischer — der plötzliche Drang, einen Spielstand zu prüfen, daran zu denken, eine E-Mail zu senden, oder eine Tatsache nachzuschlagen, die für den Satz, den du gerade schreibst, keine Rolle spielt. VeloFocus bietet für beide Arten eine praktische Gegenmaßnahme: eine Ablage für Ablenkungen für aufkommende Gedanken und eine kleine synthetisierte Klanglandschaft für den Raum um dich herum.</p>
+          <h3>Gedanken ablegen, Sprint schützen</h3>
+          <p>Der <strong>Ablage für Ablenkungen</strong>, im Arbeitsbereich „Gedankenspeicher“ genannt, ist ein Notizzettel für schnelles Erfassen neben dem Timer. Er funktioniert, weil ein nicht notierter Gedanke dringend wirkt: Dein Kopf wiederholt ihn immer wieder, damit du ihn nicht vergisst. Ihn aufzuschreiben löst diese Spannung. Nutze ihn in vier Schritten:</p>
           <ol>
             <li><strong>Benenne ihn in wenigen Worten.</strong> „Priya wegen der Rechnung schreiben“ oder „Zugzeit prüfen“ reicht. Du entwirfst nicht die Nachricht, sondern markierst nur den Gedanken, damit er aufhört, sich im Kreis zu drehen.</li>
             <li><strong>Drücke die Eingabetaste und kehre zur Aufgabe zurück.</strong> Die Notiz verschwindet aus dem Eingabefeld und wartet in der Liste. Zwei Sekunden zum Erfassen sind weit günstiger, als dem Gedanken zehn Minuten zu folgen.</li>
-            <li><strong>Bei der Pause durchsehen.</strong> Wenn die Sitzung endet, sieh dir den Parkplatz an. Erledige alles, was unter zwei Minuten dauert, verschiebe echte Arbeit in die Aufgabenliste und lösche den Rest.</li>
-            <li><strong>Am Tagesende leeren.</strong> Ein Parkplatz ist ein Zwischenlager, keine zweite To-do-Liste. Wenn eine Notiz jede Durchsicht übersteht, gehört sie mit einer Schätzung versehen in die Aufgaben.</li>
+            <li><strong>Bei der Pause durchsehen.</strong> Wenn die Sitzung endet, sieh dir die Ablage an. Erledige alles, was unter zwei Minuten dauert, verschiebe echte Arbeit in die Aufgabenliste und lösche den Rest.</li>
+            <li><strong>Am Tagesende leeren.</strong> Eine Ablage ist ein Zwischenlager, keine zweite To-do-Liste. Wenn eine Notiz jede Durchsicht übersteht, gehört sie mit einer Schätzung versehen in die Aufgaben.</li>
           </ol>
-          <p>Der Parkplatz wird zusammen mit deinen Aufgaben lokal gespeichert. Eine Idee, die du mitten im Sprint erfasst, ist also auch nach einer Pause oder einem Neuladen noch da. Er ist bewusst schlicht: ein Eingabefeld, eine Liste, keine Tags, keine Erinnerungen und keine Benachrichtigungen. Jede Funktion, die du ignorieren kannst, kann dich nicht unterbrechen.</p>
+          <p>Die Ablage wird zusammen mit deinen Aufgaben lokal gespeichert. Eine Idee, die du mitten im Sprint erfasst, ist also auch nach einer Pause oder einem Neuladen noch da. Er ist bewusst schlicht: ein Eingabefeld, eine Liste, keine Tags, keine Erinnerungen und keine Benachrichtigungen. Jede Funktion, die du ignorieren kannst, kann dich nicht unterbrechen.</p>
           <h3>Warum braunes Rauschen als Fokusdecke wirkt</h3>
           <p>Warmes braunes Rauschen ist der tiefere, sanftere Verwandte des weißen Rauschens und hat mehr Energie in den tiefen Frequenzen. Viele Menschen empfinden es wie fernes Meeresrauschen oder gleichmäßigen Regen. Sein praktischer Nutzen liegt darin, dass es den Kontrast zwischen Stille und plötzlichen Geräuschen verringert: Ein vibrierendes Handy, eine klappernde Tastatur oder ein Gespräch in der Nähe treten vor einem gleichmäßigen, sanften Hintergrund weniger hervor. Dadurch lässt sich ein <strong>Lerntimer mit braunem Rauschen</strong> leichter in Großraumbüros, Cafés, WGs und belebten Lernräumen nutzen. Die Ebene „Sanfter Regen“ ergänzt feinere Struktur — einzelne Tropfen über einem weichen, bewegten Rauschen — für alle, denen reines Rauschen zu flach ist.</p>
           <p>VeloFocus synthetisiert jeden Klang live in deinem Browser mit der Web Audio API. Die Ebene für braunes Rauschen baut einen langen, wiederholten Puffer aus gefilterten Zufallssamples auf und formt ihn mit einem Tiefpassfilter; die Regenebene verbindet gefilterte Rauschbetten mit vereinzelten Tropfensalven; und die Abschlussglocke bildet eine Klangschale nach, mit einem sanften Grundton nahe 392 Hz, weichen Obertönen und einem langen ausklingenden Nachhall. Es werden keine MP3-Dateien geladen, kein Audio gestreamt und kein Mediaplayer eines Drittanbieters eingebettet. Das hält die Seite schnell, und die Klanglandschaft startet in dem Moment, in dem du einen Regler bewegst.</p>
@@ -610,7 +611,7 @@
             <span class="callout-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></span>
             <div>
               <h3>Ein 30-Sekunden-Flow-Ritual zum Ausprobieren</h3>
-              <p>Parke vor dem Drücken auf Start einen offenen Gedanken, wähle eine Aufgabe aus und stelle „Warmes braunes Rauschen“ auf etwa 35 Prozent sowie die Klangschale auf etwa 70 Prozent. Wenn mitten im Sprint ein Gedanke auftaucht, parke ihn, statt ihm zu folgen. Wenn die Schale erklingt, steh auf, schau vom Bildschirm weg und sieh dir erst dann den Parkplatz an.</p>
+              <p>Lege vor dem Drücken auf Start einen offenen Gedanken ab, wähle eine Aufgabe aus und stelle „Warmes braunes Rauschen“ auf etwa 35 Prozent sowie die Klangschale auf etwa 70 Prozent. Wenn mitten im Sprint ein Gedanke auftaucht, lege ihn ab, statt ihm zu folgen. Wenn die Schale erklingt, steh auf, schau vom Bildschirm weg und sieh dir erst dann die Ablage an.</p>
             </div>
           </aside>
         </section>
@@ -622,9 +623,9 @@
           <h3>Drei Tastenkürzel, die du dir merken solltest</h3>
           <div class="shortcut-grid">
             <div class="shortcut-card">
-              <div class="shortcut-keys"><kbd>Space</kbd></div>
+              <div class="shortcut-keys"><kbd>Leertaste</kbd></div>
               <h3>Starten oder pausieren</h3>
-              <p>Starte das aktuelle Intervall oder halte es an. Das Kürzel wird ignoriert, während du eine Aufgabe, einen geparkten Gedanken oder ein Einstellungsfeld tippst, damit es die Texteingabe nie unterbricht.</p>
+              <p>Starte das aktuelle Intervall oder halte es an. Das Kürzel wird ignoriert, während du eine Aufgabe, einen abgelegten Gedanken oder ein Einstellungsfeld tippst, damit es die Texteingabe nie unterbricht.</p>
             </div>
             <div class="shortcut-card">
               <div class="shortcut-keys"><kbd>R</kbd></div>
@@ -637,14 +638,14 @@
               <p>Schalte braunes Rauschen, Regen und die Abschlussglocke stumm oder wieder ein, ohne einen Regler zu bewegen. Deine gespeicherten Lautstärkewerte bleiben genau so, wie du sie eingestellt hast.</p>
             </div>
           </div>
-          <p>Die Leertaste ist das Kürzel, das du am häufigsten nutzt. Sie funktioniert überall auf der Seite außer in einem Textfeld. Im Flow-Zustand zählt die Stoppuhr weiter aufwärts und die Leertaste pausiert oder setzt sie fort; drücke R oder den Zurücksetzen-Button, wenn du die Sitzung erfassen möchtest. Deine aktive Aufgabe, benutzerdefinierten Dauern und dein Soundmix bleiben nach einem Neuladen erhalten. Für eine ablenkungsfreie Ansicht öffne mit der Erweitern-Schaltfläche auf der Timer-Karte den Zen-Modus: eine reduzierte Ansicht mit Countdown, Titel der aktiven Aufgabe und Stummschaltung. Drücke die Leertaste oder klicke auf den Countdown, um zu starten oder zu pausieren, und Esc zum Beenden. Solange ein Timer läuft, fordert VeloFocus eine Bildschirm-Wachhaltung an, sofern dein Browser dies unterstützt.</p>
+          <p>Die Leertaste ist das Kürzel, das du am häufigsten nutzt. Sie funktioniert überall auf der Seite außer in einem Textfeld. Im Flow-Zustand zählt die Stoppuhr weiter aufwärts und die Leertaste pausiert oder setzt sie fort; drücke R oder den Zurücksetzen-Button, wenn du die Sitzung erfassen möchtest. Deine aktive Aufgabe, benutzerdefinierten Dauern und dein Soundmix bleiben nach einem Neuladen erhalten. Für eine ablenkungsfreie Ansicht öffne mit der Erweitern-Schaltfläche auf der Timer-Karte den Zen-Modus: eine reduzierte Ansicht mit Countdown, Titel der aktiven Aufgabe und Stummschaltung. Drücke die Leertaste oder klicke auf den Countdown, um zu starten oder zu pausieren, und Esc zum Beenden. Solange ein Timer läuft, fordert VeloFocus einen Bildschirm-Wachmodus an, sofern dein Browser dies unterstützt.</p>
           <h3>Was auf deinem Gerät bleibt</h3>
           <p>VeloFocus verlangt kein Konto und sendet deinen Arbeitsbereich nicht an einen Server. Alles, was du erstellst, wird im lokalen Speicher deines Browsers unter dem Schlüssel <code>velofocus.state.v1</code> gespeichert; deine Anzeigeeinstellung nutzt einen eigenen Schlüssel, <code>velofocus.theme.v1</code>. Das umfasst:</p>
           <ul>
             <li><strong>Timer-Einrichtung:</strong> der gewählte Modus, benutzerdefinierte Fokus- und Pausenlängen, die Einstellung für automatische Pausen, das Tagesziel und jedes laufende Intervall, einschließlich der Zusatzzeit.</li>
             <li><strong>Aufgabenliste:</strong> Aufgabentitel, Sprint-Schätzungen, farbcodierte Kategorie-Tags, abgeschlossene Sprints, Zusatzminuten, Erledigt-Markierungen und die aktuell aktive Aufgabe.</li>
             <li><strong>Routinevorlagen:</strong> unbegrenzte gespeicherte Aufgabenlisten mit Titeln, Sprint-Schätzungen und Kategorien, bereit zum Laden mit einem Klick.</li>
-            <li><strong>Parkplatz:</strong> jeder aufkommende Gedanke, den du erfasst, getrennt von den Aufgaben gehalten, damit die schnelle Eingabe schnell bleibt.</li>
+            <li><strong>Ablage:</strong> jeder aufkommende Gedanke, den du erfasst, getrennt von den Aufgaben gehalten, damit die schnelle Eingabe schnell bleibt.</li>
             <li><strong>Soundmix:</strong> die Lautstärkewerte für Warmes braunes Rauschen, Sanfter Regen und Klangschale sowie deine Stummschaltungseinstellung.</li>
             <li><strong>Fokusverlauf:</strong> Minuten, abgeschlossene Sprints und Kategorie-Aufschlüsselungen pro Tag, die den Tageszielring, das 7-Tage-Diagramm, die Kategorie-Aufschlüsselungen und den CSV-Export speisen.</li>
             <li><strong>Darstellung:</strong> deine Wahl zwischen hellem und dunklem Design, angewendet auf jeder VeloFocus-Seite, bevor der Inhalt gezeichnet wird.</li>
@@ -677,9 +678,9 @@
             </article>
             <article class="guide-card">
               <div class="guide-card-top"><span class="guide-tag">Aufmerksamkeit &amp; Gewohnheiten</span><span class="guide-read">12 Min. Lesezeit</span></div>
-              <h3><a href="guides/how-to-stop-context-switching-distraction-parking-lot.html">Kontextwechsel mit einem Parkplatz für Ablenkungen beenden</a></h3>
+              <h3><a href="guides/how-to-stop-context-switching-distraction-parking-lot.html">Kontextwechsel mit einer Ablage für Ablenkungen beenden</a></h3>
               <p>Erfahre, was Aufmerksamkeitsreste kosten, unterscheide äußere von inneren Unterbrechungen und folge einem dreistufigen Erfassungsablauf, der dich im Homeoffice fokussiert hält.</p>
-              <a class="guide-card-link" href="guides/how-to-stop-context-switching-distraction-parking-lot.html" aria-label="Ratgeber lesen: Kontextwechsel mit einem Parkplatz für Ablenkungen beenden">Ratgeber lesen <span aria-hidden="true">→</span></a>
+              <a class="guide-card-link" href="guides/how-to-stop-context-switching-distraction-parking-lot.html" aria-label="Ratgeber lesen: Kontextwechsel mit einer Ablage für Ablenkungen beenden">Ratgeber lesen <span aria-hidden="true">→</span></a>
             </article>
           </div>
           <div class="featured-guides-foot">
@@ -697,11 +698,11 @@
             </article>
             <article class="faq-item">
               <h3>Wie unterscheidet sich VeloFocus von einem normalen Pomodoro-Timer?</h3>
-              <p>Ein normaler Pomodoro-Timer bietet nur einen festen Arbeits- und Pausenrhythmus. VeloFocus ergänzt vier Fokusrhythmen (25/5 Tempo-Sprint, 50/10 Deep Work, 15/5 Kurz-Reset und eine aufwärts laufende Flow-Zustand-Stoppuhr), einen Parkplatz für Ablenkungen für aufkommende Gedanken, synthetisiertes braunes Rauschen und Regen, eine Aufgabenliste mit Sprint-Verfolgung, Kategorie-Tags und Routinevorlagen mit einem Klick, eine Leiste mit geschätzter Endzeit, eine Zusatzzeit-Option, ein Zen-Overlay mit Bildschirm-Wachhaltung sowie lokale Auswertungen mit Tageszielring, 7-Tage-Diagramm und Kategorie-Aufschlüsselungen.</p>
+              <p>Ein normaler Pomodoro-Timer bietet nur einen festen Arbeits- und Pausenrhythmus. VeloFocus ergänzt vier Fokusrhythmen (25/5 Tempo-Sprint, 50/10 Deep Work, 15/5 Kurz-Reset und eine aufwärts laufende Flow-Zustand-Stoppuhr), eine Ablage für Ablenkungen für aufkommende Gedanken, synthetisiertes braunes Rauschen und Regen, eine Aufgabenliste mit Sprint-Verfolgung, Kategorie-Tags und Routinevorlagen mit einem Klick, eine Leiste mit geschätzter Endzeit, eine Zusatzzeit-Option, ein Zen-Overlay mit Bildschirm-Wachmodus sowie lokale Auswertungen mit Tageszielring, 7-Tage-Diagramm und Kategorie-Aufschlüsselungen.</p>
             </article>
             <article class="faq-item">
               <h3>Was ist der Flow-Zustand und wann sollte ich ihn nutzen?</h3>
-              <p>Der Flow-Zustand ist eine offene Stoppuhr, die aufwärts läuft, für Arbeit, die lange, ungestörte Konzentration braucht. Es gibt keinen erzwungenen Pausenalarm; ein Live-Abzeichen „Verdiente Pause“ zeigt eine Minute Pause für alle fünf Minuten Fokus an, und du entscheidest, wann du aufhörst und speicherst die Sitzung anschließend in deinem Tages-Fokustotal. Wähle ihn für Schreib-, Programmier-, Design- oder Lernphasen, in denen eine Glocke nach 25 Minuten deinen Schwung unterbrechen würde.</p>
+              <p>Der Flow-Zustand ist eine offene Stoppuhr, die aufwärts läuft, für Arbeit, die lange, ungestörte Konzentration braucht. Es gibt keinen erzwungenen Pausenalarm; Die Anzeige „Verdiente Pause“ zeigt für fünf Minuten Fokus eine Minute Pause an; du entscheidest, wann du aufhörst, und speicherst die Sitzung anschließend in deinem Tages-Fokustotal. Wähle ihn für Schreib-, Programmier-, Design- oder Lernphasen, in denen eine Glocke nach 25 Minuten deinen Schwung unterbrechen würde.</p>
             </article>
             <article class="faq-item">
               <h3>Kann ich diesen Online-Lerntimer ohne Kopfhörer oder Internetverbindung nutzen?</h3>
@@ -717,7 +718,7 @@
             </article>
             <article class="faq-item">
               <h3>Was passiert bei 00:00, und was ist der Zen-Modus?</h3>
-              <p>Wenn ein Countdown 00:00 erreicht, spielt VeloFocus die Abschlussglocke und bietet zwei Möglichkeiten: „Pause machen“ oder „Weiter im Flow (Zusatzzeit)“, um zusätzliche Minuten für die aktive Aufgabe weiter aufwärts zu zählen. Wenn du die Zusatzzeit beendest, werden diese Minuten der Aufgabe und dem Fokusverlauf gutgeschrieben. Die Option „Pausen automatisch starten“ greift nach dem Beenden der Zusatzzeit; nach einem normalen Countdown wartet die Pause auf deine Entscheidung. Die Schaltfläche zum Erweitern auf der Timer-Karte öffnet den Zen-Modus: eine reduzierte Ansicht mit Countdown, aktiver Aufgabe und Stummschaltung (Esc beendet sie). Solange ein Timer läuft, fordert VeloFocus außerdem eine Bildschirm-Wachhaltung an, wenn dein Browser dies unterstützt.</p>
+              <p>Wenn ein Countdown 00:00 erreicht, spielt VeloFocus die Abschlussglocke und bietet zwei Möglichkeiten: „Pause machen“ oder „Weiter im Flow (Zusatzzeit)“, um zusätzliche Minuten für die aktive Aufgabe weiter aufwärts zu zählen. Wenn du die Zusatzzeit beendest, werden diese Minuten der Aufgabe und dem Fokusverlauf gutgeschrieben. Die Option „Pausen automatisch starten“ greift nach dem Beenden der Zusatzzeit; nach einem normalen Countdown wartet die Pause auf deine Entscheidung. Die Schaltfläche zum Erweitern auf der Timer-Karte öffnet den Zen-Modus: eine reduzierte Ansicht mit Countdown, aktiver Aufgabe und Stummschaltung (Esc beendet sie). Solange ein Timer läuft, fordert VeloFocus außerdem einen Bildschirm-Wachmodus an, wenn dein Browser dies unterstützt.</p>
             </article>
           </div>
         </section>
@@ -933,7 +934,7 @@
       <button class="zen-time" id="zenTimeBtn" type="button" title="Timer starten oder pausieren" aria-label="Timer starten oder pausieren"><span id="zenTime">25:00</span></button>
       <p class="zen-task is-empty" id="zenTask">Keine Aufgabe ausgewählt</p>
     </div>
-    <p class="zen-hint"><kbd>Space</kbd> Start / Pause <span aria-hidden="true">·</span> <kbd>M</kbd> stumm <span aria-hidden="true">·</span> <kbd>Esc</kbd> beenden</p>
+    <p class="zen-hint"><kbd>Leertaste</kbd> Start / Pause <span aria-hidden="true">·</span> <kbd>M</kbd> stumm <span aria-hidden="true">·</span> <kbd>Esc</kbd> beenden</p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

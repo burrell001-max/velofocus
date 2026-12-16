@@ -20,6 +20,7 @@
   <meta name="description" content="VeloFocus 使用指南：启动 25/5、50/10、15/5 与心流时段，使用任务和分心停车场，切换 Zen 模式与屏幕唤醒，调节音景，导出 CSV/JSON 数据，并查看键盘快捷键。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta property="og:type" content="website">
@@ -177,7 +178,7 @@
         <li>选择<strong>极速冲刺（25/5）</strong>。这是默认模式。</li>
         <li>在任务队列中添加任务，然后点击任务把它设为当前任务。还没有任务也可以直接开始。</li>
         <li>按<strong>开始专注</strong>。工作 25 分钟，圆环会倒计时，标签页标题会显示剩余时间。</li>
-        <li>提示音响起后，休息 5 分钟，或选择<strong>继续心流（加班）</strong>越过 00:00 继续工作。完成四个冲刺后，享受更长的休息。</li>
+        <li>提示音响起后，休息 5 分钟，或选择<strong>继续心流（加时）</strong>越过 00:00 继续工作。完成四个冲刺后，享受更长的休息。</li>
       </ol>
       <p><strong>适合：</strong>面对任务感到抗拒时开始行动、清理小任务、短时间学习，以及保持一天中稳定的节奏。</p>
 
@@ -202,7 +203,7 @@
       <ol>
         <li>选择<strong>心流状态（正计时秒表）</strong>。计时器不再倒数，而是从 00:00 开始向上计时，没有强制的休息提醒。</li>
         <li>按<strong>开始专注</strong>，一直工作到自然的停顿点。</li>
-        <li>按重置／完成按钮（或 <strong>R</strong>），把已专注的时间保存到当前任务和每日历史中。<strong>可兑换休息</strong>徽章会显示每专注 5 分钟可兑换 1 分钟休息。</li>
+        <li>按重置／完成按钮（或 <strong>R</strong>），把已专注的时间保存到当前任务和每日历史中。<strong>已获休息时长</strong>会显示：每专注 5 分钟可兑换 1 分钟休息。</li>
       </ol>
       <p><strong>适合：</strong>写作、编程、设计和学习等需要长时间深度专注、比固定间隔更重要的时段。</p>
     </article>
@@ -227,7 +228,7 @@
     <div class="contact-grid">
       <section class="contact-card">
         <h2 id="soundscapes">4. 调节 Web Audio 音景</h2>
-        <p>VeloFocus 使用 Web Audio API 在浏览器中实时合成所有声音，不会下载音频文件，也不会从第三方流式传输内容。</p>
+        <p>VeloFocus 使用 Web Audio API 在浏览器中实时合成所有声音，不需要下载音频文件，也不会从第三方加载或串流任何音频。</p>
         <ol class="contact-list">
           <li><span><strong>选择声音层</strong>使用计时器附近的音频控件，开启温暖布朗噪音、柔和雨声或颂钵完成提示音。</span></li>
           <li><span><strong>设置音量</strong>拖动每个滑块，分别调整音量。布朗噪音或雨声从 30–40% 左右开始比较舒适；完成提示音要足够响亮，确保能听见。</span></li>
@@ -251,8 +252,8 @@
       <h2 id="keyboard-shortcuts">6. 键盘快捷键</h2>
       <p>让双手留在工作上。当焦点不在文本输入框或打开的对话窗口中时，这些快捷键可以使用：</p>
       <div class="shortcut-grid">
-        <div class="shortcut-card"><kbd>Space</kbd><p>开始或暂停计时器。在 Zen 模式中，空格键同样可以开始或暂停。</p></div>
-        <div class="shortcut-card"><kbd>R</kbd><p>重置计时器。在心流状态中会结束并保存本次时段；在加班期间会结束并保存加班时间。</p></div>
+        <div class="shortcut-card"><kbd>空格</kbd><p>开始或暂停计时器。在 Zen 模式中，空格键同样可以开始或暂停。</p></div>
+        <div class="shortcut-card"><kbd>R</kbd><p>重置计时器。在心流状态中会结束并保存本次时段；在加时期间会结束并保存加时时间。</p></div>
         <div class="shortcut-card"><kbd>M</kbd><p>静音或取消静音所有音景和完成提示音。</p></div>
         <div class="shortcut-card"><kbd>Esc</kbd><p>当 Zen 模式覆盖层打开时退出 Zen 模式。</p></div>
       </div>

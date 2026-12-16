@@ -21,6 +21,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="VeloFocus">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
   <meta name="application-name" content="VeloFocus">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -113,7 +114,7 @@
           "name": "¿En qué se diferencia VeloFocus de un temporizador Pomodoro estándar?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Un temporizador Pomodoro estándar ofrece un único ritmo fijo de trabajo y descanso. VeloFocus añade cuatro ritmos de concentración (Sprint de velocidad 25/5, Trabajo profundo 50/10, Reinicio rápido 15/5 y un temporizador Estado de flujo ascendente), un aparcamiento de distracciones para ideas sueltas, ruido marrón y lluvia sintetizados, una cola de tareas con seguimiento de sprints, etiquetas de categoría y plantillas de rutinas en un clic, una barra de hora de finalización estimada, opción de tiempo extra, una vista Zen con bloqueo de pantalla activa y analítica local con anillo de objetivo diario, gráfico de siete días y desglose por categorías."
+            "text": "Un temporizador Pomodoro estándar ofrece un único ritmo fijo de trabajo y descanso. VeloFocus añade cuatro ritmos de concentración (Sprint de velocidad 25/5, Trabajo profundo 50/10, Reinicio rápido 15/5 y un temporizador ascendente de Estado de flujo), un aparcamiento de distracciones para ideas sueltas, ruido marrón y lluvia sintetizados, una cola de tareas con seguimiento de sprints, etiquetas de categoría y plantillas de rutinas en un clic, una barra de hora de finalización estimada, opción de tiempo extra, una vista Zen con bloqueo de pantalla activa y analítica local con anillo de objetivo diario, gráfico de siete días y desglose por categorías."
           }
         },
         {
@@ -137,7 +138,7 @@
           "name": "¿Dónde se guardan mis tareas, notas e historial de concentración?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Todo lo que introduces se queda en tu dispositivo, en el localStorage del navegador. VeloFocus no envía tareas, notas, plantillas, ajustes de sonido ni historial de concentración a ningún servidor, y no hay ninguna cuenta que crear. Como los datos viven en un perfil del navegador, borrar los datos del sitio o cambiar de dispositivo no transferirá tu historial; usa Exportar copia de seguridad (.json) en Ajustes e Importar copia de seguridad (.json) en el otro navegador para mover tus tareas, plantillas, ajustes e historial."
+            "text": "Todo lo que introduces se queda en tu dispositivo, en el localStorage del navegador. VeloFocus no envía tareas, notas, plantillas, ajustes de sonido ni historial de concentración a ningún servidor, y no hay ninguna cuenta que crear. Como los datos se guardan en un único perfil del navegador, borrar los datos del sitio o cambiar de dispositivo no transferirá tu historial; usa Exportar copia de seguridad (.json) en Ajustes e Importar copia de seguridad (.json) en el otro navegador para mover tus tareas, plantillas, ajustes e historial."
           }
         },
         {
@@ -153,7 +154,7 @@
           "name": "¿Qué pasa cuando la cuenta atrás llega a 00:00 y qué es el modo Zen?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cuando la cuenta atrás llega a 00:00, VeloFocus reproduce la campana de finalización y ofrece dos opciones: Tomar descanso o Seguir en flujo (Tiempo extra) para seguir sumando minutos hacia la tarea activa. Al terminar el tiempo extra, esos minutos se añaden a la tarea y al historial. El inicio automático de descansos se aplica al terminar el tiempo extra; tras una cuenta atrás normal, el descanso espera tu decisión. El botón de expandir de la tarjeta del temporizador abre el modo Zen, una vista mínima con la cuenta atrás, la tarea activa y el botón de silencio (Esc sale), y VeloFocus solicita el bloqueo de pantalla activa mientras corre el temporizador si el navegador lo admite."
+            "text": "Cuando la cuenta atrás llega a 00:00, VeloFocus reproduce la campana de finalización y ofrece dos opciones: Hacer una pausa o Seguir en flujo (Tiempo extra) para seguir sumando minutos hacia la tarea activa. Al terminar el tiempo extra, esos minutos se añaden a la tarea y al historial. El inicio automático de descansos se aplica al terminar el tiempo extra; tras una cuenta atrás normal, el descanso espera tu decisión. El botón de expandir de la tarjeta del temporizador abre el modo Zen, una vista mínima con la cuenta atrás, la tarea activa y el botón de silencio (Esc sale), y VeloFocus solicita el bloqueo de pantalla activa mientras corre el temporizador si el navegador lo admite."
           }
         }
       ]
@@ -306,7 +307,7 @@
               <span class="now-label"><span class="now-pulse" aria-hidden="true"></span>Ahora</span>
               <span class="now-title is-empty" id="nowTask">Ninguna tarea seleccionada. Añade una en la Cola de tareas.</span>
             </div>
-            <p class="shortcut-line" id="shortcutLine"><kbd>Space</kbd> iniciar / pausar <span aria-hidden="true">·</span> <kbd>R</kbd> reiniciar <span aria-hidden="true">·</span> <kbd>M</kbd> silenciar</p>
+            <p class="shortcut-line" id="shortcutLine"><kbd>Espacio</kbd> iniciar / pausar <span aria-hidden="true">·</span> <kbd>R</kbd> reiniciar <span aria-hidden="true">·</span> <kbd>M</kbd> silenciar</p>
           </div>
         </article>
 
@@ -459,12 +460,12 @@
             </div>
             <div class="category-breakdown" id="categoryBreakdown" aria-label="Minutos de concentración por categoría">
               <div class="cat-period">
-                <div class="cat-head"><span class="cat-label">Hoy por categoría</span><span class="cat-total" id="catTodayTotal">0m</span></div>
+                <div class="cat-head"><span class="cat-label">Hoy por categoría</span><span class="cat-total" id="catTodayTotal">0 min</span></div>
                 <div class="cat-bar is-empty" id="catBarToday" role="img" aria-label="Sin concentración registrada hoy"></div>
                 <div class="cat-legend" id="catLegendToday"><span class="cat-empty">Aún no hay concentración registrada</span></div>
               </div>
               <div class="cat-period">
-                <div class="cat-head"><span class="cat-label">Últimos 7 días por categoría</span><span class="cat-total" id="catWeekTotal">0m</span></div>
+                <div class="cat-head"><span class="cat-label">Últimos 7 días por categoría</span><span class="cat-total" id="catWeekTotal">0 min</span></div>
                 <div class="cat-bar is-empty" id="catBarWeek" role="img" aria-label="Sin concentración registrada en los últimos siete días"></div>
                 <div class="cat-legend" id="catLegendWeek"><span class="cat-empty">Aún no hay concentración registrada</span></div>
               </div>
@@ -516,7 +517,7 @@
             <li><strong>Avanzar.</strong> Pulsa Iniciar o la barra espaciadora. El anillo cuenta atrás y el tiempo restante aparece en el título de la pestaña, así puedes mirar la barra de pestañas sin perder el hilo. Cuando llegue una idea suelta, déjala en el Aparcamiento de distracciones en lugar de perseguirla. El ruido marrón cálido o la lluvia suave pueden tapar el ruido de la habitación.</li>
             <li><strong>Pausar y registrar.</strong> El cuenco cantor suena al terminar el bloque. Toma el descanso corto, o el largo después de cuatro sprints completados. Tus minutos completados pasan al anillo de objetivo diario y al gráfico de siete días, y tú eliges el siguiente paso más pequeño.</li>
           </ul>
-          <p>La barra de Hora de finalización estimada, debajo de la Cola de tareas, convierte los sprints y descansos restantes en una hora real, para que sepas si el plan cabe en tu tarde. A las 00:00 suena la campana y eliges Tomar descanso o Seguir en flujo (Tiempo extra) para seguir sumando hacia la tarea activa; tras cada cuatro sprints de concentración llega un descanso largo, y las plantillas de rutinas recargan una lista de tareas recurrente en un clic. También puedes pasar a un temporizador de trabajo profundo 50/10 o a un temporizador de estado de flujo sin límite cuando el trabajo pida más recorrido; en Estado de flujo, un distintivo de Descanso ganado muestra un minuto de descanso por cada cinco de concentración. La meta nunca es obedecer un reloj por sí mismo, sino convertir el esfuerzo concentrado en el camino de menor resistencia.</p>
+          <p>La barra de Hora de finalización estimada, debajo de la Cola de tareas, convierte los sprints y descansos restantes en una hora real, para que sepas si el plan cabe en tu tarde. A las 00:00 suena la campana y eliges Hacer una pausa o Seguir en flujo (Tiempo extra) para seguir sumando hacia la tarea activa; tras cada cuatro sprints de concentración llega un descanso largo, y las plantillas de rutinas recargan una lista de tareas recurrente en un clic. También puedes pasar a un temporizador de trabajo profundo 50/10 o a un temporizador de estado de flujo sin límite cuando el trabajo pida más recorrido; en Estado de flujo, un distintivo de Descanso ganado muestra un minuto de descanso por cada cinco de concentración. La meta nunca es obedecer un reloj por sí mismo, sino convertir el esfuerzo concentrado en el camino de menor resistencia.</p>
         </section>
 
         <section class="editorial-section" id="choosing-interval" aria-labelledby="intervalsTitle">
@@ -562,7 +563,7 @@
                 </tr>
                 <tr>
                   <th scope="row">Finalización</th>
-                  <td>Campana de cuenco; luego Tomar descanso o Seguir en flujo (Tiempo extra)</td>
+                  <td>Campana de cuenco; luego Hacer una pausa o Seguir en flujo (Tiempo extra)</td>
                   <td>Campana de cuenco; luego una pausa de 10 minutos o tiempo extra</td>
                   <td>Campana al terminar; distintivo de Descanso ganado en vivo: 1 minuto por cada 5 de concentración</td>
                 </tr>
@@ -622,7 +623,7 @@
           <h3>Tres atajos que merece la pena memorizar</h3>
           <div class="shortcut-grid">
             <div class="shortcut-card">
-              <div class="shortcut-keys"><kbd>Space</kbd></div>
+              <div class="shortcut-keys"><kbd>Espacio</kbd></div>
               <h3>Iniciar o pausar</h3>
               <p>Empieza el intervalo actual o detenlo. El atajo se ignora mientras escribes una tarea, una idea aparcada o un campo de ajustes, así que nunca interrumpe la escritura.</p>
             </div>
@@ -697,7 +698,7 @@
             </article>
             <article class="faq-item">
               <h3>¿En qué se diferencia VeloFocus de un temporizador Pomodoro estándar?</h3>
-              <p>Un temporizador Pomodoro estándar ofrece un único ritmo fijo de trabajo y descanso. VeloFocus añade cuatro ritmos de concentración (Sprint de velocidad 25/5, Trabajo profundo 50/10, Reinicio rápido 15/5 y un temporizador Estado de flujo ascendente), un aparcamiento de distracciones para ideas sueltas, ruido marrón y lluvia sintetizados, una cola de tareas con seguimiento de sprints, etiquetas de categoría y plantillas de rutinas en un clic, una barra de hora de finalización estimada, opción de tiempo extra, una vista Zen con bloqueo de pantalla activa y analítica local con anillo de objetivo diario, gráfico de siete días y desglose por categorías.</p>
+              <p>Un temporizador Pomodoro estándar ofrece un único ritmo fijo de trabajo y descanso. VeloFocus añade cuatro ritmos de concentración (Sprint de velocidad 25/5, Trabajo profundo 50/10, Reinicio rápido 15/5 y un temporizador ascendente de Estado de flujo), un aparcamiento de distracciones para ideas sueltas, ruido marrón y lluvia sintetizados, una cola de tareas con seguimiento de sprints, etiquetas de categoría y plantillas de rutinas en un clic, una barra de hora de finalización estimada, opción de tiempo extra, una vista Zen con bloqueo de pantalla activa y analítica local con anillo de objetivo diario, gráfico de siete días y desglose por categorías.</p>
             </article>
             <article class="faq-item">
               <h3>¿Qué es el modo Estado de flujo y cuándo debo usarlo?</h3>
@@ -709,7 +710,7 @@
             </article>
             <article class="faq-item">
               <h3>¿Dónde se guardan mis tareas, notas e historial de concentración?</h3>
-              <p>Todo lo que introduces se queda en tu dispositivo, en el localStorage del navegador. VeloFocus no envía tareas, notas, plantillas, ajustes de sonido ni historial de concentración a ningún servidor, y no hay ninguna cuenta que crear. Como los datos viven en un perfil del navegador, borrar los datos del sitio o cambiar de dispositivo no transferirá tu historial; usa Exportar copia de seguridad (.json) en Ajustes e Importar copia de seguridad (.json) en el otro navegador para mover tus tareas, plantillas, ajustes e historial.</p>
+              <p>Todo lo que introduces se queda en tu dispositivo, en el localStorage del navegador. VeloFocus no envía tareas, notas, plantillas, ajustes de sonido ni historial de concentración a ningún servidor, y no hay ninguna cuenta que crear. Como los datos se guardan en un único perfil del navegador, borrar los datos del sitio o cambiar de dispositivo no transferirá tu historial; usa Exportar copia de seguridad (.json) en Ajustes e Importar copia de seguridad (.json) en el otro navegador para mover tus tareas, plantillas, ajustes e historial.</p>
             </article>
             <article class="faq-item">
               <h3>¿Qué pasa si cierro la pestaña del navegador durante una sesión de concentración?</h3>
@@ -717,7 +718,7 @@
             </article>
             <article class="faq-item">
               <h3>¿Qué pasa cuando la cuenta atrás llega a 00:00 y qué es el modo Zen?</h3>
-              <p>Cuando la cuenta atrás llega a 00:00, VeloFocus reproduce la campana de finalización y ofrece dos opciones: Tomar descanso o Seguir en flujo (Tiempo extra) para seguir sumando minutos hacia la tarea activa. Al terminar el tiempo extra, esos minutos se añaden a la tarea y al historial. El inicio automático de descansos se aplica al terminar el tiempo extra; tras una cuenta atrás normal, el descanso espera tu decisión. El botón de expandir de la tarjeta del temporizador abre el modo Zen, una vista mínima con la cuenta atrás, la tarea activa y el botón de silencio (Esc sale), y VeloFocus solicita el bloqueo de pantalla activa mientras corre el temporizador si el navegador lo admite.</p>
+              <p>Cuando la cuenta atrás llega a 00:00, VeloFocus reproduce la campana de finalización y ofrece dos opciones: Hacer una pausa o Seguir en flujo (Tiempo extra) para seguir sumando minutos hacia la tarea activa. Al terminar el tiempo extra, esos minutos se añaden a la tarea y al historial. El inicio automático de descansos se aplica al terminar el tiempo extra; tras una cuenta atrás normal, el descanso espera tu decisión. El botón de expandir de la tarjeta del temporizador abre el modo Zen, una vista mínima con la cuenta atrás, la tarea activa y el botón de silencio (Esc sale), y VeloFocus solicita el bloqueo de pantalla activa mientras corre el temporizador si el navegador lo admite.</p>
             </article>
           </div>
         </section>
@@ -933,7 +934,7 @@
       <button class="zen-time" id="zenTimeBtn" type="button" title="Iniciar o pausar el temporizador" aria-label="Iniciar o pausar temporizador"><span id="zenTime">25:00</span></button>
       <p class="zen-task is-empty" id="zenTask">Ninguna tarea seleccionada</p>
     </div>
-    <p class="zen-hint"><kbd>Space</kbd> iniciar / pausar <span aria-hidden="true">·</span> <kbd>M</kbd> silenciar <span aria-hidden="true">·</span> <kbd>Esc</kbd> salir</p>
+    <p class="zen-hint"><kbd>Espacio</kbd> iniciar / pausar <span aria-hidden="true">·</span> <kbd>M</kbd> silenciar <span aria-hidden="true">·</span> <kbd>Esc</kbd> salir</p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

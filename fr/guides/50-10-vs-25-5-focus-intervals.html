@@ -21,6 +21,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Équipe éditoriale VeloFocus">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../../manifest.json">
   <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   <link rel="apple-touch-icon" href="../../favicon.svg">
@@ -112,7 +113,7 @@
           "name": "Qu’est-ce que le Flowtime et en quoi diffère-t-il d’un minuteur Pomodoro ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le Flowtime est une approche en compteur croissant. Au lieu de fixer une durée de concentration, vous lancez un chronomètre, travaillez jusqu’à un point d’arrêt naturel ou un point de contrôle prévu, puis prenez une pause d’environ cinq à dix minutes pour trente à cinquante minutes travaillées. Le mode Flow State de VeloFocus enregistre les minutes écoulées quand vous appuyez sur R ou sur la commande de fin, afin que votre temps de concentration réel soit noté sans alarme surprise."
+            "text": "Le Flowtime est une approche en compteur croissant. Au lieu de fixer une durée de concentration, vous lancez un chronomètre, travaillez jusqu’à un point d’arrêt naturel ou un point de contrôle prévu, puis prenez une pause d’environ cinq à dix minutes pour trente à cinquante minutes travaillées. Le mode État de flow de VeloFocus enregistre les minutes écoulées quand vous appuyez sur R ou sur la commande de fin, afin que votre temps de concentration réel soit noté sans alarme surprise."
           }
         },
         {
@@ -136,7 +137,7 @@
           "name": "Dois-je suivre un cycle de quatre sprints avant de prendre une pause longue ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Le cycle de quatre sprints est une valeur par défaut fiable, pas une loi. VeloFocus propose automatiquement une pause longue après quatre sprints de concentration terminés, ce qui convient à la plupart des gens. Si vous vous sentez frais après deux blocs de 50 minutes, vous pouvez vous arrêter plus tôt ; si vous êtes en Flow State, il n’y a pas de cycle forcé et vous décidez quand terminer la séance."
+            "text": "Le cycle de quatre sprints est une valeur par défaut fiable, pas une loi. VeloFocus propose automatiquement une pause longue après quatre sprints de concentration terminés, ce qui convient à la plupart des gens. Si vous vous sentez frais après deux blocs de 50 minutes, vous pouvez vous arrêter plus tôt ; si vous êtes en État de flow, il n’y a pas de cycle forcé et vous décidez quand terminer la séance."
           }
         }
       ]
@@ -298,9 +299,9 @@
       </section>
 
       <section aria-labelledby="flowtime">
-        <h2 id="flowtime">Flowtime et le mode Flow State de VeloFocus : quand le compteur croissant bat le compte à rebours</h2>
+        <h2 id="flowtime">Flowtime et le mode État de flow de VeloFocus : quand le compteur croissant bat le compte à rebours</h2>
         <p>Le Flowtime inverse la structure habituelle. Au lieu de choisir à l’avance une durée fixe, vous lancez un chronomètre et travaillez jusqu’à un point d’arrêt naturel ou un point de contrôle prévu. La pause qui suit est généralement proportionnée à la séance : environ cinq à dix minutes de repos pour trente à cinquante minutes de travail concentré. L’attrait est évident pour les écrivains, designers, chercheurs et programmeurs dont le meilleur travail n’arrive pas selon un horaire bien réglé. Un compte à rebours peut couper une bonne série, tandis qu’un compteur croissant vous laisse rester quand les idées coulent.</p>
-        <p>VeloFocus propose un mode dédié <strong>Flow State (chronomètre croissant)</strong> pour cette façon de travailler. Appuyez sur Démarrer : le minuteur compte vers le haut et affiche le temps écoulé dans l’anneau et dans le titre de l’onglet. Aucune sonnerie de pause forcée. Appuyez sur <kbd>Espace</kbd> pour mettre en pause ou reprendre si vous avez besoin de respirer, puis sur <kbd>R</kbd> ou sur la commande de fin quand vous êtes prêt à arrêter. VeloFocus arrondit le temps écoulé à la minute inférieure et ajoute la séance au total de concentration du jour ainsi qu’à la tâche active. Une séance de moins d’une minute n’est pas enregistrée, et la fin déclenche le son de fin sans lancer de pause.</p>
+        <p>VeloFocus propose un mode dédié <strong>État de flow (chronomètre croissant)</strong> pour cette façon de travailler. Appuyez sur Démarrer : le minuteur compte vers le haut et affiche le temps écoulé dans l’anneau et dans le titre de l’onglet. Aucune sonnerie de pause forcée. Appuyez sur <kbd>Espace</kbd> pour mettre en pause ou reprendre si vous avez besoin de respirer, puis sur <kbd>R</kbd> ou sur la commande de fin quand vous êtes prêt à arrêter. VeloFocus arrondit le temps écoulé à la minute inférieure et ajoute la séance au total de concentration du jour ainsi qu’à la tâche active. Une séance de moins d’une minute n’est pas enregistrée, et la fin déclenche le son de fin sans lancer de pause.</p>
         <h3>Se prémunir contre la cécité temporelle</h3>
         <p>Le Flowtime a une faiblesse connue : le travail ouvert peut s’étirer au-delà du bon jugement. Fixez un point de contrôle souple avant de commencer, par exemple « arrêt à 11 h 30 » ou « point d’étape après quatre-vingt-dix minutes ». Quand il arrive, posez deux questions : le travail s’améliore-t-il encore, ou suis-je simplement occupé ? S’il s’améliore et que votre corps va bien, continuez ou faites une courte pause. Si vous relisez le même paragraphe pour la troisième fois, terminez et enregistrez la séance, puis prenez une vraie pause. Le but est un rythme que vous pouvez répéter, pas un marathon héroïque suivi d’un après-midi dans le brouillard.</p>
       </section>
@@ -323,7 +324,7 @@
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Quick Reset</th>
+                <th scope="row">Réinitialisation express</th>
                 <td data-label="Concentration / pause courte">15 / 5 min</td>
                 <td data-label="Pause longue">15 min après 4 sprints</td>
                 <td data-label="Idéal pour">Jours de faible énergie, boîte de réception et administratif, échauffement de lecture, redémarrage après une pause</td>
@@ -331,7 +332,7 @@
                 <td data-label="À surveiller">Trop court pour le travail complexe qui demande un long échauffement</td>
               </tr>
               <tr>
-                <th scope="row">Velocity Sprint (Pomodoro)</th>
+                <th scope="row">Sprint de vitesse (Pomodoro)</th>
                 <td data-label="Concentration / pause courte">25 / 5 min</td>
                 <td data-label="Pause longue">20 min après 4 sprints</td>
                 <td data-label="Idéal pour">Procrastination, exercices de révision, petites tâches, rythme de travail régulier</td>
@@ -347,7 +348,7 @@
                 <td data-label="À surveiller">Fatigue si les pauses sont sautées ou les blocs empilés</td>
               </tr>
               <tr>
-                <th scope="row">Flow State (Flowtime)</th>
+                <th scope="row">État de flow (Flowtime)</th>
                 <td data-label="Concentration / pause courte">Compteur croissant ; aucune pause forcée</td>
                 <td data-label="Pause longue">Aucune ; vous choisissez quand vous reposer</td>
                 <td data-label="Idéal pour">Écriture ouverte, recherche, travail créatif, longues séances d’étude</td>
@@ -357,7 +358,7 @@
             </tbody>
           </table>
         </div>
-        <p>Remarquez que ce tableau n’est pas une échelle du débutant à l’expert. Un ingénieur senior peut utiliser Quick Reset pour ses notes de frais, Travail profond pour l’architecture et Flow State pour une migration délicate. Le bon intervalle change avec la tâche, pas avec votre ancienneté.</p>
+        <p>Remarquez que ce tableau n’est pas une échelle du débutant à l’expert. Un ingénieur senior peut utiliser Réinitialisation express pour ses notes de frais, Travail profond pour l’architecture et État de flow pour une migration délicate. Le bon intervalle change avec la tâche, pas avec votre ancienneté.</p>
       </section>
 
       <aside class="ad-slot" aria-label="Publicité">
@@ -422,11 +423,11 @@
         <h2 id="choose-interval">Comment choisir votre intervalle en trente secondes</h2>
         <p>Quand vous vous asseyez pour travailler, posez trois questions dans l’ordre :</p>
         <ol>
-          <li><strong>La tâche est-elle difficile ou facile à démarrer ?</strong> Si vous l’évitez ou s’il s’agit d’une petite corvée, choisissez Quick Reset ou Velocity Sprint. L’engagement court vous met en mouvement.</li>
+          <li><strong>La tâche est-elle difficile ou facile à démarrer ?</strong> Si vous l’évitez ou s’il s’agit d’une petite corvée, choisissez Réinitialisation express ou Sprint de vitesse. L’engagement court vous met en mouvement.</li>
           <li><strong>Demande-t-elle un long échauffement ?</strong> S’il faut construire un modèle mental, rédiger un texte continu ou déboguer un système, choisissez Travail profond ou un intervalle personnalisé de 60 à 90 minutes.</li>
-          <li><strong>Les pauses forcées vous font-elles dérailler ?</strong> Si une sonnerie au mauvais moment coûte plus qu’elle ne rapporte, choisissez Flow State et fixez un point de contrôle souple avant de commencer.</li>
+          <li><strong>Les pauses forcées vous font-elles dérailler ?</strong> Si une sonnerie au mauvais moment coûte plus qu’elle ne rapporte, choisissez État de flow et fixez un point de contrôle souple avant de commencer.</li>
         </ol>
-        <p>Si vous hésitez encore, utilisez Velocity Sprint par défaut pendant une semaine et consultez votre graphique sur sept jours dans VeloFocus. Repérez les moments où votre concentration était la plus forte et demandez-vous quel type de travail vous faisiez. Déplacez ensuite ce type de travail vers Travail profond ou Flow State et gardez le Pomodoro classique pour le reste. C’est le sens pratique de la « meilleure durée d’intervalle » : pas un nombre magique, mais un petit ensemble de blocs testés qui correspondent à votre journée. Vous pouvez changer de mode à tout moment dans le minuteur VeloFocus, et votre cycle de pauses longues repart proprement quand vous changez.</p>
+        <p>Si vous hésitez encore, utilisez Sprint de vitesse par défaut pendant une semaine et consultez votre graphique sur sept jours dans VeloFocus. Repérez les moments où votre concentration était la plus forte et demandez-vous quel type de travail vous faisiez. Déplacez ensuite ce type de travail vers Travail profond ou État de flow et gardez le Pomodoro classique pour le reste. C’est le sens pratique de la « meilleure durée d’intervalle » : pas un nombre magique, mais un petit ensemble de blocs testés qui correspondent à votre journée. Vous pouvez changer de mode à tout moment dans le minuteur VeloFocus, et votre cycle de pauses longues repart proprement quand vous changez.</p>
         <div class="callout" aria-label="Astuce de réglage hebdomadaire">
           <span class="callout-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 19V5M4 19h16M8 15l3.2-4 3 2.4L19 8"/></svg></span>
           <div>
@@ -445,7 +446,7 @@
           </article>
           <article class="faq-item">
             <h3>Qu’est-ce que le Flowtime et en quoi diffère-t-il d’un minuteur Pomodoro ?</h3>
-            <p>Le Flowtime est une approche en compteur croissant. Au lieu de fixer une durée de concentration, vous lancez un chronomètre, travaillez jusqu’à un point d’arrêt naturel ou un point de contrôle prévu, puis prenez une pause d’environ cinq à dix minutes pour trente à cinquante minutes travaillées. Le mode Flow State de VeloFocus enregistre les minutes écoulées quand vous appuyez sur R ou sur la commande de fin, afin que votre temps de concentration réel soit noté sans alarme surprise.</p>
+            <p>Le Flowtime est une approche en compteur croissant. Au lieu de fixer une durée de concentration, vous lancez un chronomètre, travaillez jusqu’à un point d’arrêt naturel ou un point de contrôle prévu, puis prenez une pause d’environ cinq à dix minutes pour trente à cinquante minutes travaillées. Le mode État de flow de VeloFocus enregistre les minutes écoulées quand vous appuyez sur R ou sur la commande de fin, afin que votre temps de concentration réel soit noté sans alarme surprise.</p>
           </article>
           <article class="faq-item">
             <h3>Combien de temps doit durer une séance de time blocking en travail profond ?</h3>
@@ -457,7 +458,7 @@
           </article>
           <article class="faq-item">
             <h3>Dois-je suivre un cycle de quatre sprints avant de prendre une pause longue ?</h3>
-            <p>Le cycle de quatre sprints est une valeur par défaut fiable, pas une loi. VeloFocus propose automatiquement une pause longue après quatre sprints de concentration terminés, ce qui convient à la plupart des gens. Si vous vous sentez frais après deux blocs de 50 minutes, vous pouvez vous arrêter plus tôt ; si vous êtes en Flow State, il n’y a pas de cycle forcé et vous décidez quand terminer la séance.</p>
+            <p>Le cycle de quatre sprints est une valeur par défaut fiable, pas une loi. VeloFocus propose automatiquement une pause longue après quatre sprints de concentration terminés, ce qui convient à la plupart des gens. Si vous vous sentez frais après deux blocs de 50 minutes, vous pouvez vous arrêter plus tôt ; si vous êtes en État de flow, il n’y a pas de cycle forcé et vous décidez quand terminer la séance.</p>
           </article>
         </div>
       </section>
@@ -467,7 +468,7 @@
         <ul>
           <li><a href="brown-noise-vs-pink-noise-for-focus.html">Bruit brun, bruit rose ou bruit blanc : lequel choisir pour travailler et étudier</a> — choisissez un fond sonore qui soutient l’intervalle retenu.</li>
           <li><a href="how-to-stop-context-switching-distraction-parking-lot.html">Comment arrêter de changer de tâche grâce au parking à distractions</a> — une méthode en trois étapes pour garder votre bloc intact.</li>
-          <li><a href="../index.html#timer">Ouvrir le minuteur de concentration VeloFocus</a> — passez de Velocity Sprint à Travail profond, Quick Reset, Flow State et aux intervalles personnalisés.</li>
+          <li><a href="../index.html#timer">Ouvrir le minuteur de concentration VeloFocus</a> — passez de Sprint de vitesse à Travail profond, Réinitialisation express, État de flow et aux intervalles personnalisés.</li>
         </ul>
         <p class="article-footnote">Ce guide est un contenu éducatif général de l’équipe éditoriale VeloFocus, et non un avis médical ou psychologique. Choisissez vos intervalles progressivement et adaptez-les à votre santé, votre charge de travail et votre énergie. Découvrez notre <a href="../about.html">démarche éditoriale</a> ou <a href="../contact.html">envoyez-nous une correction</a>.</p>
       </section>
@@ -476,7 +477,7 @@
     <div class="page-cta">
       <div>
         <h2>Trouvez votre intervalle, puis lancez le chrono</h2>
-        <p>Ouvrez VeloFocus et essayez l’horaire qui convient aujourd’hui : une remise à zéro rapide 15/5, un sprint classique 25/5, un bloc profond 50/10 ou une séance Flow State en compteur croissant.</p>
+        <p>Ouvrez VeloFocus et essayez l’horaire qui convient aujourd’hui : une remise à zéro rapide 15/5, un sprint classique 25/5, un bloc profond 50/10 ou une séance État de flow en compteur croissant.</p>
       </div>
       <a class="btn btn-primary" href="../index.html#timer">Ouvrir le minuteur VeloFocus</a>
     </div>

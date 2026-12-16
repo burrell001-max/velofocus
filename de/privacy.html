@@ -20,6 +20,7 @@
 <meta name="description" content="Lesen Sie die VeloFocus-Datenschutzerklärung: Was im localStorage des Browsers bleibt, wie Cookies und Google AdSense funktionieren können und welche Rechte Sie nach DSGVO und CCPA haben.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta property="og:type" content="website">
@@ -138,7 +139,7 @@
     <article class="page-card prose">
       <div class="note-box">
         <strong>Die Kurzfassung</strong>
-        VeloFocus speichert Ihre Aufgaben, geparkten Gedanken, Timer-Einstellungen und Ihren Fokusverlauf in Ihrem Browser, nicht auf unseren Servern. Die App selbst setzt keine Tracking-Cookies und hat keine Benutzerkonten. Hosting- und Werbepartner, darunter Google AdSense, können Cookies oder ähnliche Technologien wie in dieser Erklärung beschrieben verwenden. Sie können personalisierter Werbung über die Google-Anzeigeneinstellungen widersprechen und Cookies in Ihrem Browser verwalten.
+        VeloFocus speichert Ihre Aufgaben, abgelegten Gedanken, Timer-Einstellungen und Ihren Fokusverlauf in Ihrem Browser, nicht auf unseren Servern. Die App selbst setzt keine Tracking-Cookies und hat keine Benutzerkonten. Hosting- und Werbepartner, darunter Google AdSense, können Cookies oder ähnliche Technologien wie in dieser Erklärung beschrieben verwenden. Sie können personalisierter Werbung über die Google-Anzeigeneinstellungen widersprechen und Cookies in Ihrem Browser verwalten.
       </div>
 
       <h2>1. Überblick und Geltungsbereich</h2>
@@ -146,12 +147,12 @@
       <p>Mit der Nutzung der Website erkennen Sie die hier beschriebenen Praktiken an. Wenn Sie mit dieser Erklärung nicht einverstanden sind, nutzen Sie die Website bitte nicht.</p>
 
       <h2>2. Informationen, die Sie in VeloFocus erstellen (localStorage)</h2>
-      <p>VeloFocus ist eine <strong>local-first</strong> Browser-Anwendung. Timer, Aufgabenliste, Gedanken-Parkplatz, der Soundmixer mit Web Audio API und die Fortschrittsstatistiken laufen vollständig in Ihrem Browser. Damit Ihr Arbeitsbereich beim Zurückkehren oder Neuladen der Seite verfügbar bleibt, speichert die App die folgenden Informationen im <strong>localStorage</strong> Ihres Browsers:</p>
+      <p>VeloFocus ist eine <strong>lokal arbeitende</strong> Browser-Anwendung. Timer, Aufgabenliste, Gedankenablage, der Soundmixer mit Web Audio API und die Fortschrittsstatistiken laufen vollständig in Ihrem Browser. Damit Ihr Arbeitsbereich beim Zurückkehren oder Neuladen der Seite verfügbar bleibt, speichert die App die folgenden Informationen im <strong>localStorage</strong> Ihres Browsers:</p>
       <ul>
         <li><strong>Timer- und Einstellungsdaten</strong> unter dem Schlüssel <code>velofocus.state.v1</code>: gewählter Modus, eigene Fokus- und Pausendauern, Einstellung für automatische Pausen, tägliches Fokusziel, aktueller Intervallstatus, Position im Zyklus und Lautstärkepegel.</li>
         <li><strong>Aufgabenlistendaten</strong> unter demselben Schlüssel: Aufgabentitel, Sprint-Schätzungen, Kategorie-Markierungen, abgeschlossene Sprints, Overtime-Minuten, Erledigt-Markierungen und die von Ihnen gewählte aktive Aufgabe.</li>
         <li><strong>Routinen-Vorlagen</strong> unter demselben Schlüssel: Vorlagennamen sowie die gespeicherten Aufgabentitel, Sprint-Schätzungen und Kategorien.</li>
-        <li><strong>Notizen im Gedanken-Parkplatz</strong> unter demselben Schlüssel: die kurzen Gedanken, die Sie während einer Fokussitzung festhalten.</li>
+        <li><strong>Notizen im Gedankenablage</strong> unter demselben Schlüssel: die kurzen Gedanken, die Sie während einer Fokussitzung festhalten.</li>
         <li><strong>Fokusverlauf</strong> unter demselben Schlüssel: gesamte Fokusminuten, abgeschlossene Sprints und Fokusminuten nach Kategorie pro Kalendertag, die für Zielring, Wochenchart, Kategorie-Aufschlüsselungen, CSV-Export und JSON-Backup verwendet werden.</li>
         <li><strong>Design-Einstellung</strong> unter dem Schlüssel <code>velofocus.theme.v1</code>: ob Sie den hellen oder dunklen Modus gewählt haben. Diese Einstellung gilt auf allen VeloFocus-Seiten im selben Browser.</li>
       </ul>
@@ -163,7 +164,7 @@
       <p>Weitere Informationen finden Sie in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub-Datenschutzerklärung</a>.</p>
 
       <h2>4. Cookies und ähnliche Technologien</h2>
-      <p>Ein Cookie ist eine kleine Datei, die eine Website auf Ihrem Gerät ablegt. Local Storage ist eine ähnliche Browser-Technologie, die Daten auf Ihrem Gerät speichert, aber im Gegensatz zu einem Cookie nicht automatisch mit jeder Anfrage an einen Webserver gesendet wird. VeloFocus nutzt localStorage für die in Abschnitt 2 beschriebenen Funktionen und setzt <strong>keine</strong> eigenen Tracking-Cookies von Erstanbietern, Werbepixel oder seitenübergreifenden Analyse-Skripte.</p>
+      <p>Ein Cookie ist eine kleine Datei, die eine Website auf Ihrem Gerät ablegt. Local Storage ist eine ähnliche Browser-Technologie, die Daten auf Ihrem Gerät speichert, aber im Gegensatz zu einem Cookie nicht automatisch mit jeder Anfrage an einen Webserver gesendet wird. VeloFocus nutzt localStorage für die in Abschnitt 2 beschriebenen Funktionen und setzt <strong>keine</strong> eigenen Tracking-Cookies von Erstanbietern, keine Werbepixel und keine seitenübergreifenden Analyse-Skripte.</p>
       <p>Drittanbieter, die am Hosting, an der Werbung oder an der Einwilligungsverwaltung beteiligt sind, können Cookies, Web-Beacons, IP-Adressen oder Gerätekennungen verwenden, wenn Sie die Website besuchen. Diese Technologien werden vom jeweiligen Dritten kontrolliert und unten beschrieben.</p>
 
       <h2>5. Google AdSense, Drittanbieter und das DoubleClick-DART-Cookie</h2>

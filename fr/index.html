@@ -21,6 +21,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="VeloFocus">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
   <meta name="application-name" content="VeloFocus">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -83,7 +84,7 @@
         "availability": "https://schema.org/InStock"
       },
       "featureList": [
-        "Mode Sprint Vélocité (25/5), Travail profond (50/10), Reset express (15/5) et État de flow (chronomètre cumulatif)",
+        "Mode Sprint de vitesse (25/5), Travail profond (50/10), Réinitialisation express (15/5) et État de flow (chronomètre cumulatif)",
         "Durées personnalisées de concentration, de pause courte et de pause longue, démarrage automatique des pauses après une prolongation, barre d’heure de fin estimée et objectif quotidien",
         "Compte à rebours en direct dans le titre de l’onglet, notifications web et raccourcis clavier Espace, R et M",
         "Paysages sonores avec l’API Web Audio : bruit brun chaud, pluie douce et carillon de bol chantant, avec réglage de volume individuel",
@@ -113,7 +114,7 @@
           "name": "En quoi VeloFocus diffère-t-il d’un minuteur Pomodoro classique ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Un minuteur Pomodoro classique propose un rythme travail-pause unique et fixe. VeloFocus ajoute quatre rythmes de concentration (Sprint Vélocité 25/5, Travail profond 50/10, Reset express 15/5 et un minuteur État de flow cumulatif), un parking à distractions pour les pensées parasites, du bruit brun et de la pluie douce synthétisés, une file de tâches avec suivi des sprints, des étiquettes de catégorie et des modèles de routine en un clic, une barre d’heure de fin estimée, une option de prolongation, une vue Zen avec verrouillage de l’écran, et des analyses locales avec anneau d’objectif quotidien, graphique sur sept jours et répartition par catégorie."
+            "text": "Un minuteur Pomodoro classique propose un rythme travail-pause unique et fixe. VeloFocus ajoute quatre rythmes de concentration (Sprint de vitesse 25/5, Travail profond 50/10, Réinitialisation express 15/5 et un minuteur en mode État de flow cumulatif), un parking à distractions pour les pensées parasites, du bruit brun et de la pluie douce synthétisés, une file de tâches avec suivi des sprints, des étiquettes de catégorie et des modèles de routine en un clic, une barre d’heure de fin estimée, une option de prolongation, une vue Zen avec verrouillage de l’écran, et des analyses locales avec anneau d’objectif quotidien, graphique sur sept jours et répartition par catégorie."
           }
         },
         {
@@ -137,7 +138,7 @@
           "name": "Où sont stockées mes tâches, mes notes et mon historique de concentration ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Tout ce que vous saisissez reste sur votre appareil dans le localStorage de votre navigateur. VeloFocus n’envoie ni tâches, ni notes, ni modèles, ni réglages audio, ni historique à un serveur, et aucun compte n’est nécessaire. Comme les données vivent dans un seul profil de navigateur, effacer les données du site ou changer d’appareil ne transfère pas votre historique : utilisez Exporter la sauvegarde (.json) dans Réglages puis Importer la sauvegarde (.json) sur l’autre navigateur pour déplacer vous-même tâches, modèles, réglages et historique."
+            "text": "Tout ce que vous saisissez reste sur votre appareil dans le localStorage de votre navigateur. VeloFocus n’envoie ni tâches, ni notes, ni modèles, ni réglages audio, ni historique à un serveur, et aucun compte n’est nécessaire. Comme les données sont enregistrées dans un seul profil de navigateur, effacer les données du site ou changer d’appareil ne transfère pas votre historique : utilisez Exporter la sauvegarde (.json) dans Réglages puis Importer la sauvegarde (.json) sur l’autre navigateur pour déplacer vous-même tâches, modèles, réglages et historique."
           }
         },
         {
@@ -232,9 +233,9 @@
 
       <div class="mode-row">
         <div class="mode-pills" role="group" aria-label="Modes du minuteur">
-          <button class="mode-pill is-active" type="button" data-mode="sprint" aria-pressed="true">Sprint Vélocité <span class="pill-sub">(25/5)</span></button>
+          <button class="mode-pill is-active" type="button" data-mode="sprint" aria-pressed="true">Sprint de vitesse <span class="pill-sub">(25/5)</span></button>
           <button class="mode-pill" type="button" data-mode="deep" aria-pressed="false">Travail profond <span class="pill-sub">(50/10)</span></button>
-          <button class="mode-pill" type="button" data-mode="quick" aria-pressed="false">Reset express <span class="pill-sub">(15/5)</span></button>
+          <button class="mode-pill" type="button" data-mode="quick" aria-pressed="false">Réinitialisation express <span class="pill-sub">(15/5)</span></button>
           <button class="mode-pill" type="button" data-mode="flow" aria-pressed="false">État de flow <span class="pill-sub">(Chronomètre cumulatif)</span></button>
           <button class="mode-pill" type="button" data-mode="custom" aria-pressed="false">Personnalisé <span class="pill-sub" id="customPillSub">(30/8)</span></button>
         </div>
@@ -297,7 +298,7 @@
 
             <div class="overtime-bar" id="overtimeBar" hidden>
               <span class="overtime-text" id="overtimeText">Session enregistrée. On continue ?</span>
-              <button class="btn btn-small overtime-btn" id="overtimeBtn" type="button">Continuer (Prolongation)</button>
+              <button class="btn btn-small overtime-btn" id="overtimeBtn" type="button">Continuer sur la lancée (Prolongation)</button>
             </div>
           </div>
 
@@ -516,7 +517,7 @@
             <li><strong>Sprinter.</strong> Appuyez sur Démarrer ou sur Espace. L’anneau compte à rebours et le temps restant s’affichent dans le titre de l’onglet, pour consulter la barre d’onglets sans interrompre votre réflexion. Quand une pensée parasite surgit, déposez-la dans le parking à distractions au lieu de la poursuivre. Le bruit brun chaud ou la pluie douce peut masquer la pièce autour de vous.</li>
             <li><strong>Faire une pause et enregistrer.</strong> Le bol chantant résonne à la fin du bloc. Prenez la pause courte, ou la pause longue après quatre sprints terminés. Vos minutes terminées alimentent l’anneau d’objectif quotidien et le graphique sur sept jours, puis vous choisissez le prochain plus petit pas.</li>
           </ul>
-          <p>Une barre d’heure de fin estimée sous la file de tâches transforme les sprints et pauses restants en heure réelle, pour savoir si le plan tient dans votre après-midi. À 00:00, le carillon retentit et vous choisissez Prendre une pause ou Continuer (Prolongation) pour continuer à compter sur la tâche active ; une pause longue arrive après quatre sprints de concentration terminés, et les modèles de routine rechargent une liste récurrente en un clic. Vous pouvez aussi passer à un minuteur Travail profond 50/10 ou à un minuteur État de flow ouvert quand le travail demande plus de temps ; en État de flow, un badge Pause méritée affiche une minute de pause pour cinq minutes de concentration. Le but n’est jamais d’obéir à une horloge pour elle-même ; c’est de rendre l’effort concentré le chemin le plus simple.</p>
+          <p>Une barre d’heure de fin estimée sous la file de tâches transforme les sprints et pauses restants en heure réelle, pour savoir si le plan tient dans votre après-midi. À 00:00, le carillon retentit et vous choisissez Prendre une pause ou Continuer sur la lancée (Prolongation) pour continuer à compter sur la tâche active ; une pause longue arrive après quatre sprints de concentration terminés, et les modèles de routine rechargent une liste récurrente en un clic. Vous pouvez aussi passer à un minuteur Travail profond 50/10 ou à un minuteur État de flow ouvert quand le travail demande plus de temps ; en État de flow, un badge Pause méritée affiche une minute de pause pour cinq minutes de concentration. Le but n’est jamais d’obéir à une horloge pour elle-même ; c’est de rendre l’effort concentré le chemin le plus simple.</p>
         </section>
 
         <section class="editorial-section" id="choosing-interval" aria-labelledby="intervalsTitle">
@@ -526,11 +527,11 @@
           <h3>Comparer les trois modes principaux</h3>
           <div class="table-wrap" role="region" aria-label="Comparaison des modes de concentration VeloFocus" tabindex="0">
             <table class="compare-table">
-              <caption class="sr-only">Comparaison des intervalles de concentration Sprint Vélocité, Travail profond et État de flow</caption>
+              <caption class="sr-only">Comparaison des intervalles de concentration Sprint de vitesse, Travail profond et État de flow</caption>
               <thead>
                 <tr>
                   <th scope="col">Critère</th>
-                  <th scope="col">Sprint Vélocité <span>cycle 25/5</span></th>
+                  <th scope="col">Sprint de vitesse <span>cycle 25/5</span></th>
                   <th scope="col">Travail profond <span>cycle 50/10</span></th>
                   <th scope="col">État de flow <span>chronomètre cumulatif</span></th>
                 </tr>
@@ -562,7 +563,7 @@
                 </tr>
                 <tr>
                   <th scope="row">Fin de bloc</th>
-                  <td>Carillon de bol chantant, puis Prendre une pause ou Continuer (Prolongation)</td>
+                  <td>Carillon de bol chantant, puis Prendre une pause ou Continuer sur la lancée (Prolongation)</td>
                   <td>Carillon de bol chantant, puis pause de 10 minutes ou prolongation</td>
                   <td>Carillon quand vous terminez ; badge Pause méritée en direct à raison de 1 minute pour 5 minutes de concentration</td>
                 </tr>
@@ -575,15 +576,15 @@
               </tbody>
             </table>
           </div>
-          <p>VeloFocus inclut aussi un quatrième préréglage, <strong>Reset express (15/5)</strong>, pour les courtes séances de lecture, les tâches administratives de cinq minutes ou un échauffement avant le travail profond. Une pastille <strong>Personnalisé</strong> permet de régler vos propres durées de concentration, de pause courte et de pause longue — d’un démarreur d’une minute à un marathon de 180 minutes — tout en gardant le même rythme de pause longue après quatre sprints.</p>
+          <p>VeloFocus inclut aussi un quatrième préréglage, <strong>Réinitialisation express (15/5)</strong>, pour les courtes séances de lecture, les tâches administratives de cinq minutes ou un échauffement avant le travail profond. Une pastille <strong>Personnalisé</strong> permet de régler vos propres durées de concentration, de pause courte et de pause longue — d’un démarreur d’une minute à un marathon de 180 minutes — tout en gardant le même rythme de pause longue après quatre sprints.</p>
           <h3>Comment choisir en dix secondes</h3>
           <ol>
-            <li><strong>La tâche prend moins de vingt minutes ou votre énergie est basse :</strong> choisissez Reset express ou Sprint Vélocité. Un bloc court n’est pas un bloc inférieur ; c’est un moyen simple de commencer.</li>
+            <li><strong>La tâche prend moins de vingt minutes ou votre énergie est basse :</strong> choisissez Réinitialisation express ou Sprint de vitesse. Un bloc court n’est pas un bloc inférieur ; c’est un moyen simple de commencer.</li>
             <li><strong>Vous devez réfléchir intensément et pouvez protéger environ une heure :</strong> choisissez Travail profond. Cinquante minutes laissent aux idées le temps de se développer, et la ligne d’arrivée fixe garde le perfectionnisme sous contrôle.</li>
             <li><strong>Le travail est ouvert et les pauses ont tendance à vous faire dévier :</strong> choisissez État de flow. Comptez aussi longtemps que la concentration tient, mettez en pause si besoin, puis terminez et enregistrez la session quand vous avez fini.</li>
-            <li><strong>Vous hésitez :</strong> utilisez Sprint Vélocité par défaut pendant une semaine et observez le graphique sur sept jours. Si votre meilleur travail arrive en fin de journée, protégez cette plage avec Travail profond. Si vos sessions dépassent régulièrement 50 minutes sans effort, faites de l’État de flow votre mode par défaut pour ce projet.</li>
+            <li><strong>Vous hésitez :</strong> utilisez Sprint de vitesse par défaut pendant une semaine et observez le graphique sur sept jours. Si votre meilleur travail arrive en fin de journée, protégez cette plage avec Travail profond. Si vos sessions dépassent régulièrement 50 minutes sans effort, faites de l’État de flow votre mode par défaut pour ce projet.</li>
           </ol>
-          <p>Considérez les modes comme un ensemble complémentaire plutôt qu’un classement. Un schéma courant associe un bloc Travail profond le matin, deux ou trois Sprint Vélocité après le déjeuner pour les tâches d’entretien, et l’État de flow pour un projet hebdomadaire qui demande du temps. Votre <strong>horloge de sprints de productivité</strong> doit s’adapter au rythme de votre journée, et non l’inverse.</p>
+          <p>Considérez les modes comme un ensemble complémentaire plutôt qu’un classement. Un schéma courant associe un bloc Travail profond le matin, deux ou trois Sprint de vitesse après le déjeuner pour les tâches d’entretien, et l’État de flow pour un projet hebdomadaire qui demande du temps. Votre <strong>horloge de sprints de productivité</strong> doit s’adapter au rythme de votre journée, et non l’inverse.</p>
         </section>
 
         <section class="editorial-section" id="flow-toolkit" aria-labelledby="flowToolkitTitle">
@@ -622,7 +623,7 @@
           <h3>Trois raccourcis à mémoriser</h3>
           <div class="shortcut-grid">
             <div class="shortcut-card">
-              <div class="shortcut-keys"><kbd>Space</kbd></div>
+              <div class="shortcut-keys"><kbd>Espace</kbd></div>
               <h3>Démarrer ou mettre en pause</h3>
               <p>Lancez l’intervalle en cours ou mettez-le en attente. Le raccourci est ignoré pendant que vous tapez dans une tâche, une pensée mise de côté ou un champ de réglages, pour ne jamais interrompre la saisie.</p>
             </div>
@@ -697,7 +698,7 @@
             </article>
             <article class="faq-item">
               <h3>En quoi VeloFocus diffère-t-il d’un minuteur Pomodoro classique ?</h3>
-              <p>Un minuteur Pomodoro classique propose un rythme travail-pause unique et fixe. VeloFocus ajoute quatre rythmes de concentration (Sprint Vélocité 25/5, Travail profond 50/10, Reset express 15/5 et un minuteur État de flow cumulatif), un parking à distractions pour les pensées parasites, du bruit brun et de la pluie douce synthétisés, une file de tâches avec suivi des sprints, des étiquettes de catégorie et des modèles de routine en un clic, une barre d’heure de fin estimée, une option de prolongation, une vue Zen avec verrouillage de l’écran, et des analyses locales avec anneau d’objectif quotidien, graphique sur sept jours et répartition par catégorie.</p>
+              <p>Un minuteur Pomodoro classique propose un rythme travail-pause unique et fixe. VeloFocus ajoute quatre rythmes de concentration (Sprint de vitesse 25/5, Travail profond 50/10, Réinitialisation express 15/5 et un minuteur en mode État de flow cumulatif), un parking à distractions pour les pensées parasites, du bruit brun et de la pluie douce synthétisés, une file de tâches avec suivi des sprints, des étiquettes de catégorie et des modèles de routine en un clic, une barre d’heure de fin estimée, une option de prolongation, une vue Zen avec verrouillage de l’écran, et des analyses locales avec anneau d’objectif quotidien, graphique sur sept jours et répartition par catégorie.</p>
             </article>
             <article class="faq-item">
               <h3>Qu’est-ce que le mode État de flow et quand l’utiliser ?</h3>
@@ -709,7 +710,7 @@
             </article>
             <article class="faq-item">
               <h3>Où sont stockées mes tâches, mes notes et mon historique de concentration ?</h3>
-              <p>Tout ce que vous saisissez reste sur votre appareil dans le localStorage de votre navigateur. VeloFocus n’envoie ni tâches, ni notes, ni modèles, ni réglages audio, ni historique à un serveur, et aucun compte n’est nécessaire. Comme les données vivent dans un seul profil de navigateur, effacer les données du site ou changer d’appareil ne transfère pas votre historique : utilisez Exporter la sauvegarde (.json) dans Réglages puis Importer la sauvegarde (.json) sur l’autre navigateur pour déplacer vous-même tâches, modèles, réglages et historique.</p>
+              <p>Tout ce que vous saisissez reste sur votre appareil dans le localStorage de votre navigateur. VeloFocus n’envoie ni tâches, ni notes, ni modèles, ni réglages audio, ni historique à un serveur, et aucun compte n’est nécessaire. Comme les données sont enregistrées dans un seul profil de navigateur, effacer les données du site ou changer d’appareil ne transfère pas votre historique : utilisez Exporter la sauvegarde (.json) dans Réglages puis Importer la sauvegarde (.json) sur l’autre navigateur pour déplacer vous-même tâches, modèles, réglages et historique.</p>
             </article>
             <article class="faq-item">
               <h3>Que se passe-t-il si je ferme l’onglet pendant une session de concentration ?</h3>
@@ -861,7 +862,7 @@
             <input id="importBackupInput" type="file" accept=".json,application/json" hidden>
           </div>
         </div>
-        <p class="settings-note">Les durées personnalisées s’appliquent quand vous choisissez la pastille Personnalisé. Les pauses longues arrivent après quatre sprints de concentration terminés. Les préréglages restent fixes : Sprint Vélocité 25/5, Travail profond 50/10 et Reset express 15/5, chacun avec une pause longue après quatre sprints.</p>
+        <p class="settings-note">Les durées personnalisées s’appliquent quand vous choisissez la pastille Personnalisé. Les pauses longues arrivent après quatre sprints de concentration terminés. Les préréglages restent fixes : Sprint de vitesse 25/5, Travail profond 50/10 et Réinitialisation express 15/5, chacun avec une pause longue après quatre sprints.</p>
       </div>
       <footer class="settings-foot">
         <button class="btn-text-danger" id="resetDataBtn" type="button">Réinitialiser toutes les données</button>

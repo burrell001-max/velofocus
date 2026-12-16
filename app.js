@@ -2771,9 +2771,28 @@
     });
   }
 
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    let swUrl = './sw.js';
+    try {
+      const manifestLink = document.querySelector('link[rel="manifest"]');
+      const appScript = document.querySelector('script[src$="app.js"]');
+      if (manifestLink && manifestLink.href) swUrl = new URL('sw.js', manifestLink.href).href;
+      else if (appScript && appScript.src) swUrl = new URL('sw.js', appScript.src).href;
+    } catch (error) {
+      return;
+    }
+    function startRegistration() {
+      navigator.serviceWorker.register(swUrl).catch(function () { /* offline support is optional */ });
+    }
+    if (document.readyState === 'complete') startRegistration();
+    else window.addEventListener('load', startRegistration, { once: true });
+  }
+
   function init() {
     cacheEls();
     state = loadState();
+    registerServiceWorker();
     SoundEngine.initMix(state.sound, state.sound.muted);
     bindEvents();
 

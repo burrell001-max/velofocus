@@ -20,6 +20,7 @@
   <meta name="description" content="Guia passo a passo do VeloFocus: inicie sessões 25/5, 50/10, 15/5 e de Fluxo, use tarefas e o Estacionamento de distrações, ative o Modo Zen e o Wake Lock, ajuste paisagens sonoras, exporte dados CSV/JSON e use atalhos de teclado.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta property="og:type" content="website">
@@ -60,7 +61,7 @@
     {
       "@type": "HowToStep",
       "name": "Inicie uma sessão de foco",
-      "text": "Escolha 25/5, 50/10, 15/5 ou Estado de Fluxo e pressione Iniciar foco ou a barra de espaço."
+      "text": "Escolha 25/5, 50/10, 15/5 ou Estado de Flow e pressione Iniciar foco ou a barra de espaço."
     },
     {
       "@type": "HowToStep",
@@ -173,12 +174,12 @@
       <h2 id="session-modes">1. Inicie uma sessão de foco: 25/5, 50/10, 15/5 ou Fluxo</h2>
       <p>Abra o <a href="index.html">cronômetro do VeloFocus</a>. No topo do espaço de trabalho estão os botões de modo. Escolha o ritmo que combina com o trabalho e pressione <strong>Iniciar foco</strong> (ou a barra de espaço). Todo modo com contagem alterna um bloco de foco com uma pausa curta; a pausa longa chega depois de quatro blocos de foco concluídos.</p>
 
-      <h3>25/5 — Sprint de Velocidade</h3>
+      <h3>25/5 — Sprint de velocidade</h3>
       <ol>
-        <li>Selecione <strong>Sprint de Velocidade (25/5)</strong>. Este é o modo padrão.</li>
+        <li>Selecione <strong>Sprint de velocidade (25/5)</strong>. Este é o modo padrão.</li>
         <li>Adicione uma tarefa na Fila de tarefas e clique nela para torná-la a tarefa ativa. Se ainda não tiver uma tarefa, você também pode iniciar.</li>
         <li>Pressione <strong>Iniciar foco</strong>. Trabalhe por 25 minutos enquanto o anel faz a contagem regressiva e o título da aba mostra o tempo restante.</li>
-        <li>Quando o sino tocar, faça a pausa de 5 minutos ou escolha <strong>Continuar em Fluxo (Hora extra)</strong> para seguir depois de 00:00. Depois de quatro sprints, faça a pausa mais longa.</li>
+        <li>Quando o sino tocar, faça a pausa de 5 minutos ou escolha <strong>Continuar em Fluxo (Tempo extra)</strong> para seguir depois de 00:00. Depois de quatro sprints, faça a pausa mais longa.</li>
       </ol>
       <p><strong>Ideal para:</strong> começar quando você sente resistência, resolver tarefas pequenas, estudar em blocos curtos e manter um ritmo constante ao longo do dia.</p>
 
@@ -199,11 +200,11 @@
       </ol>
       <p><strong>Ideal para:</strong> tardes com pouca energia, trabalho administrativo, criar o hábito de estudar ou destravar uma tarefa que você vem evitando.</p>
 
-      <h3>Estado de Fluxo — Cronômetro de contagem crescente</h3>
+      <h3>Estado de Flow — Cronômetro de contagem crescente</h3>
       <ol>
-        <li>Selecione <strong>Estado de Fluxo (cronômetro de contagem crescente)</strong>. Em vez de contar para baixo, o cronômetro conta a partir de 00:00, sem alarme de pausa obrigatória.</li>
+        <li>Selecione <strong>Estado de Flow (cronômetro de contagem crescente)</strong>. Em vez de contar para baixo, o cronômetro conta a partir de 00:00, sem alarme de pausa obrigatória.</li>
         <li>Pressione <strong>Iniciar foco</strong> e trabalhe até chegar a um ponto natural de parada.</li>
-        <li>Pressione o botão de redefinir/finalizar (ou <strong>R</strong>) para salvar o tempo focado decorrido na tarefa ativa e no histórico diário. O selo <strong>Pausa merecida</strong> mostra um minuto de pausa para cada cinco minutos de foco.</li>
+        <li>Pressione o botão de redefinir/finalizar (ou <strong>R</strong>) para salvar o tempo focado decorrido na tarefa ativa e no histórico diário. O selo <strong>Pausa acumulada</strong> mostra um minuto de pausa para cada cinco minutos de foco.</li>
       </ol>
       <p><strong>Ideal para:</strong> sessões de escrita, programação, design e estudo em que a concentração profunda importa mais do que um intervalo fixo.</p>
     </article>
@@ -238,7 +239,7 @@
       </section>
       <section class="contact-card">
         <h2 id="export-data">5. Exporte histórico em CSV e backups JSON</h2>
-        <p>Suas tarefas, pensamentos estacionados, modelos, ajustes e histórico de foco ficam apenas no <code>localStorage</code> deste navegador. O VeloFocus oferece duas formas de guardar uma cópia:</p>
+        <p>Suas tarefas, pensamentos guardados, modelos, ajustes e histórico de foco ficam apenas no <code>localStorage</code> deste navegador. O VeloFocus oferece duas formas de guardar uma cópia:</p>
         <ul class="contact-list">
           <li><span><strong>Exportar histórico (CSV)</strong>Na área de histórico de foco, clique em <strong>Exportar histórico (CSV)</strong> para baixar um arquivo de planilha com suas sessões salvas, incluindo datas, durações, modos, tarefas e categorias.</span></li>
           <li><span><strong>Exportar backup (.json)</strong>Abra <strong>Configurações</strong> e clique em <strong>Exportar backup (.json)</strong> para baixar um backup completo das tarefas, notas, modelos de rotina, preferências e histórico de foco.</span></li>
@@ -253,7 +254,7 @@
       <p>Mantenha as mãos no trabalho. Estes atalhos funcionam quando o foco não está em um campo de texto nem em uma janela aberta:</p>
       <div class="shortcut-grid">
         <div class="shortcut-card"><kbd>Espaço</kbd><p>Inicia ou pausa o cronômetro. Dentro do Modo Zen, a barra de espaço também inicia ou pausa.</p></div>
-        <div class="shortcut-card"><kbd>R</kbd><p>Redefine o cronômetro. No Estado de Fluxo, finaliza e salva a sessão; durante a hora extra, finaliza e salva o tempo extra.</p></div>
+        <div class="shortcut-card"><kbd>R</kbd><p>Redefine o cronômetro. No Estado de Flow, finaliza e salva a sessão; durante a tempo extra, finaliza e salva o tempo extra.</p></div>
         <div class="shortcut-card"><kbd>M</kbd><p>Silencia ou reativa todas as paisagens sonoras e o sino de conclusão.</p></div>
         <div class="shortcut-card"><kbd>Esc</kbd><p>Sai do Modo Zen quando a sobreposição está aberta.</p></div>
       </div>

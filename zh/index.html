@@ -21,6 +21,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="VeloFocus">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
   <meta name="application-name" content="VeloFocus">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -84,12 +85,12 @@
       },
       "featureList": [
         "极速冲刺（25/5）、深度工作（50/10）、快速重置（15/5）和心流状态（正计时秒表）计时模式",
-        "自定义专注、短休息和长休息时长，可选加班后自动开始休息，预计完成时间条和每日专注目标",
+        "自定义专注、短休息和长休息时长，可选加时后自动开始休息，预计完成时间条和每日专注目标",
         "浏览器标签页标题实时倒计时、网页通知，以及 Space、R、M 键盘快捷键",
         "Web Audio API 音景：温暖布朗噪音、柔和雨声和颂钵完成提示音，均可单独调节音量",
         "任务队列支持预计与已完成专注冲刺、彩色分类标签和当前任务选择",
         "例行模板可保存无限个一键复用的重复任务清单，并存储在本地",
-        "00:00 后可继续心流的加班模式，以及心流状态中实时显示的可兑换休息徽章（每专注 5 分钟获得 1 分钟休息）",
+        "00:00 后可继续加时专注的加时模式，以及心流状态下实时显示的已获休息时长（每专注 5 分钟可兑换 1 分钟休息）",
         "分心停车场便签，可在冲刺期间快速记录杂念",
         "Zen 全屏专注界面，支持静音，并在计时运行时保持屏幕唤醒",
         "每日进度环、7 天专注柱状图、今日与最近 7 天分类明细、CSV 历史导出，以及一键 JSON 备份与恢复",
@@ -113,7 +114,7 @@
           "name": "VeloFocus 与普通番茄钟有什么不同？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "普通番茄钟只提供一种固定的工作与休息节奏。VeloFocus 提供四种专注节奏（25/5 极速冲刺、50/10 深度工作、15/5 快速重置和正计时心流状态），还有记录杂念的分心停车场、实时合成的布朗噪音与雨声、带冲刺追踪的任务队列、分类标签和一键例行模板、预计完成时间条、加班选项、带屏幕唤醒的 Zen 界面，以及包含每日目标环、7 天图表和分类明细的本地分析。"
+            "text": "普通番茄钟只提供一种固定的工作与休息节奏。VeloFocus 提供四种专注节奏（25/5 极速冲刺、50/10 深度工作、15/5 快速重置和正计时心流状态），还有记录杂念的分心停车场、实时合成的布朗噪音与雨声、带冲刺追踪的任务队列、分类标签和一键例行模板、预计完成时间条、加时选项、带屏幕唤醒的 Zen 界面，以及包含每日目标环、7 天图表和分类明细的本地分析。"
           }
         },
         {
@@ -121,7 +122,7 @@
           "name": "什么是心流状态模式？什么时候使用？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "心流状态是一种开放式正计时秒表，适合需要长时间不间断专注的工作。它不会强制响起休息提醒；实时可兑换休息徽章会显示每专注 5 分钟可获得 1 分钟休息。你决定何时停止，然后把本次记录保存到当日专注总时长。写作、编程、设计或学习时，如果 25 分钟的提示音会打断你的势头，就选择它。"
+            "text": "心流状态是一种没有固定时长的正计时秒表，适合需要长时间不间断专注的工作。它不会强制响起休息提醒；界面上会实时显示已获休息时长：每专注 5 分钟可兑换 1 分钟休息。你决定何时停止，然后把本次记录保存到当日专注总时长。写作、编程、设计或学习时，如果 25 分钟的提示音会打断你的势头，就选择它。"
           }
         },
         {
@@ -129,7 +130,7 @@
           "name": "可以在没有耳机或网络连接的情况下使用这个在线学习计时器吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "耳机是可选的，但它们能帮助布朗噪音和雨声在不提高音量的情况下掩盖背景谈话。所有声音都由浏览器通过 Web Audio API 实时合成，因此不会下载音频文件，也不会从第三方流式传输任何内容。"
+            "text": "耳机是可选的，但它们能帮助布朗噪音和雨声在不提高音量的情况下掩盖背景谈话。所有声音都由浏览器通过 Web Audio API 实时合成，因此不需要下载音频文件，也不会从第三方加载或串流任何音频。"
           }
         },
         {
@@ -137,7 +138,7 @@
           "name": "我的任务、笔记和专注记录保存在哪里？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "你输入的所有内容都保存在自己设备的浏览器 localStorage 中。VeloFocus 不会把任务、笔记、模板、声音设置或专注记录发送到服务器，也不需要创建账号。由于数据只存在于一个浏览器配置文件中，清除网站数据或更换设备不会自动带走记录。你可以使用设置中的“导出备份 (.json)”和另一浏览器中的“导入备份 (.json)”，自行迁移任务、模板、设置和专注记录。"
+            "text": "你输入的所有内容都保存在自己设备的浏览器 localStorage 中。VeloFocus 不会把任务、笔记、模板、声音设置或专注记录发送到服务器，也不需要创建账号。由于数据只保存在当前浏览器的配置文件里，清除网站数据或更换设备后，记录不会自动保留或同步。你可以使用设置中的“导出备份 (.json)”和另一浏览器中的“导入备份 (.json)”，自行迁移任务、模板、设置和专注记录。"
           }
         },
         {
@@ -153,7 +154,7 @@
           "name": "倒计时到 00:00 时会发生什么？Zen 模式是什么？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "倒计时到 00:00 时，VeloFocus 会播放完成提示音，并提供两个选择：开始休息，或“继续心流（加班）”，把额外分钟继续计入当前任务。结束加班后，这些分钟会加入任务和专注记录。自动开始休息只在你结束加班后生效；普通倒计时结束后，休息会等待你的选择。计时卡上的展开按钮会打开 Zen 模式，只显示倒计时、当前任务和静音开关（按 Esc 退出）；浏览器支持时，VeloFocus 会在计时运行期间请求屏幕唤醒锁。"
+            "text": "倒计时到 00:00 时，VeloFocus 会播放完成提示音，并提供两个选择：开始休息，或“继续心流（加时）”，把额外分钟继续计入当前任务。结束加时后，这些分钟会加入任务和专注记录。自动开始休息只在你结束加时后生效；普通倒计时结束后，休息会等待你的选择。计时卡上的展开按钮会打开 Zen 模式，只显示倒计时、当前任务和静音开关（按 Esc 退出）；浏览器支持时，VeloFocus 会在计时运行期间请求屏幕唤醒锁。"
           }
         }
       ]
@@ -256,8 +257,8 @@
               <span id="cycleText">第 1 个冲刺，共 4 个</span>
               <span class="cycle-dots" id="cycleDots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             </span>
-            <span class="earned-break" id="earnedBreakBadge" hidden title="可兑换休息：每专注 5 分钟可休息 1 分钟">
-              <span class="earned-dot" aria-hidden="true"></span>可兑换休息 <strong id="earnedBreakValue">0 分钟</strong>
+            <span class="earned-break" id="earnedBreakBadge" hidden title="已获休息：每专注 5 分钟可休息 1 分钟">
+              <span class="earned-dot" aria-hidden="true"></span>已获休息 <strong id="earnedBreakValue">0 分钟</strong>
             </span>
             <span class="mode-readout" id="modeReadout">25 / 5 · 20</span>
             <button class="zen-toggle" id="zenToggleBtn" type="button" aria-label="进入 Zen 模式" title="进入 Zen 模式" aria-pressed="false">
@@ -297,7 +298,7 @@
 
             <div class="overtime-bar" id="overtimeBar" hidden>
               <span class="overtime-text" id="overtimeText">专注已记录。继续吗？</span>
-              <button class="btn btn-small overtime-btn" id="overtimeBtn" type="button">继续心流（加班）</button>
+              <button class="btn btn-small overtime-btn" id="overtimeBtn" type="button">继续心流（加时）</button>
             </div>
           </div>
 
@@ -306,7 +307,7 @@
               <span class="now-label"><span class="now-pulse" aria-hidden="true"></span>当前</span>
               <span class="now-title is-empty" id="nowTask">尚未选择任务。请在任务队列中添加一个。</span>
             </div>
-            <p class="shortcut-line" id="shortcutLine"><kbd>Space</kbd> 开始 / 暂停 <span aria-hidden="true">·</span> <kbd>R</kbd> 重置 <span aria-hidden="true">·</span> <kbd>M</kbd> 静音</p>
+            <p class="shortcut-line" id="shortcutLine"><kbd>空格</kbd> 开始 / 暂停 <span aria-hidden="true">·</span> <kbd>R</kbd> 重置 <span aria-hidden="true">·</span> <kbd>M</kbd> 静音</p>
           </div>
         </article>
 
@@ -367,17 +368,17 @@
               <p class="panel-kicker">分心停车场</p>
               <h2 id="parkingTitle">杂念倾倒</h2>
             </div>
-            <span class="count-badge" id="noteCount" aria-label="已停放的想法">0</span>
+            <span class="count-badge" id="noteCount" aria-label="已记录的想法">0</span>
           </div>
           <form class="note-form" id="noteForm" autocomplete="off">
-            <label class="sr-only" for="noteInput">停放一个分心念头</label>
+            <label class="sr-only" for="noteInput">记下一个杂念</label>
             <input class="note-input" id="noteInput" name="note" type="text" maxlength="240" placeholder="停放一个杂念…" required>
             <button class="btn btn-outline" type="submit" aria-label="停放想法" title="停放想法">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
             </button>
           </form>
-          <ul class="note-list" id="noteList" aria-label="已停放的想法"></ul>
-          <div class="empty-state" id="noteEmpty" hidden><strong>为想法腾出空间</strong>输入一个杂念并按 Enter，把它停放起来，直到本次冲刺结束。</div>
+          <ul class="note-list" id="noteList" aria-label="已记录的想法"></ul>
+          <div class="empty-state" id="noteEmpty" hidden><strong>为想法腾出空间</strong>输入一个杂念并按 Enter，把它记入分心停车场，直到本次冲刺结束。</div>
           <p class="parking-tip">
             <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5.5c0 4.2 2.8 7.5 7 9.5 4.2-2 7-5.3 7-9.5V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>
             现在停放，稍后决定。笔记只保存在此设备上。
@@ -516,7 +517,7 @@
             <li><strong>冲刺。</strong>点击开始或按 Space。圆环开始倒计时，剩余时间会显示在浏览器标签页标题中，你可以瞥一眼标签栏而不打断思路。当杂念冒出来时，把它丢进分心停车场，而不是去追它。温暖布朗噪音或柔和雨声可以掩盖周围环境的声音。</li>
             <li><strong>暂停并记录。</strong>专注块结束时颂钵会响起。你可以进行短休息，或在完成四个冲刺后进入长休息。完成的分钟数会进入每日目标环和七天图表，然后你选择下一个最小的行动。</li>
           </ul>
-          <p>任务队列下方的预计完成时间条会把剩余冲刺和休息换算成真实的钟点，让你知道这个计划是否适合下午的时间安排。到 00:00 时提示音响起，你可以选择开始休息，或选择“继续心流（加班）”，把额外时间继续计入当前任务；每完成四个专注冲刺会有一次长休息，例行模板还能一键重新加载重复任务清单。如果工作需要更长的连续时间，你也可以切换到 50/10 深度工作计时器或开放式心流状态计时器；在心流状态中，可兑换休息徽章会显示每专注 5 分钟可获得 1 分钟休息。重点从来不是服从时钟，而是让专注努力成为最省力的选择。</p>
+          <p>任务队列下方的预计完成时间条会把剩余冲刺和休息换算成真实的钟点，让你知道这个计划是否适合下午的时间安排。到 00:00 时提示音响起，你可以选择开始休息，或选择“继续心流（加时）”，把额外时间继续计入当前任务；每完成四个专注冲刺会有一次长休息，例行模板还能一键重新加载重复任务清单。如果工作需要更长的连续时间，你也可以切换到 50/10 深度工作计时器或开放式心流状态计时器；在心流状态中，已获休息徽章会显示每专注 5 分钟可获得 1 分钟休息。重点从来不是服从时钟，而是让专注努力成为最省力的选择。</p>
         </section>
 
         <section class="editorial-section" id="choosing-interval" aria-labelledby="intervalsTitle">
@@ -562,9 +563,9 @@
                 </tr>
                 <tr>
                   <th scope="row">完成方式</th>
-                  <td>颂钵提示音，然后选择开始休息或继续心流（加班）</td>
-                  <td>颂钵提示音，然后休息 10 分钟或加班</td>
-                  <td>结束时提示音；实时可兑换休息徽章按每 5 分钟专注兑换 1 分钟休息</td>
+                  <td>颂钵提示音，然后选择开始休息或继续心流（加时）</td>
+                  <td>颂钵提示音，然后休息 10 分钟或加时</td>
+                  <td>结束时提示音；实时已获休息徽章按每 5 分钟专注兑换 1 分钟休息</td>
                 </tr>
                 <tr>
                   <th scope="row">注意事项</th>
@@ -610,7 +611,7 @@
             <span class="callout-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg></span>
             <div>
               <h3>可以试试的 30 秒心流仪式</h3>
-              <p>按下开始之前，先停放一个未了的心事，选择一个任务，把温暖布朗噪音设在 35% 左右，颂钵设在 70% 左右。冲刺中途出现杂念时，把它停放起来，而不是去追它。颂钵响起时，站起来，把视线移开屏幕，然后再回顾停车场。</p>
+              <p>按下开始之前，先停放一个未了的心事，选择一个任务，把温暖布朗噪音设在 35% 左右，颂钵设在 70% 左右。冲刺中途出现杂念时，把它记入分心停车场，而不是去追它。颂钵响起时，站起来，把视线移开屏幕，然后再回顾停车场。</p>
             </div>
           </aside>
         </section>
@@ -622,7 +623,7 @@
           <h3>三个值得记住的快捷键</h3>
           <div class="shortcut-grid">
             <div class="shortcut-card">
-              <div class="shortcut-keys"><kbd>Space</kbd></div>
+              <div class="shortcut-keys"><kbd>空格</kbd></div>
               <h3>开始或暂停</h3>
               <p>开始当前间隔或让它保持暂停。当你在输入任务、停放想法或填写设置字段时，该快捷键会被忽略，因此不会打断文字输入。</p>
             </div>
@@ -641,15 +642,15 @@
           <h3>哪些内容保存在你的设备上</h3>
           <p>VeloFocus 不需要账号，也不会把工作区发送到服务器。你创建的所有内容都保存在浏览器本地存储的键 <code>velofocus.state.v1</code> 下；显示偏好使用单独的键 <code>velofocus.theme.v1</code>。保存的内容包括：</p>
           <ul>
-            <li><strong>计时器设置：</strong>所选模式、自定义专注与休息时长、自动开始偏好、每日目标，以及正在进行中的间隔（包括加班）。</li>
-            <li><strong>任务队列：</strong>任务标题、冲刺预估、彩色分类标签、已完成冲刺、加班分钟、完成勾选标记以及当前任务。</li>
+            <li><strong>计时器设置：</strong>所选模式、自定义专注与休息时长、自动开始偏好、每日目标，以及正在进行中的间隔（包括加时）。</li>
+            <li><strong>任务队列：</strong>任务标题、冲刺预估、彩色分类标签、已完成冲刺、加时分钟、完成勾选标记以及当前任务。</li>
             <li><strong>例行模板：</strong>无限数量的已保存任务清单，包括标题、冲刺预估和分类，随时一键加载。</li>
             <li><strong>停车场：</strong>你记录的每一个杂念，与任务分开保存，让快速输入保持轻快。</li>
             <li><strong>声音混音：</strong>温暖布朗噪音、柔和雨声和颂钵的音量设置，以及你的静音偏好。</li>
             <li><strong>专注记录：</strong>每天的专注分钟数、已完成冲刺和分类明细，用于生成每日目标环、七天图表、分类明细和 CSV 导出。</li>
             <li><strong>外观：</strong>你选择的浅色或深色主题，会在每个 VeloFocus 页面的内容绘制前应用。</li>
           </ul>
-          <p>实际好处是速度和隐私。应用无需登录即可打开，没有保存你工作主题的厂商数据库，并把专注记录保存在你已经用来存放笔记的同一台设备上。本地优先存储也有取舍：记录只属于一台设备上的一个浏览器配置文件，因此清除网站数据、使用无痕窗口或更换电脑都不会自动带走它。你可以把历史导出为 CSV 表格文件，或在设置中使用<strong>导出备份 (.json)</strong>，把任务、模板、设置和专注记录保存为一个便携文件。</p>
+          <p>实际好处是速度和隐私。应用无需登录即可打开，没有保存你工作主题的厂商数据库，并把专注记录保存在你已经用来存放笔记的同一台设备上。本地优先存储也有取舍：记录只属于一台设备上的一个浏览器配置文件，因此清除网站数据、使用无痕窗口或更换电脑都不会自动保留或同步它。你可以把历史导出为 CSV 表格文件，或在设置中使用<strong>导出备份 (.json)</strong>，把任务、模板、设置和专注记录保存为一个便携文件。</p>
           <h3>导出、备份与重置记录</h3>
           <p>每日进度卡中的<strong>导出历史 (CSV)</strong>按钮会下载一个纯文本表格，每个记录日一行：日期、专注分钟数、冲刺数、目标分钟数以及是否达成目标。你可以在任何表格应用中打开它来回顾每周情况，或把它归档为个人备份。要把整个工作区迁移到另一个浏览器或电脑，请打开设置并选择<strong>导出备份 (.json)</strong>；在另一台设备上使用<strong>导入备份 (.json)</strong>，无需账号即可恢复任务、模板、设置和专注记录。导入备份会替换当前本地数据，并把计时器重置为空闲状态。要彻底清除所有内容，请打开设置并选择“重置所有数据”；工作区将恢复默认状态，本地记录会被删除。关于托管、Cookie 和广告的更多细节，请阅读<a href="privacy.html">隐私政策</a>；关于设计背后的思考，请查看<a href="about.html">关于页面</a>。</p>
         </section>
@@ -697,19 +698,19 @@
             </article>
             <article class="faq-item">
               <h3>VeloFocus 与普通番茄钟有什么不同？</h3>
-              <p>普通番茄钟只提供一种固定的工作与休息节奏。VeloFocus 提供四种专注节奏（25/5 极速冲刺、50/10 深度工作、15/5 快速重置和正计时心流状态），还有记录杂念的分心停车场、实时合成的布朗噪音与雨声、带冲刺追踪的任务队列、分类标签和一键例行模板、预计完成时间条、加班选项、带屏幕唤醒的 Zen 界面，以及包含每日目标环、7 天图表和分类明细的本地分析。</p>
+              <p>普通番茄钟只提供一种固定的工作与休息节奏。VeloFocus 提供四种专注节奏（25/5 极速冲刺、50/10 深度工作、15/5 快速重置和正计时心流状态），还有记录杂念的分心停车场、实时合成的布朗噪音与雨声、带冲刺追踪的任务队列、分类标签和一键例行模板、预计完成时间条、加时选项、带屏幕唤醒的 Zen 界面，以及包含每日目标环、7 天图表和分类明细的本地分析。</p>
             </article>
             <article class="faq-item">
               <h3>什么是心流状态模式？什么时候使用？</h3>
-              <p>心流状态是一种开放式正计时秒表，适合需要长时间不间断专注的工作。它不会强制响起休息提醒；实时可兑换休息徽章会显示每专注 5 分钟可获得 1 分钟休息。你决定何时停止，然后把本次记录保存到当日专注总时长。写作、编程、设计或学习时，如果 25 分钟的提示音会打断你的势头，就选择它。</p>
+              <p>心流状态是一种没有固定时长的正计时秒表，适合需要长时间不间断专注的工作。它不会强制响起休息提醒；界面上会实时显示已获休息时长：每专注 5 分钟可兑换 1 分钟休息。你决定何时停止，然后把本次记录保存到当日专注总时长。写作、编程、设计或学习时，如果 25 分钟的提示音会打断你的势头，就选择它。</p>
             </article>
             <article class="faq-item">
               <h3>可以在没有耳机或网络连接的情况下使用这个在线学习计时器吗？</h3>
-              <p>耳机是可选的，但它们能帮助布朗噪音和雨声在不提高音量的情况下掩盖背景谈话。所有声音都由浏览器通过 Web Audio API 实时合成，因此不会下载音频文件，也不会从第三方流式传输任何内容。</p>
+              <p>耳机是可选的，但它们能帮助布朗噪音和雨声在不提高音量的情况下掩盖背景谈话。所有声音都由浏览器通过 Web Audio API 实时合成，因此不需要下载音频文件，也不会从第三方加载或串流任何音频。</p>
             </article>
             <article class="faq-item">
               <h3>我的任务、笔记和专注记录保存在哪里？</h3>
-              <p>你输入的所有内容都保存在自己设备的浏览器 localStorage 中。VeloFocus 不会把任务、笔记、模板、声音设置或专注记录发送到服务器，也不需要创建账号。由于数据只存在于一个浏览器配置文件中，清除网站数据或更换设备不会自动带走记录。你可以使用设置中的“导出备份 (.json)”和另一浏览器中的“导入备份 (.json)”，自行迁移任务、模板、设置和专注记录。</p>
+              <p>你输入的所有内容都保存在自己设备的浏览器 localStorage 中。VeloFocus 不会把任务、笔记、模板、声音设置或专注记录发送到服务器，也不需要创建账号。由于数据只保存在当前浏览器的配置文件里，清除网站数据或更换设备后，记录不会自动保留或同步。你可以使用设置中的“导出备份 (.json)”和另一浏览器中的“导入备份 (.json)”，自行迁移任务、模板、设置和专注记录。</p>
             </article>
             <article class="faq-item">
               <h3>专注期间关闭浏览器标签页会怎样？</h3>
@@ -717,7 +718,7 @@
             </article>
             <article class="faq-item">
               <h3>倒计时到 00:00 时会发生什么？Zen 模式是什么？</h3>
-              <p>倒计时到 00:00 时，VeloFocus 会播放完成提示音，并提供两个选择：开始休息，或“继续心流（加班）”，把额外分钟继续计入当前任务。结束加班后，这些分钟会加入任务和专注记录。自动开始休息只在你结束加班后生效；普通倒计时结束后，休息会等待你的选择。计时卡上的展开按钮会打开 Zen 模式，只显示倒计时、当前任务和静音开关（按 Esc 退出）；浏览器支持时，VeloFocus 会在计时运行期间请求屏幕唤醒锁。</p>
+              <p>倒计时到 00:00 时，VeloFocus 会播放完成提示音，并提供两个选择：开始休息，或“继续心流（加时）”，把额外分钟继续计入当前任务。结束加时后，这些分钟会加入任务和专注记录。自动开始休息只在你结束加时后生效；普通倒计时结束后，休息会等待你的选择。计时卡上的展开按钮会打开 Zen 模式，只显示倒计时、当前任务和静音开关（按 Esc 退出）；浏览器支持时，VeloFocus 会在计时运行期间请求屏幕唤醒锁。</p>
             </article>
           </div>
         </section>
@@ -843,7 +844,7 @@
         <label class="toggle-row" for="autoStartInput">
           <span>
             <strong>自动开始休息</strong>
-            <small>结束加班后自动开始下一次休息。普通倒计时结束后，休息会等待你的选择。</small>
+            <small>结束加时后自动开始下一次休息。普通倒计时结束后，休息会等待你的选择。</small>
           </span>
           <span class="switch">
             <input id="autoStartInput" name="autoStartBreaks" type="checkbox" checked>
@@ -933,7 +934,7 @@
       <button class="zen-time" id="zenTimeBtn" type="button" title="开始或暂停计时器" aria-label="开始或暂停计时器"><span id="zenTime">25:00</span></button>
       <p class="zen-task is-empty" id="zenTask">尚未选择任务</p>
     </div>
-    <p class="zen-hint"><kbd>Space</kbd> 开始 / 暂停 <span aria-hidden="true">·</span> <kbd>M</kbd> 静音 <span aria-hidden="true">·</span> <kbd>Esc</kbd> 退出</p>
+    <p class="zen-hint"><kbd>空格</kbd> 开始 / 暂停 <span aria-hidden="true">·</span> <kbd>M</kbd> 静音 <span aria-hidden="true">·</span> <kbd>Esc</kbd> 退出</p>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

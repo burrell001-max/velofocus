@@ -20,6 +20,7 @@
 <meta name="description" content="VeloFocusのプライバシーポリシー。ブラウザのlocalStorageに残る情報、CookieとGoogle AdSenseの仕組み、GDPRおよびCCPAの権利について説明します。">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta property="og:type" content="website">
@@ -81,7 +82,7 @@
         </svg>
         <span class="brand-text">
           <span class="brand-name">Velo<span>Focus</span></span>
-          <span class="brand-tagline">高モメンタム集中タイマー＆フロー作業空間</span>
+          <span class="brand-tagline">勢いを生む集中タイマー＆フローワークスペース</span>
         </span>
       </a>
       <nav class="site-nav" aria-label="Primary">
@@ -145,12 +146,12 @@
       <p>本サイトを利用することで、あなたは本ポリシーに記載された取り扱いを認識したものとみなされます。本ポリシーに同意できない場合は、本サイトを利用しないでください。</p>
 
       <h2>2. VeloFocusで作成する情報（localStorage）</h2>
-      <p>VeloFocusは<strong>ローカルファースト</strong>のブラウザアプリケーションです。タイマー、タスクキュー、一時置き場、Web Audio APIのサウンドミキサー、進捗統計はすべてブラウザ内で動作します。戻ったときやページを更新したときにもワークスペースを利用できるよう、アプリは次の情報をブラウザの<strong>localStorage</strong>に保存します。</p>
+      <p>VeloFocusは<strong>ローカルファースト</strong>のブラウザアプリケーションです。タイマー、タスクリスト、一時置き場、Web Audio APIのサウンドミキサー、進捗統計はすべてブラウザ内で動作します。戻ったときやページを更新したときにもワークスペースを利用できるよう、アプリは次の情報をブラウザの<strong>localStorage</strong>に保存します。</p>
       <ul>
         <li><strong>タイマーと設定のデータ</strong>（キー<code>velofocus.state.v1</code>）：選択したモード、カスタムの集中・休憩時間、自動開始の設定、1日の集中目標、現在の区間状態、サイクル位置、サウンドの音量。</li>
-        <li><strong>タスクキューのデータ</strong>（同じキー）：タスク名、スプリント見積もり、カテゴリータグ、完了したスプリント、残業時間、完了マーク、選択中のアクティブタスク。</li>
+        <li><strong>タスクリストのデータ</strong>（同じキー）：タスク名、スプリント見積もり、カテゴリータグ、完了したスプリント、残業時間、完了マーク、選択中のアクティブタスク。</li>
         <li><strong>ルーティンテンプレート</strong>（同じキー）：テンプレート名と、保存されたタスク名、スプリント見積もり、カテゴリー。</li>
-        <li><strong>気晴らしの一時置き場のメモ</strong>（同じキー）：集中セッション中に書き留めた短い考え。</li>
+        <li><strong>雑念の一時置き場のメモ</strong>（同じキー）：集中セッション中に書き留めた短い考え。</li>
         <li><strong>集中履歴</strong>（同じキー）：日ごとに記録された合計集中分数、完了スプリント、カテゴリー別の集中分数。目標リング、7日間チャート、カテゴリー別内訳、CSV書き出し、JSONバックアップに使用します。</li>
         <li><strong>テーマ設定</strong>（キー<code>velofocus.theme.v1</code>）：ライトモードかダークモードかの選択。同じブラウザのVeloFocusページ間で共有されます。</li>
       </ul>
@@ -171,10 +172,10 @@
       <p>Googleの広告システムは従来、<strong>DoubleClick DART Cookie</strong>を使って、Googleコンテンツネットワーク内のサイトを含むインターネット上のウェブサイトへの訪問に基づき、興味関心に合わせた広告を配信してきました。Googleの現在の広告Cookieとその目的はGoogle自身のポリシーに記載されており、Googleが随時更新することがあります。DART Cookieに加え、第三者ベンダーや広告ネットワークは、広告の表示回数制限、広告効果の測定、無効なトラフィックの検出、同じ広告の繰り返し表示の制限などのためにCookieを設置または読み取ることがあります。</p>
       <p>興味関心に基づく広告は、いくつかの方法で管理・オプトアウトできます。</p>
       <ul>
-        <li><strong>Googleの広告設定：</strong><a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>（google.com/settings/ads）にアクセスして、Googleのパーソナライズ広告をオプトアウトできます。</li>
+        <li><strong>Googleの広告設定：</strong><a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 広告設定</a>（google.com/settings/ads）にアクセスして、Googleのパーソナライズ広告をオプトアウトできます。</li>
         <li><strong>業界のオプトアウトページ：</strong><a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>（Digital Advertising Alliance）またはヨーロッパでは<a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">www.youronlinechoices.eu</a>（European Interactive Digital Advertising Alliance）にアクセスして、一部の第三者ベンダーによるパーソナライズ広告向けCookieの利用をオプトアウトできます。</li>
         <li><strong>Googleの情報ページ：</strong>Googleのサービスを利用するサイトからの情報の使われ方は<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">policies.google.com/technologies/partner-sites</a>で確認でき、<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googleプライバシーポリシー</a>もお読みください。</li>
-        <li><strong>ブラウザや端末：</strong>ブラウザの設定からCookieをブロックまたは削除するか、モバイル端末で広告識別子をリセットしてください。Cookieをブロックすると広告の表示に影響することがありますが、VeloFocusのタイマーは主な機能がlocalStorageだけで動くため、利用できなくなります。</li>
+        <li><strong>ブラウザや端末：</strong>ブラウザの設定からCookieをブロックまたは削除するか、モバイル端末で広告識別子をリセットしてください。Cookieをブロックすると広告の表示に影響することがありますが、VeloFocusのタイマーの主な機能はlocalStorageだけで動くため、引き続き利用できます。</li>
       </ul>
       <p>パーソナライズ広告をオプトアウトしても広告自体が表示されなくなるわけではなく、表示される広告があなたの興味に合わせて調整されにくくなるだけです。現在、当方は他の第三者の広告ネットワークとは提携していません。新たに追加する場合は、そのパートナーを使う前に本ポリシーを更新します。</p>
 
@@ -233,10 +234,10 @@
           </svg>
           <span class="brand-text">
             <span class="brand-name">Velo<span>Focus</span></span>
-            <span class="brand-tagline">高モメンタム集中タイマー＆フロー作業空間</span>
+            <span class="brand-tagline">勢いを生む集中タイマー＆フローワークスペース</span>
           </span>
         </a>
-        <p>深い作業と学習のための、無料でローカルファーストな集中ワークスペース。ベロシティスプリント、フロー状態のタイマー、合成サウンドスケープ、非公開の進捗管理を、アカウントなし・ダウンロードなし・気を散らす要素なしで利用できます。</p>
+        <p>ディープワークと学習のための、無料でローカルファーストな集中ワークスペース。ベロシティスプリント、フロー状態のタイマー、合成サウンドスケープ、非公開の進捗管理を、アカウントなし・ダウンロードなし・気を散らす要素なしで利用できます。</p>
       </div>
       <nav class="footer-col" aria-label="プロダクト">
         <h2>プロダクト</h2>

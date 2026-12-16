@@ -20,6 +20,7 @@
   <meta name="description" content="Guida passo passo a VeloFocus: avvia sessioni 25/5, 50/10, 15/5 e Flow, usa attività e Parcheggio delle distrazioni, attiva modalità Zen e blocco dello schermo, regola i paesaggi sonori, esporta dati CSV/JSON e usa le scorciatoie da tastiera.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0F172A" id="metaThemeColor">
+  <link rel="manifest" href="../manifest.json">
   <meta name="color-scheme" content="dark light">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <meta property="og:type" content="website">
@@ -60,7 +61,7 @@
     {
       "@type": "HowToStep",
       "name": "Avvia una sessione di concentrazione",
-      "text": "Scegli 25/5, 50/10, 15/5 o Stato di Flusso e premi Inizia a concentrarti o Space."
+      "text": "Scegli 25/5, 50/10, 15/5 o Stato di flusso e premi Inizia a concentrarti o Spazio."
     },
     {
       "@type": "HowToStep",
@@ -85,7 +86,7 @@
     {
       "@type": "HowToStep",
       "name": "Usa le scorciatoie da tastiera",
-      "text": "Space avvia o mette in pausa, R reimposta o conclude, M silenzia ed Esc esce dalla modalità Zen."
+      "text": "Spazio avvia o mette in pausa, R reimposta o conclude, M silenzia ed Esc esce dalla modalità Zen."
     }
   ]
 }
@@ -177,7 +178,7 @@
         <li>Seleziona <strong>Sprint Veloce (25/5)</strong>. È la modalità predefinita.</li>
         <li>Aggiungi un'attività nella Coda attività e fai clic per renderla l'attività attiva. Se non hai ancora un'attività, puoi comunque iniziare.</li>
         <li>Premi <strong>Inizia a concentrarti</strong>. Lavora per 25 minuti mentre l'anello scorre e il titolo della scheda mostra il tempo rimanente.</li>
-        <li>Quando suona la campana, fai la pausa di 5 minuti oppure scegli <strong>Continua il flusso (Straordinario)</strong> per proseguire oltre 00:00. Dopo quattro sprint, fai la pausa più lunga.</li>
+        <li>Quando suona la campana, fai la pausa di 5 minuti oppure scegli <strong>Continua il flusso (Tempo extra)</strong> per proseguire oltre 00:00. Dopo quattro sprint, fai la pausa più lunga.</li>
       </ol>
       <p><strong>Ideale per:</strong> iniziare quando senti resistenza, sbrigare piccoli compiti, studiare a blocchi brevi e proteggere un ritmo costante durante la giornata.</p>
 
@@ -198,11 +199,11 @@
       </ol>
       <p><strong>Ideale per:</strong> pomeriggi con poca energia, lavoro amministrativo, costruire l'abitudine allo studio o sbloccare un compito che stai evitando.</p>
 
-      <h3>Stato di Flusso — Cronometro progressivo</h3>
+      <h3>Stato di flusso — Cronometro progressivo</h3>
       <ol>
-        <li>Seleziona <strong>Stato di Flusso (Cronometro progressivo)</strong>. Invece di conto alla rovescia, il timer conta in avanti da 00:00 senza alcun allarme di pausa forzata.</li>
+        <li>Seleziona <strong>Stato di flusso (Cronometro progressivo)</strong>. Invece di conto alla rovescia, il timer conta in avanti da 00:00 senza alcun allarme di pausa forzata.</li>
         <li>Premi <strong>Inizia a concentrarti</strong> e lavora fino a un punto di stop naturale.</li>
-        <li>Premi il pulsante di reimpostazione/fine (oppure <strong>R</strong>) per salvare il tempo di concentrazione trascorso sull'attività attiva e nella cronologia giornaliera. Il badge <strong>Pausa guadagnata</strong> mostra un minuto di pausa per ogni cinque minuti di concentrazione.</li>
+        <li>Premi il pulsante di reimpostazione/fine (oppure <strong>R</strong>) per salvare il tempo di concentrazione trascorso sull'attività attiva e nella cronologia giornaliera. Il badge <strong>Pausa accumulata</strong> mostra un minuto di pausa per ogni cinque minuti di concentrazione.</li>
       </ol>
       <p><strong>Ideale per:</strong> sessioni di scrittura, programmazione, design e studio in cui la concentrazione profonda conta più di un intervallo fisso.</p>
     </article>
@@ -218,7 +219,7 @@
         <h2 id="zen-mode">3. Attiva la modalità Zen e il blocco dello schermo</h2>
         <ul class="contact-list">
           <li><span><strong>Entra nella modalità Zen</strong>Fai clic sull'icona di espansione nell'angolo in alto a destra della scheda del timer. VeloFocus nasconde il resto dello spazio di lavoro e mostra solo il conto alla rovescia, l'attività attiva e un pulsante di silenziamento.</span></li>
-          <li><span><strong>Avvia o metti in pausa nella modalità Zen</strong>Fai clic sulla grande finestra dell'orario o premi Space. Premi Esc o il pulsante di uscita per tornare allo spazio di lavoro completo.</span></li>
+          <li><span><strong>Avvia o metti in pausa nella modalità Zen</strong>Fai clic sulla grande finestra dell'orario o premi Spazio. Premi Esc o il pulsante di uscita per tornare allo spazio di lavoro completo.</span></li>
           <li><span><strong>Blocco dello schermo (Wake Lock)</strong>Mentre un timer è attivo, VeloFocus chiede al browser di tenere lo schermo acceso usando la Screen Wake Lock API quando è disponibile. Il blocco viene richiesto automaticamente; non serve alcuna impostazione. Può sospendersi quando la scheda è nascosta e non tutti i browser lo supportano.</span></li>
         </ul>
       </section>
@@ -249,10 +250,10 @@
 
     <article class="page-card prose">
       <h2 id="keyboard-shortcuts">6. Scorciatoie da tastiera</h2>
-      <p>Tieni le mani sul lavoro. Queste scorciatoie funzionano quando il focus non è dentro un campo di testo o una finestra di dialogo aperta:</p>
+      <p>Resta concentrato sul lavoro. Queste scorciatoie funzionano quando il focus non è dentro un campo di testo o una finestra di dialogo aperta:</p>
       <div class="shortcut-grid">
-        <div class="shortcut-card"><kbd>Space</kbd><p>Avvia o mette in pausa il timer. Anche nella modalità Zen, Space avvia o mette in pausa.</p></div>
-        <div class="shortcut-card"><kbd>R</kbd><p>Reimposta il timer. In Stato di Flusso conclude e salva la sessione; durante lo straordinario conclude e salva il tempo extra.</p></div>
+        <div class="shortcut-card"><kbd>Spazio</kbd><p>Avvia o mette in pausa il timer. Anche nella modalità Zen, Spazio avvia o mette in pausa.</p></div>
+        <div class="shortcut-card"><kbd>R</kbd><p>Reimposta il timer. In Stato di flusso conclude e salva la sessione; durante il tempo extra conclude e salva il tempo extra.</p></div>
         <div class="shortcut-card"><kbd>M</kbd><p>Silenzia o riattiva tutti i paesaggi sonori e la campana di fine sessione.</p></div>
         <div class="shortcut-card"><kbd>Esc</kbd><p>Esce dalla modalità Zen quando la sovrapposizione è aperta.</p></div>
       </div>
@@ -268,7 +269,7 @@
     <div class="page-cta">
       <div>
         <h2>Pronto a lanciare il tuo primo sprint?</h2>
-        <p>Apri il timer, scegli un'attività e premi Space. Puoi iniziare in pochi secondi.</p>
+        <p>Apri il timer, scegli un'attività e premi Spazio. Puoi iniziare in pochi secondi.</p>
       </div>
       <a class="btn btn-primary" href="index.html">Apri il timer VeloFocus</a>
     </div>
@@ -289,7 +290,7 @@
             <span class="brand-tagline">Timer di concentrazione e spazio di lavoro per il flow</span>
           </span>
         </a>
-        <p>Uno spazio di lavoro gratuito e local-first per concentrazione e studio. Sprint veloci, timer in modalità flow, paesaggi sonori sintetizzati e progressi privati: nessun account, nessun download, nessuna distrazione.</p>
+        <p>Uno spazio di lavoro gratuito con archiviazione locale per concentrazione e studio. Sprint veloci, timer in modalità flusso, paesaggi sonori sintetizzati e progressi privati: nessun account, nessun download, nessuna distrazione.</p>
       </div>
       <nav class="footer-col" aria-label="Prodotto">
         <h2>Prodotto</h2>
