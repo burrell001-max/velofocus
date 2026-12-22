@@ -1527,43 +1527,6 @@ dialog.settings-dialog::backdrop {
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
-.ad-slot {
-  display: block;
-  width: 100%;
-  max-width: 728px;
-  min-height: 90px;
-  margin: 44px auto;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--muted);
-  text-align: center;
-  overflow-x: auto;
-  overflow-y: hidden;
-  -webkit-overflow-scrolling: touch;
-}
-.ad-slot-label {
-  display: block;
-  margin: 0 0 6px;
-  font-size: .62rem;
-  font-weight: 700;
-  letter-spacing: .17em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  opacity: .82;
-}
-.ad-slot .ad-box {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 728px;
-  max-width: 728px;
-  min-height: 90px;
-  vertical-align: top;
-  text-align: initial;
-}
-.guide .ad-slot { width: 100%; margin: 44px auto; }
 
 /* ── Editorial guide ──────────────────────────────────────── */
 
@@ -2699,8 +2662,6 @@ dialog.settings-dialog::backdrop {
   .shortcut-grid { grid-template-columns: minmax(0, 1fr); }
   .faq-grid { grid-template-columns: minmax(0, 1fr); }
   .faq-item { padding: 16px 16px 15px; }
-  .guide .ad-slot { margin-top: 36px; }
-  .ad-slot { width: calc(100% - 32px); margin-top: 36px; margin-bottom: 36px; }
   .guide-end { padding: 18px; margin-top: 30px; }
   .page-shell { padding: 22px 16px 0; }
   .page-hero { margin-bottom: 18px; }
@@ -2784,7 +2745,6 @@ dialog.settings-dialog::backdrop {
 @media (max-width: 360px) {
   .container { padding-left: 12px; padding-right: 12px; }
   .guide-inner { padding: 0 14px; }
-  .ad-slot { width: calc(100% - 24px); max-width: 100%; }
   .page-shell { padding-left: 12px; padding-right: 12px; }
   .timer-ring { width: clamp(220px, 66vw, 260px); }
   .time-display { font-size: clamp(2.25rem, 13vw, 2.7rem); }
@@ -2891,7 +2851,6 @@ dialog.settings-dialog::backdrop {
 .article-body > nav:first-child { margin-bottom: 20px; }
 .article-toc-label { margin: 0 0 7px; color: var(--muted); font-size: .64rem; font-weight: 750; letter-spacing: .12em; line-height: 1.4; text-transform: uppercase; }
 .article-toc { margin: 0; }
-.article-body .ad-slot { width: 100%; margin: 36px auto; }
 .article-body .table-wrap { margin: 16px 0 18px; }
 .article-body .compare-table.is-wide { min-width: 800px; }
 .article-body .callout { margin: 20px 0 12px; }
