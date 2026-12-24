@@ -1,7 +1,7 @@
 /* VeloFocus — localization dictionary for the timer and shared controls. */
 window.VELOFOCUS_I18N = {
   "en": {
-    "meta.title": "VeloFocus — Free Online Focus Timer & Aesthetic Study Timer",
+    "meta.title": "VeloFocus — Free Online Focus Timer & Study Workspace",
     "duration.hm": "{h}h {m}m",
     "duration.h": "{h}h",
     "duration.m": "{m}m",
@@ -229,7 +229,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "All local data was reset. Workspace returned to defaults."
   },
   "es": {
-    "meta.title": "VeloFocus — Temporizador de concentración online gratis y temporizador de estudio estético",
+    "meta.title": "VeloFocus — Temporizador de concentración online gratis y espacio de estudio",
     "duration.hm": "{h} h {m} min",
     "duration.h": "{h} h",
     "duration.m": "{m} min",
@@ -457,7 +457,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "Se reiniciaron todos los datos locales. El espacio volvió a los valores predeterminados."
   },
   "fr": {
-    "meta.title": "VeloFocus — Minuteur de concentration gratuit en ligne & minuteur d’étude esthétique",
+    "meta.title": "VeloFocus — Minuteur de concentration gratuit en ligne et espace d’étude",
     "duration.hm": "{h}h {m}m",
     "duration.h": "{h}h",
     "duration.m": "{m}m",
@@ -685,7 +685,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "Toutes les données locales ont été réinitialisées. L’espace de travail est revenu aux valeurs par défaut."
   },
   "de": {
-    "meta.title": "VeloFocus — Kostenloser Online-Fokus-Timer & ästhetischer Lerntimer",
+    "meta.title": "VeloFocus — Kostenloser Online-Fokus-Timer & Lernarbeitsplatz",
     "duration.hm": "{h} Std. {m} Min.",
     "duration.h": "{h} Std.",
     "duration.m": "{m} Min.",
@@ -913,7 +913,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "Alle lokalen Daten wurden zurückgesetzt. Der Arbeitsbereich ist wieder auf den Standardwerten."
   },
   "pt": {
-    "meta.title": "VeloFocus — Temporizador de Foco Online Grátis e Cronômetro de Estudo com Visual Bonito",
+    "meta.title": "VeloFocus — Temporizador de foco online grátis e espaço de estudo",
     "duration.hm": "{h}h {m}m",
     "duration.h": "{h}h",
     "duration.m": "{m}m",
@@ -1141,7 +1141,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "Todos os dados locais foram redefinidos. O espaço de trabalho voltou ao padrão."
   },
   "it": {
-    "meta.title": "VeloFocus — Timer di concentrazione online gratuito e timer di studio estetico",
+    "meta.title": "VeloFocus — Timer di concentrazione online gratuito e spazio di studio",
     "duration.hm": "{h}h {m}m",
     "duration.h": "{h}h",
     "duration.m": "{m}m",
@@ -1369,7 +1369,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "Tutti i dati locali sono stati reimpostati. Lo spazio di lavoro è tornato ai valori predefiniti."
   },
   "ja": {
-    "meta.title": "VeloFocus — 無料オンライン集中タイマー＆おしゃれな勉強タイマー",
+    "meta.title": "VeloFocus — 無料オンライン集中タイマー＆学習ワークスペース",
     "duration.hm": "{h}時間{m}分",
     "duration.h": "{h}時間",
     "duration.m": "{m}分",
@@ -1597,7 +1597,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "ローカルデータをすべてリセットしました。ワークスペースは初期状態に戻りました。"
   },
   "ko": {
-    "meta.title": "VeloFocus — 무료 온라인 집중 타이머 & 감성 공부 타이머",
+    "meta.title": "VeloFocus — 무료 온라인 집중 타이머 & 학습 워크스페이스",
     "duration.hm": "{h}시간 {m}분",
     "duration.h": "{h}시간",
     "duration.m": "{m}분",
@@ -1825,7 +1825,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "모든 로컬 데이터를 초기화했습니다. 작업 공간이 기본값으로 돌아갔습니다."
   },
   "zh": {
-    "meta.title": "VeloFocus — 免费在线专注计时器与美学学习计时器",
+    "meta.title": "VeloFocus — 免费在线专注计时器与学习工作区",
     "duration.hm": "{h} 小时 {m} 分钟",
     "duration.h": "{h} 小时",
     "duration.m": "{m} 分钟",
@@ -2053,7 +2053,7 @@ window.VELOFOCUS_I18N = {
     "settings.resetAnnounce": "所有本地数据已重置。工作区已恢复默认状态。"
   },
   "hi": {
-    "meta.title": "VeloFocus — मुफ़्त ऑनलाइन फ़ोकस टाइमर और सौंदर्यपूर्ण अध्ययन टाइमर",
+    "meta.title": "VeloFocus — मुफ़्त ऑनलाइन फ़ोकस टाइमर और अध्ययन वर्कस्पेस",
     "duration.hm": "{h}घं {m}मि",
     "duration.h": "{h}घं",
     "duration.m": "{m} मिनट",

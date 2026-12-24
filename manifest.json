@@ -1,7 +1,7 @@
 {
-  "name": "VeloFocus — Free Online Focus Timer & Aesthetic Study Timer",
+  "name": "VeloFocus — Free Online Focus Timer & Study Workspace",
   "short_name": "VeloFocus",
-  "description": "Free online focus timer with 25/5 sprints, 50/10 deep work, soundscapes, task lists and offline support.",
+  "description": "VeloFocus is a free online focus timer and study workspace for students, writers and remote workers who want to get deep work done in timed sprints.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

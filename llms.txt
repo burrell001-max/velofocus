@@ -1,0 +1,84 @@
+# VeloFocus — Free Online Focus Timer & Study Workspace
+
+> VeloFocus is a free online focus timer and study workspace for students, writers and remote workers who want to get deep work done in timed sprints.
+
+## Main pages
+
+- [Homepage](https://velofocus.xyz/): Free online focus timer and study workspace.
+- [How to Use VeloFocus](https://velofocus.xyz/how-to-use.html): Steps for starting a focus session.
+- [Guides](https://velofocus.xyz/guides/index.html): Focus method guides and comparisons.
+- [Blog](https://velofocus.xyz/blog/index.html): Articles about focus and deep work.
+- [About](https://velofocus.xyz/about.html): About VeloFocus.
+- [Sitemap](https://velofocus.xyz/sitemap.xml): XML sitemap for all pages.
+
+## Spanish (es)
+
+- [Inicio](https://velofocus.xyz/es/index.html): VeloFocus — Temporizador de concentración online gratis y espacio de estudio.
+- [Cómo usar VeloFocus](https://velofocus.xyz/es/how-to-use.html)
+- [Guías](https://velofocus.xyz/es/guides/index.html)
+- [Blog](https://velofocus.xyz/es/blog/index.html)
+- [Acerca de](https://velofocus.xyz/es/about.html)
+
+## French (fr)
+
+- [Accueil](https://velofocus.xyz/fr/index.html): VeloFocus — Minuteur de concentration gratuit en ligne et espace d’étude.
+- [Comment utiliser VeloFocus](https://velofocus.xyz/fr/how-to-use.html)
+- [Guides](https://velofocus.xyz/fr/guides/index.html)
+- [Blog](https://velofocus.xyz/fr/blog/index.html)
+- [À propos](https://velofocus.xyz/fr/about.html)
+
+## German (de)
+
+- [Startseite](https://velofocus.xyz/de/index.html): VeloFocus — Kostenloser Online-Fokus-Timer & Lernarbeitsplatz.
+- [So nutzt du VeloFocus](https://velofocus.xyz/de/how-to-use.html)
+- [Leitfäden](https://velofocus.xyz/de/guides/index.html)
+- [Blog](https://velofocus.xyz/de/blog/index.html)
+- [Über uns](https://velofocus.xyz/de/about.html)
+
+## Portuguese (pt)
+
+- [Início](https://velofocus.xyz/pt/index.html): VeloFocus — Temporizador de foco online grátis e espaço de estudo.
+- [Como usar o VeloFocus](https://velofocus.xyz/pt/how-to-use.html)
+- [Guias](https://velofocus.xyz/pt/guides/index.html)
+- [Blog](https://velofocus.xyz/pt/blog/index.html)
+- [Sobre](https://velofocus.xyz/pt/about.html)
+
+## Italian (it)
+
+- [Pagina iniziale](https://velofocus.xyz/it/index.html): VeloFocus — Timer di concentrazione online gratuito e spazio di studio.
+- [Come usare VeloFocus](https://velofocus.xyz/it/how-to-use.html)
+- [Guide](https://velofocus.xyz/it/guides/index.html)
+- [Blog](https://velofocus.xyz/it/blog/index.html)
+- [Chi siamo](https://velofocus.xyz/it/about.html)
+
+## Japanese (ja)
+
+- [ホーム](https://velofocus.xyz/ja/index.html): VeloFocus — 無料オンライン集中タイマー＆学習ワークスペース。
+- [使い方](https://velofocus.xyz/ja/how-to-use.html)
+- [ガイド](https://velofocus.xyz/ja/guides/index.html)
+- [ブログ](https://velofocus.xyz/ja/blog/index.html)
+- [VeloFocusについて](https://velofocus.xyz/ja/about.html)
+
+## Korean (ko)
+
+- [홈](https://velofocus.xyz/ko/index.html): VeloFocus — 무료 온라인 집중 타이머 & 학습 워크스페이스.
+- [사용 방법](https://velofocus.xyz/ko/how-to-use.html)
+- [가이드](https://velofocus.xyz/ko/guides/index.html)
+- [블로그](https://velofocus.xyz/ko/blog/index.html)
+- [소개](https://velofocus.xyz/ko/about.html)
+
+## Chinese (zh)
+
+- [首页](https://velofocus.xyz/zh/index.html): VeloFocus — 免费在线专注计时器与学习工作区。
+- [使用方法](https://velofocus.xyz/zh/how-to-use.html)
+- [指南](https://velofocus.xyz/zh/guides/index.html)
+- [博客](https://velofocus.xyz/zh/blog/index.html)
+- [关于](https://velofocus.xyz/zh/about.html)
+
+## Hindi (hi)
+
+- [होम](https://velofocus.xyz/hi/index.html): VeloFocus — मुफ़्त ऑनलाइन फ़ोकस टाइमर और अध्ययन वर्कस्पेस।
+- [उपयोग कैसे करें](https://velofocus.xyz/hi/how-to-use.html)
+- [गाइड](https://velofocus.xyz/hi/guides/index.html)
+- [ब्लॉग](https://velofocus.xyz/hi/blog/index.html)
+- [परिचय](https://velofocus.xyz/hi/about.html)
